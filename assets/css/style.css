@@ -4522,3 +4522,9 @@ button.availability-day:focus-visible {
     padding: 22px 18px;
   }
 }
+
+/* 完整保留故事縮圖的直橫構圖，不裁掉人物。 */
+.site-footer .footer-trip-story-random__thumb img { object-fit: contain; background: #f3f5f3; }
+
+.trip-hub-card__media img, .trip-hub-card__video { object-fit: contain; background: #f3f5f3; }
+.footer-trip-story-random[data-footer-trip-story-prefilled] img { visibility: hidden; }

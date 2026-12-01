@@ -107,16 +107,17 @@
     return d.innerHTML;
   };
 
-  const listThumbSrc = (a) => ((a.listImage || a.coverImage || "") + "").trim();
-  const listThumbAlt = (a) => ((a.listImageAlt || a.coverImageAlt || a.title || "") + "").trim();
-  const listVideoPosterSrc = (a) => ((a.listVideoPoster || listThumbSrc(a) || "") + "").trim();
+  const listThumbSrc = (a) => ((isEnglishSite() ? a.listImage || a.coverImage : a.reviewedThumbnail?.src) || "").trim();
+  const listThumbAlt = (a) => ((a.reviewedThumbnail?.alt || a.listImageAlt || a.coverImageAlt || a.title || "") + "").trim();
+  const listVideoPosterSrc = (a) => ((isEnglishSite() ? a.listVideoPoster || listThumbSrc(a) : listThumbSrc(a)) || "").trim();
 
   const cardMediaHtml = (a) => {
+    if (!isEnglishSite() && !a.thumbnailReviewApproved) return "";
     const v = ((a.listVideo || "") + "").trim();
     const poster = listVideoPosterSrc(a);
     if (v) {
       return `<div class="trip-hub-card__media trip-hub-card__media--video">
-      <video class="trip-hub-card__video" controls playsinline preload="metadata" poster="${esc(poster)}" width="640" height="360" title="${esc(a.title)}" aria-label="${isEnglishSite() ? `Video preview: ${esc(listThumbAlt(a))}` : `影片預覽：${esc(listThumbAlt(a))}`}">
+      <video class="trip-hub-card__video" controls playsinline preload="none" poster="${esc(poster)}" width="640" height="360" title="${esc(a.title)}" aria-label="${isEnglishSite() ? `Video preview: ${esc(listThumbAlt(a))}` : `影片預覽：${esc(listThumbAlt(a))}`}">
         <source src="${esc(v)}" type="video/mp4" />
       </video>
     </div>`;

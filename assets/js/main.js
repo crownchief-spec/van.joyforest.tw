@@ -138,7 +138,7 @@
       }
       const articles = Array.isArray(data.articles) ? data.articles : [];
       const valid = articles.filter((a) => {
-        if (!a || !(a.slug || "").trim() || !(a.url || "").trim()) return false;
+        if ((!en && !a?.thumbnailReviewApproved) || !a || !(a.slug || "").trim() || !(a.url || "").trim()) return false;
         const url = (a.url || "").trim();
         return en ? url.startsWith("/en/") : !url.startsWith("/en/");
       });
@@ -155,7 +155,7 @@
         slot.hidden = false;
         const title = (pick.title || pick.slug || "").trim();
         const summary = clipFooterSummary(pick.description || "");
-        const imgPath = ((pick.listVideoPoster || pick.listImage || pick.coverImage || "") + "").trim();
+        const imgPath = ((pick.reviewedThumbnail?.src || (en ? pick.listVideoPoster || pick.listImage || pick.coverImage : "") || "") + "").trim();
         const imgAlt = ((pick.listImageAlt || pick.coverImageAlt || title || "") + "").trim();
         const category = (pick.category || "").trim();
         const defaultUrl = en ? `/en/trip-stories/${pick.slug}/` : `/trip-stories/${pick.slug}/`;
@@ -179,7 +179,9 @@
           const thumb = slot.querySelector(".footer-trip-story-random__thumb");
           if (imgPath) {
             imgEl.src = imgPath;
-            imgEl.alt = imgAlt;
+            imgEl.alt = pick.reviewedThumbnail?.alt || imgAlt;
+            imgEl.style.objectFit = "contain";
+            if (pick.reviewedThumbnail) { imgEl.width = pick.reviewedThumbnail.width; imgEl.height = pick.reviewedThumbnail.height; }
             if (thumb) thumb.hidden = false;
           } else {
             imgEl.removeAttribute("src");
@@ -188,6 +190,7 @@
           }
         }
       });
+      wrap.removeAttribute("data-footer-trip-story-prefilled");
       wrap.removeAttribute("hidden");
     } catch (e) {
       console.error("[site] Footer trip story random failed:", e);
