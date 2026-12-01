@@ -1,0 +1,9 @@
+{
+  "site": "van",
+  "brand": "小巴露營車出租",
+  "base": "https://van.joyforest.tw",
+  "label": "露營車故事",
+  "contactPath": "https://line.me/R/ti/p/@281uducw",
+  "rootOutput": true,
+  "legacyIndex": "assets/data/trip-stories-articles.json"
+}

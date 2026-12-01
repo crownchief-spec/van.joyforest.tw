@@ -4,8 +4,8 @@
   "description": "靜態站。編輯 content/trip-stories/*.md 後請執行 npm run build 再部署，以更新 articles.json、各篇 HTML 與 sitemap。",
   "scripts": {
     "test:availability": "node --test tests/campervan-availability-api.test.mjs",
-    "build": "node scripts/build-trip-stories.mjs && node scripts/generate-sitemap.mjs",
-    "build:en": "node scripts/build-english-trip-stories.mjs && node scripts/inline-en-includes.mjs && node scripts/enhance-en-seo.mjs && node scripts/generate-sitemap.mjs",
+    "build": "node scripts/build-trip-stories.mjs && node scripts/generate-sitemap.mjs && node scripts/build-facebook-stories.mjs",
+    "build:en": "node scripts/build-english-trip-stories.mjs && node scripts/inline-en-includes.mjs && node scripts/enhance-en-seo.mjs && node scripts/generate-sitemap.mjs && node scripts/build-facebook-stories.mjs",
     "build:all": "npm run build && npm run build:en",
     "seo:migrate": "node scripts/migrate-clean-urls.mjs",
     "seo:sync": "node scripts/seo-sync.mjs",
@@ -17,7 +17,8 @@
     "seo:paths": "node scripts/normalize-static-paths.mjs",
     "seo:links": "node scripts/validate-site-assets.mjs",
     "seo:images": "node scripts/generate-hero-images.mjs",
-    "seo:fix": "node scripts/repair-malformed-seo.mjs && node scripts/normalize-static-paths.mjs && node scripts/generate-og-images.mjs && node scripts/seo-sync.mjs && node scripts/optimize-html-images.mjs && node scripts/generate-sitemap.mjs && node scripts/validate-site-assets.mjs && node scripts/validate-seo.mjs"
+    "seo:fix": "node scripts/repair-malformed-seo.mjs && node scripts/normalize-static-paths.mjs && node scripts/generate-og-images.mjs && node scripts/seo-sync.mjs && node scripts/optimize-html-images.mjs && node scripts/generate-sitemap.mjs && node scripts/validate-site-assets.mjs && node scripts/validate-seo.mjs",
+    "build:facebook-stories": "node scripts/build-facebook-stories.mjs"
   },
   "devDependencies": {
     "gray-matter": "^4.0.3",

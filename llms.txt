@@ -41,3 +41,5 @@
 - 執行 `npm run seo:sync` 將 meta / OG / Twitter 套用到各 HTML head
 - 每頁 og:image 優先使用該頁 hero 主圖；詳見 seo-map 的 `ogImage` 欄位
 - 共用 header/footer 由 `/components/*.html` + fetch 動態注入（不含 SEO meta）
+
+- [露營車故事](https://van.joyforest.tw/stories/)

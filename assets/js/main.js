@@ -120,7 +120,7 @@
   const initFooterTripStoryRandom = async () => {
     const wrap = document.querySelector("[data-footer-trip-story]");
     if (!wrap) return;
-    if (wrap.hasAttribute("data-footer-trip-story-prefilled")) return;
+
     const slots = wrap.querySelectorAll("[data-footer-trip-story-slot]");
     if (!slots.length) return;
     const en = footerTripStoryLang(wrap) === "en";
@@ -143,7 +143,9 @@
         return en ? url.startsWith("/en/") : !url.startsWith("/en/");
       });
       if (!valid.length) return;
-      const picks = pickTwoUnique(valid);
+      const currentStoryPath = window.location.pathname.replace(/index\.html$/, "").replace(/\/$/, "");
+      const otherStories = valid.filter(a => new URL(a.url, window.location.origin).pathname.replace(/index\.html$/, "").replace(/\/$/, "") !== currentStoryPath);
+      const picks = pickTwoUnique(otherStories);
       slots.forEach((slot, index) => {
         const pick = picks[index];
         if (!pick) {
