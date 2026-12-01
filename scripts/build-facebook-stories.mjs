@@ -111,6 +111,11 @@ for(const f of htmlFiles()){
  let s=readFileSync(f,'utf8');const rel=f.slice(OUT.length).replace(/index\.html$/,'');
  if(publicPaths.includes(rel)||/noindex|admin-revenue|staff-availability|password_protected/i.test(s)||/\/pages\/(?:admin|staff|contract)|404\.html/.test(f))continue;
  if(C.site==='van')continue; // 既有站已具兩則隨機故事 footer，沿用其共用元件。
+ if(C.site==='camp'||C.site==='van'){
+  const targets=C.site==='camp'?new Set(['assets/css/main.css','assets/js/camp-stories-hub.js']):new Set(['assets/css/style.css','assets/js/main.js','assets/js/trip-hub.js','assets/js/trip-hub-filter-v3.js']);
+  const updated=s.replace(/((?:src|href)=["'])((?:\/|(?:\.\.\/)*)assets\/(?:css|js)\/[^"'?]+)(?:\?[^"']*)?(["'])/g,(full,start,path,end)=>targets.has(path.replace(/^(?:\/|\.\.\/)+/,''))?start+path+'?v=20261201-visual'+end:full);
+  if(updated!==s){s=updated;writeFileSync(f,s.replace(/[ \t]+(?=\r?$)/gm,''))}
+ }
  if(!/\/(?:stories|trip-stories|works|articles|blog|case|news)\//.test(rel)&&!rel.includes('/pages/resources/'))continue;
  s=s.replace(/<section class="fbs-more" data-facebook-recommendations[\s\S]*?<\/section>/g,'').replace(/<link[^>]*href="\/assets\/css\/facebook-stories\.css[^>]*>/g,'').replace(/<script[^>]*src="\/assets\/js\/facebook-stories\.js[^>]*><\/script>/g,'');
  s=s.replace(/<section\b[^>]*aria-labelledby="related-stories-title"[\s\S]*?<\/section>/,'');
