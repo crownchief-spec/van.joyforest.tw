@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-24T15:53:55.405Z",
+  "generatedAt": "2026-12-04T12:53:17.343Z",
   "articles": [
     {
       "slug": "taiwan-campervan-overnight-database",
@@ -832,6 +832,31 @@
       "order": 129,
       "readingTime": "影片約 1 分 26 秒 · 圖文補充",
       "url": "/trip-stories/rakuten-girls-taoyuan-campervan-birthday-glamping/"
+    },
+    {
+      "slug": "east-coast-alishan-sun-moon-lake-campervan-story",
+      "title": "台灣 9 天 8 夜露營車旅行｜旅人分享東海岸、知本、阿里山與日月潭",
+      "description": "兩位國際旅人用露營車走台灣 9 天 8 夜，分享東海岸、台東知本大王山居、阿里山與日月潭的旅遊心得和六張旅行照片。",
+      "hasEnglish": true,
+      "date": "2026-12-04",
+      "category": "國際客人",
+      "tags": [
+        "台灣露營車旅行",
+        "東海岸",
+        "台東知本",
+        "大王山居",
+        "阿里山",
+        "日月潭",
+        "宜蘭"
+      ],
+      "coverImage": "/assets/images/trip-ideas/east-coast-alishan-sun-moon-lake-campervan-story/misty-mountain-campervan-cover.webp",
+      "coverImageAlt": "藍白露營車和兩張露營椅停在碎石地上，遠處山腰有低雲",
+      "coverImageWidth": 1200,
+      "coverImageHeight": 630,
+      "featured": true,
+      "order": 999,
+      "readingTime": "約 4 分鐘",
+      "url": "/trip-stories/east-coast-alishan-sun-moon-lake-campervan-story/"
     }
   ]
 }

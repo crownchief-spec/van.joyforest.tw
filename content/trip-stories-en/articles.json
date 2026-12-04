@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-24T15:53:55.666Z",
+  "generatedAt": "2026-12-04T12:53:18.620Z",
   "articles": [
     {
       "slug": "taiwan-campervan-overnight-database",
@@ -749,6 +749,30 @@
       "order": 129,
       "readingTime": "Video ~1 min 26 sec · read more below",
       "url": "/en/trip-stories/rakuten-girls-taoyuan-campervan-birthday-glamping/"
+    },
+    {
+      "slug": "east-coast-alishan-sun-moon-lake-campervan-story",
+      "title": "Nine Days by Campervan in Taiwan | East Coast, Zhiben, Alishan & Sun Moon Lake",
+      "description": "Two international travelers share their nine-day Taiwan campervan trip, six photos, and favorite stops on the east coast, in Zhiben, at Alishan, and at Sun Moon Lake.",
+      "date": "2026-12-04",
+      "category": "International guests",
+      "tags": [
+        "Taiwan campervan trip",
+        "East Coast",
+        "Zhiben",
+        "Dawang Shanju Campground",
+        "Alishan",
+        "Sun Moon Lake",
+        "Yilan"
+      ],
+      "coverImage": "/assets/images/trip-ideas/east-coast-alishan-sun-moon-lake-campervan-story/misty-mountain-campervan-cover.webp",
+      "coverImageAlt": "A blue and white campervan and two camp chairs on gravel beneath misty mountains",
+      "coverImageWidth": 1200,
+      "coverImageHeight": 630,
+      "featured": true,
+      "order": 999,
+      "readingTime": "4 min read",
+      "url": "/en/trip-stories/east-coast-alishan-sun-moon-lake-campervan-story/"
     }
   ]
 }
