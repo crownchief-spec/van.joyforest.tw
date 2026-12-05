@@ -25,7 +25,7 @@ readingTime: "約 4 分鐘"
   <figcaption>藍白露營車停在高樹之間的碎石營地。</figcaption>
 </figure>
 <figure class="guide-figure">
-  <img src="/assets/images/trip-ideas/east-coast-alishan-sun-moon-lake-campervan-story/campervan-by-wooded-road.webp" width="900" height="1200" loading="lazy" decoding="async" alt="晴天下的藍白露營車停在有樹蔭的公路旁，旅人站在車門邊" />
+  <img src="/assets/images/trip-ideas/east-coast-alishan-sun-moon-lake-campervan-story/campervan-by-wooded-road.webp?v=20261205-original" width="900" height="1200" loading="lazy" decoding="async" alt="晴天下的藍白露營車停在有樹蔭的公路旁，旅人站在車門邊" />
   <figcaption>晴天下的藍白露營車停在有樹蔭的公路旁，旅人站在車門邊。</figcaption>
 </figure>
 </div>
@@ -51,11 +51,11 @@ readingTime: "約 4 分鐘"
 
 <div class="guide-grid-2 hot-spring-photo-grid">
 <figure class="guide-figure">
-  <img src="/assets/images/trip-ideas/east-coast-alishan-sun-moon-lake-campervan-story/campsite-dinner-cooking.webp" width="900" height="1200" loading="lazy" decoding="async" alt="旅人在露營車旁用小爐煮晚餐，露營桌上擺著食材和餐具" />
+  <img src="/assets/images/trip-ideas/east-coast-alishan-sun-moon-lake-campervan-story/campsite-dinner-cooking.webp?v=20261205-original" width="900" height="1200" loading="lazy" decoding="async" alt="旅人在露營車旁用小爐煮晚餐，露營桌上擺著食材和餐具" />
   <figcaption>旅人在露營車旁用小爐煮晚餐，露營桌上擺著食材和餐具。</figcaption>
 </figure>
 <figure class="guide-figure">
-  <img src="/assets/images/trip-ideas/east-coast-alishan-sun-moon-lake-campervan-story/dinner-beside-campervan-at-night.webp" width="900" height="1200" loading="lazy" decoding="async" alt="夜晚的露營車旁，旅人坐在露營椅上，桌上擺著晚餐" />
+  <img src="/assets/images/trip-ideas/east-coast-alishan-sun-moon-lake-campervan-story/dinner-beside-campervan-at-night.webp?v=20261205-original" width="900" height="1200" loading="lazy" decoding="async" alt="夜晚的露營車旁，旅人坐在露營椅上，桌上擺著晚餐" />
   <figcaption>夜晚的露營車旁，旅人坐在露營椅上，桌上擺著晚餐。</figcaption>
 </figure>
 </div>
