@@ -19,7 +19,7 @@
 - 客戶體驗評價（Stories）：https://van.joyforest.tw/pages/trip-ideas
 - 立即預約（Book Now）：https://van.joyforest.tw/booking
 - 延伸閱讀與資源：https://van.joyforest.tw/pages/resources/
-- 部落格：https://van.joyforest.tw/blog/
+- 英文延伸閱讀與資源：https://van.joyforest.tw/en/pages/resources/
 
 ## 舊頁面（client-side redirect）
 

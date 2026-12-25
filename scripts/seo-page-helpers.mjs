@@ -46,6 +46,14 @@ export const SKIP_HTML = new Set([
   "components/footer-en.html"
 ]);
 
+// Map records are plain text; HTML source is escaped only at the final render boundary.
+export const decodeHtmlText = (s) => String(s ?? "")
+  .replace(/&amp;/g, "&")
+  .replace(/&#39;|&apos;/g, "'")
+  .replace(/&quot;/g, '"')
+  .replace(/&lt;/g, "<")
+  .replace(/&gt;/g, ">");
+
 export const escapeHtml = (s) =>
   String(s ?? "")
     .replace(/&/g, "&amp;")
@@ -316,7 +324,7 @@ export function buildPageRecord(rel, html, mapEntry = {}) {
   const currentOg = extractMeta(html, "og:image");
   const explicitOg = mapEntry.ogImageOverride ? mapEntry.ogImage : undefined;
   const ogImage = pickOgImage(rel, heroImage, currentOg, explicitOg);
-  const title = mapEntry.title || extractTitle(html);
+  const title = mapEntry.title || decodeHtmlText(extractTitle(html));
   const description = mapEntry.description || extractMeta(html, "description");
   const canonical = mapEntry.canonical || extractCanonical(html) || toCanonicalUrl(route);
   const isRedirect =

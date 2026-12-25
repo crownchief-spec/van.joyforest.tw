@@ -99,5 +99,6 @@ export const shouldIndexPath = (path) => {
   const p = toCleanPath(path).replace(/#.*$/, "");
   if (p === "/404" || p === "/en/404") return false;
   if (p === "/pages/guide" || p === "/pages/faq") return false;
+  if (p === "/blog/" || p === "/en/blog/") return false;
   return true;
 };
