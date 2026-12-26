@@ -21,6 +21,12 @@
 - 延伸閱讀與資源：https://van.joyforest.tw/pages/resources/
 - 英文延伸閱讀與資源：https://van.joyforest.tw/en/pages/resources/
 
+- 檔期查詢：https://van.joyforest.tw/pages/availability
+
+- 租車保險：https://van.joyforest.tw/pages/campervan-insurance
+
+- 租借與取消說明：https://van.joyforest.tw/pages/policies
+
 ## 舊頁面（client-side redirect）
 
 - /pages/guide → /pages/booking-guide

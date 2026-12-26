@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Scan all HTML → merge seo-map.json → apply per-page SEO meta → write audit report
- * Usage: node scripts/seo-sync.mjs [--dry-run] [--map-only]
+ * Usage: node scripts/seo-sync.mjs [--dry-run] [--map-only] [--from-html|--refresh-generated]
  */
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -9,7 +9,6 @@ import { fileURLToPath } from "node:url";
 import {
   applyPageSeo,
   buildPageRecord,
-  OG_IMAGE_OVERRIDES,
   SKIP_HTML,
   walkHtml,
   BRAND
@@ -21,6 +20,8 @@ const MAP_PATH = path.join(ROOT, "seo-map.json");
 const REPORT_PATH = path.join(ROOT, "docs", "seo-audit-report.md");
 
 const DRY = process.argv.includes("--dry-run");
+const FROM_HTML = process.argv.includes("--from-html");
+const REFRESH_GENERATED = process.argv.includes("--refresh-generated");
 const MAP_ONLY = process.argv.includes("--map-only");
 
 async function main() {
@@ -32,7 +33,10 @@ async function main() {
 
   for (const rel of files.sort()) {
     const html = await fs.readFile(path.join(ROOT, rel), "utf8");
-    const record = buildPageRecord(rel, html, mapByFile.get(rel) || {});
+    const generated = /^(?:en\/)?(?:trip-stories|stories)\//.test(rel);
+    const record = buildPageRecord(rel, html, mapByFile.get(rel) || {}, {
+      fromHtml: FROM_HTML || (REFRESH_GENERATED && generated)
+    });
     records.push(record);
 
     if (!MAP_ONLY && !DRY) {
@@ -57,18 +61,7 @@ async function main() {
       preferredSize: "1200x630",
       mustBeAbsoluteUrl: true
     },
-    pages: records.map(({ ogImageAlt, ogType, ...r }) => {
-      const base = { ...r };
-      const override = Boolean(OG_IMAGE_OVERRIDES[r.file]);
-      if (override || (r.ogImage && r.heroImage && r.ogImage !== r.heroImage)) {
-        base.ogImage = r.ogImage;
-        base.ogImageOverride = true;
-      } else {
-        delete base.ogImage;
-        delete base.ogImageOverride;
-      }
-      return base;
-    }),
+    pages: records,
     todo: mapRaw.todo || []
   };
 
@@ -76,22 +69,22 @@ async function main() {
     await fs.writeFile(MAP_PATH, `${JSON.stringify(nextMap, null, 2)}\n`, "utf8");
   }
 
-  await writeReport(records, files.length);
+  if (!MAP_ONLY && !DRY) await writeReport(records, files.length);
 
   const ogCounts = new Map();
   for (const r of records) {
     if (!r.ogImage || r.noindex) continue;
     ogCounts.set(r.ogImage, (ogCounts.get(r.ogImage) || 0) + 1);
   }
-  const dupOg = [...ogCounts.entries()].filter(([, n]) => n > 2);
+  const dupOg = [...ogCounts.entries()].filter(([, n]) => n > 1);
 
   console.log(`[seo-sync] Pages scanned: ${records.length}`);
   console.log(`[seo-sync] seo-map.json entries: ${nextMap.pages.length}`);
   if (dupOg.length) {
-    console.log(`[seo-sync] WARN: og:image used on 3+ pages:`);
+    console.log(`[seo-sync] WARN: og:image used on multiple pages:`);
     dupOg.forEach(([url, n]) => console.log(`  (${n}) ${url}`));
   } else {
-    console.log(`[seo-sync] No og:image shared by 3+ indexable pages`);
+    console.log(`[seo-sync] No og:image shared by indexable pages`);
   }
   console.log(`[seo-sync] Report: ${REPORT_PATH}`);
   if (DRY) console.log("[seo-sync] Dry run — no files written");
@@ -100,13 +93,14 @@ async function main() {
 async function writeReport(records, totalHtml) {
   const indexed = records.filter((r) => !r.noindex);
   const noOg = records.filter((r) => !r.noindex && !r.ogImage);
-  const dupTitles = findDupes(records, "title");
-  const dupDesc = findDupes(records, "description");
+  const dupTitles = findDupes(indexed, "title");
+  const dupDesc = findDupes(indexed, "description");
+  const dupCanonicals = findDupes(indexed, "canonical");
   const dupOg = findDupes(
     records.filter((r) => r.ogImage && !r.noindex),
     "ogImage"
   );
-  const crossRouteDupOg = findCrossRouteDupOg(records);
+  const missingHero = indexed.filter((r) => !r.heroImage);
 
   const lines = [
     "# SEO 維護總表（自動產生）",
@@ -120,32 +114,20 @@ async function writeReport(records, totalHtml) {
     `- 可索引頁面：${indexed.length}`,
     `- 缺 og:image（可索引）：${noOg.length}`,
     "",
-    "## 主要頁面 SEO 總表",
+    "## 全站 SEO 總表",
     "",
-    "| page file | route | og:image | schema | noindex |",
-    "| --- | --- | --- | --- | --- |",
-    ...records
-      .filter((r) => !r.file.includes("trip-stories/") || r.file.includes("family-beginner"))
-      .slice(0, 40)
-      .map(
-        (r) =>
-          `| ${r.file} | ${r.route} | ${short(r.ogImage)} | ${(r.schemaType || []).join(", ")} | ${r.noindex} |`
-      ),
+    "| 檔案 | 路徑 | Title | Description | Canonical | Hero | OG image | Schema | Noindex |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    ...records.map((r) =>
+      `| ${[r.file, r.route, r.title, r.description, r.canonical, r.heroImage, r.ogImage, r.schemaType.join(", "), r.noindex].map(cell).join(" | ")} |`
+    ),
     "",
-    "> 完整清單見根目錄 `seo-map.json`",
+    "> 同步資料見根目錄 `seo-map.json`。",
     "",
     "## 重複 og:image（≥2 頁，可索引）",
     "",
     dupOg.length
       ? dupOg.map(([v, files]) => `- \`${short(v)}\` → ${files.join(", ")}`).join("\n")
-      : "- 無",
-    "",
-    "## 跨路由重複 og:image（排除僅中英對照）",
-    "",
-    crossRouteDupOg.length
-      ? crossRouteDupOg
-          .map(([v, routes]) => `- \`${short(v)}\` → ${[...routes].join(", ")}`)
-          .join("\n")
       : "- 無",
     "",
     "## 重複 title",
@@ -160,11 +142,19 @@ async function writeReport(records, totalHtml) {
       ? dupDesc.map(([d, files]) => `- ${files.join(", ")}`).join("\n")
       : "- 無",
     "",
+    "## 重複 canonical（可索引）",
+    "",
+    dupCanonicals.length ? dupCanonicals.map(([url, files]) => `- ${url} · ${files.join(", ")}`).join("\n") : "- 無",
+    "",
     "## 缺 og:image / hero",
     "",
     noOg.length
       ? noOg.map((r) => `- ${r.file}`).join("\n")
       : "- 無",
+    "",
+    "## 無獨立 hero 的頁面與分享圖來源",
+    "",
+    ...missingHero.map((r) => `- ${r.file} · ${r.ogImageSource || "待補"}`),
     "",
     "## 維護說明",
     "",
@@ -179,17 +169,6 @@ async function writeReport(records, totalHtml) {
   if (!DRY) await fs.writeFile(REPORT_PATH, lines.join("\n"), "utf8");
 }
 
-function findCrossRouteDupOg(records) {
-  const m = new Map();
-  for (const r of records) {
-    if (!r.ogImage || r.noindex) continue;
-    const logical = r.file.replace(/^en\//, "");
-    if (!m.has(r.ogImage)) m.set(r.ogImage, new Set());
-    m.get(r.ogImage).add(logical);
-  }
-  return [...m.entries()].filter(([, routes]) => routes.size > 1);
-}
-
 function findDupes(records, key) {
   const m = new Map();
   for (const r of records) {
@@ -201,9 +180,13 @@ function findDupes(records, key) {
   return [...m.entries()].filter(([, files]) => files.length > 1);
 }
 
+function cell(value) {
+  return String(value === "" ? "—" : value).replace(/\|/g, "&#124;").replace(/\s*\r?\n\s*/g, " ");
+}
+
 function short(url) {
   if (!url) return "—";
-  return url.replace("https://van.joyforest.tw", "").slice(0, 48);
+  return url.replace("https://van.joyforest.tw", "");
 }
 
 main().catch((e) => {

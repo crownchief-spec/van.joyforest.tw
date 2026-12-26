@@ -40,7 +40,17 @@ function candidateFiles(target) {
   return [target, `${target}.html`, path.join(target, "index.html")];
 }
 
+async function readRewrites() {
+  const content = await fs.readFile(path.join(ROOT, "_redirects"), "utf8");
+  return content.split("\n").flatMap((line) => {
+    const [route, destination, status] = line.trim().split(/\s+/);
+    if (!route?.startsWith("/") || !destination?.startsWith("/") || status !== "200") return [];
+    return [{ route, destination }];
+  });
+}
+
 async function main() {
+  const rewrites = await readRewrites();
   const pages = (await walkHtml(ROOT)).filter((file) => !SKIP_HTML.has(file));
   const failures = [];
   let checked = 0;
@@ -58,7 +68,13 @@ async function main() {
       const target = localTarget(value, rel);
       if (!target) continue;
       checked++;
-      const candidates = candidateFiles(target);
+      const route = "/" + path.relative(ROOT, target);
+      const rewrite = rewrites.find(({ route: rule }) =>
+        rule.endsWith("/*") ? route.startsWith(rule.slice(0, -1)) : route === rule
+      );
+      const candidates = rewrite
+        ? [...candidateFiles(target), ...candidateFiles(path.join(ROOT, rewrite.destination))]
+        : candidateFiles(target);
       if (!(await Promise.all(candidates.map(exists))).some(Boolean)) {
         failures.push(`${rel}: ${value}`);
       }

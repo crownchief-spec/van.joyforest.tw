@@ -6,7 +6,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITE_ORIGIN, toCanonicalUrl, toCleanPath } from "./seo-url-helpers.mjs";
+import { createHash } from "node:crypto";
+import { SITE_ORIGIN } from "./seo-url-helpers.mjs";
+import { SKIP_HTML, buildPageRecord, extractMeta, fileToRoute, walkHtml } from "./seo-page-helpers.mjs";
 import sharp from "sharp";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -19,30 +21,6 @@ const pass = (m) => results.pass.push(m);
 const fail = (m) => results.fail.push(m);
 const warn = (m) => results.warn.push(m);
 
-async function walkHtml(dir, base = "") {
-  const out = [];
-  for (const e of await fs.readdir(dir, { withFileTypes: true })) {
-    const rel = base ? `${base}/${e.name}` : e.name;
-    if (e.isDirectory()) {
-      if (e.name.startsWith(".") || e.name === "node_modules") continue;
-      out.push(...(await walkHtml(path.join(dir, e.name), rel)));
-    } else if (e.isFile() && e.name.endsWith(".html")) {
-      out.push(rel);
-    }
-  }
-  return out;
-}
-
-function fileToPath(rel) {
-  if (rel === "index.html") return "/";
-  if (rel === "en/index.html") return "/en/";
-  if (rel.endsWith("/index.html")) {
-    const dir = rel.slice(0, -"/index.html".length);
-    return toCleanPath(`/${dir}/`);
-  }
-  return toCleanPath(`/${rel}`);
-}
-
 async function fetchText(urlPath) {
   const url = `${BASE}${urlPath}`;
   const res = await fetch(url, { redirect: "manual" });
@@ -51,14 +29,23 @@ async function fetchText(urlPath) {
 
 async function readLocal(rel) {
   const html = await fs.readFile(path.join(ROOT, rel), "utf8");
-  return { status: 200, html, url: toCanonicalUrl(fileToPath(rel)) };
+  return { status: 200, html, url: `${SITE_ORIGIN}${fileToRoute(rel)}` };
 }
 
-async function checkSitemap() {
-  const xml = await fs.readFile(path.join(ROOT, "sitemap.xml"), "utf8");
+async function checkSitemap(expected) {
+  const xml = LIVE ? (await fetchText("/sitemap.xml")).html
+    : await fs.readFile(path.join(ROOT, "sitemap.xml"), "utf8");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   let redirectCount = 0;
-  let badCanonical = 0;
+  if (new Set(locs).size !== locs.length) fail("Duplicate URLs in sitemap");
+  for (const loc of expected) {
+    if (!locs.includes(loc)) fail(`Indexable canonical missing from sitemap: ${loc}`);
+  }
+  if (!LIVE) {
+    for (const loc of locs) {
+      if (!expected.has(loc)) fail(`Non-indexable or unknown URL in sitemap: ${loc}`);
+    }
+  }
 
   for (const loc of locs) {
     if (loc.includes(".html")) {
@@ -81,19 +68,20 @@ async function checkSitemap() {
   if (redirectCount === 0 && !locs.some((l) => l.includes(".html"))) {
     pass(`Sitemap: ${locs.length} URLs, 0 .html entries`);
   }
-  return { locs, badCanonical };
 }
 
 async function checkHtmlFile(rel) {
   if (rel.startsWith("components/")) return;
-  const pagePath = fileToPath(rel);
-  const { html, url } = LIVE ? await fetchText(pagePath) : await readLocal(rel);
+  const pagePath = fileToRoute(rel);
+  const { html, url, status } = LIVE ? await fetchText(pagePath) : await readLocal(rel);
+  if (status !== 200) {
+    fail(`Indexable page returned ${status}: ${pagePath}`);
+    return;
+  }
+  const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0] || "";
 
-  const meta = (key) =>
-    html.match(new RegExp(`<meta\\s+(?:name|property)="${key}"\\s+content="([^"]*)"`, "i"))?.[1] || "";
-  const noindex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
-  const isRedirect = /<meta\s+http-equiv="refresh"/i.test(html) || /location\.replace\s*\(/i.test(html);
-  const indexable = !noindex && !isRedirect && !rel.includes("404");
+  const meta = (key) => extractMeta(head, key);
+  if (/noindex/i.test(meta("robots"))) fail(`Published page is noindex: ${rel}`);
   if (/content="[^"\n]*<meta/i.test(html)) fail(`Malformed nested meta tag: ${rel}`);
 
   const canonicalM = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
@@ -106,13 +94,13 @@ async function checkHtmlFile(rel) {
   if (canonical !== url) fail(`Canonical mismatch: ${rel} canonical=${canonical} expected=${url}`);
   else pass(`Canonical OK: ${pagePath}`);
 
-  if (indexable) {
+  {
     const title = html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim();
     const description = meta("description");
     const lang = html.match(/<html\s+lang="([^"]+)"/i)?.[1] || "";
     if (!title) fail(`Missing title: ${rel}`);
     if (!description) fail(`Missing description: ${rel}`);
-    if (rel.startsWith("en/") ? lang !== "en" : lang !== "zh-Hant") {
+    if (rel.startsWith("en/") ? !/^en(?:-|$)/i.test(lang) : !/^zh-Hant(?:-|$)/i.test(lang)) {
       fail(`Incorrect html lang (${lang || "missing"}): ${rel}`);
     }
     for (const key of ["og:title", "og:description", "og:url", "og:type", "og:image"]) {
@@ -179,10 +167,10 @@ async function checkHtmlFile(rel) {
       fail(`Invalid JSON-LD in ${rel}`);
     }
   }
-  if (indexable && !schemaTypes.has("WebPage")) fail(`Missing WebPage schema: ${rel}`);
+  if (!schemaTypes.has("WebPage")) fail(`Missing WebPage schema: ${rel}`);
 
   const headings = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map((m) => Number(m[1]));
-  for (let i = 1; indexable && i < headings.length; i++) {
+  for (let i = 1; i < headings.length; i++) {
     if (headings[i] > headings[i - 1] + 1) warn(`Heading level jump h${headings[i - 1]}→h${headings[i]}: ${rel}`);
   }
 
@@ -199,79 +187,74 @@ async function checkHtmlFile(rel) {
   }
 }
 
-async function checkTitlesDescriptions() {
-  const files = await walkHtml(ROOT);
-  const titles = new Map();
-  const descs = new Map();
-  for (const rel of files) {
-    if (rel.includes("404") || rel.includes("guide")) continue;
-    const html = await fs.readFile(path.join(ROOT, rel), "utf8");
-    const t = html.match(/<title>([^<]*)<\/title>/i)?.[1];
-    const d = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1];
-    if (t) {
-      if (titles.has(t)) fail(`Duplicate title: "${t}" in ${rel} and ${titles.get(t)}`);
-      else titles.set(t, rel);
-    }
-    if (d) {
-      if (descs.has(d)) fail(`Duplicate description in ${rel} and ${descs.get(d)}`);
-      else descs.set(d, rel);
-    }
-  }
-  pass(`Unique titles: ${titles.size}, descriptions: ${descs.size}`);
-}
-
-async function checkOgImages() {
-  const files = await walkHtml(ROOT);
-  const ogMap = new Map();
-  let missing = 0;
-  for (const rel of files) {
-    if (rel.startsWith("components/") || rel.includes("404") || rel.includes("guide.html") || rel.includes("faq.html") || rel.includes("booking/index")) continue;
-    const html = await fs.readFile(path.join(ROOT, rel), "utf8");
-    if (/noindex/i.test(html)) continue;
-    const og = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i)?.[1];
-    const tw = html.match(/<meta\s+name="twitter:image"\s+content="([^"]+)"/i)?.[1];
-    if (!og) {
-      missing++;
-      fail(`Missing og:image: ${rel}`);
+async function checkOgImages(pages) {
+  const urls = new Map();
+  const contents = new Map();
+  for (const page of pages) {
+    const { file, ogImage, canonical } = page;
+    const { html } = LIVE ? await fetchText(new URL(canonical).pathname) : await readLocal(file);
+    const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0] || "";
+    const og = extractMeta(head, "og:image");
+    const tw = extractMeta(head, "twitter:image");
+    if (!og.startsWith(`${SITE_ORIGIN}/assets/images/og/`) || og !== tw) {
+      fail(`Invalid dedicated OG/Twitter image: ${file}`);
       continue;
     }
-    if (!og.startsWith("https://van.joyforest.tw/")) fail(`og:image not absolute: ${rel}`);
-    if (!tw) fail(`Missing twitter:image: ${rel}`);
-    else if (tw !== og) fail(`twitter:image differs from og:image: ${rel}`);
-    if (!og.includes("/assets/images/og/")) fail(`og:image is not a dedicated page asset: ${rel}`);
-    if (!LIVE) {
-      const imagePath = path.join(ROOT, decodeURIComponent(new URL(og).pathname.replace(/^\/+/, "")));
-      try {
-        const meta = await sharp(imagePath).metadata();
-        if (meta.width !== 1200 || meta.height !== 630) {
-          fail(`og:image must be 1200x630: ${rel} (${meta.width}x${meta.height})`);
+    if (!LIVE && og !== ogImage) fail(`SEO map differs from the HTML share image: ${file}`);
+    if (urls.has(og)) fail(`Shared OG URL: ${file} and ${urls.get(og)}`);
+    urls.set(og, file);
+    try {
+      const imagePath = decodeURIComponent(new URL(og).pathname.slice(1));
+      let image;
+      if (LIVE) {
+        const response = await fetch(og, { redirect: "manual" });
+        if (response.status !== 200 || !response.headers.get("content-type")?.startsWith("image/jpeg")) {
+          fail(`OG image returned ${response.status} or invalid MIME type: ${og}`);
+          continue;
         }
-      } catch {
-        fail(`og:image file missing or unreadable: ${rel} → ${og}`);
+        image = Buffer.from(await response.arrayBuffer());
+      } else {
+        image = await fs.readFile(path.join(ROOT, imagePath));
       }
+      const { width, height, format } = await sharp(image).metadata();
+      if (format !== "jpeg" || width !== 1200 || height !== 630) {
+        fail(`OG image must be JPEG 1200×630: ${file} (${format}, ${width}×${height})`);
+      }
+      const hash = createHash("sha256").update(image).digest("hex");
+      if (contents.has(hash)) fail(`Identical OG file content: ${file} and ${contents.get(hash)}`);
+      contents.set(hash, file);
+    } catch {
+      fail(`OG image inaccessible or unreadable: ${file} → ${og}`);
     }
-    if (!ogMap.has(og)) ogMap.set(og, []);
-    ogMap.get(og).push(rel);
   }
-  const shared = [...ogMap.entries()].filter(([, arr]) => arr.length > 1);
-  for (const [url, arr] of shared) {
-    fail(`og:image shared by ${arr.length} pages: ${url} (${arr.join(", ")})`);
-  }
-  pass(`og:image present on indexable pages (missing: ${missing})`);
+  pass(`Read ${contents.size} distinct OG JPEG images`);
 }
 
 async function main() {
   console.log(`[validate-seo] Mode: ${LIVE ? "live" : "local files"}\n`);
-  await checkSitemap();
-  const files = await walkHtml(ROOT);
-  for (const rel of files) {
-    if (rel.startsWith("components/")) continue;
-    if (rel.startsWith("components/")) continue;
-    if (rel.includes("guide.html") || rel.includes("faq.html") || rel.includes("booking/index")) continue;
-    await checkHtmlFile(rel);
+  const pages = [];
+  const seen = { canonical: new Map(), title: new Map(), description: new Map() };
+  const map = JSON.parse(await fs.readFile(path.join(ROOT, "seo-map.json"), "utf8"));
+  const records = new Map(map.pages.map((page) => [page.file, page]));
+  for (const rel of (await walkHtml(ROOT)).filter((file) => !SKIP_HTML.has(file)).sort()) {
+    const { html } = await readLocal(rel);
+    const page = buildPageRecord(rel, html);
+    const entry = records.get(rel);
+    if (!entry || page.noindex !== entry.noindex) fail(`Missing or stale SEO record: ${rel}`);
+    else if (entry.canonical !== page.canonical || entry.title !== page.title || entry.description !== page.description) {
+      fail(`The static HTML SEO fields differ from the map: ${rel}`);
+    }
+    if (page.noindex) continue;
+    pages.push(page);
+    for (const [field, values] of Object.entries(seen)) {
+      const value = page[field];
+      if (values.has(value)) fail(`Duplicate ${field}: ${rel} and ${values.get(value)}`);
+      values.set(value, rel);
+    }
   }
-  await checkTitlesDescriptions();
-  await checkOgImages();
+  await checkSitemap(new Set(seen.canonical.keys()));
+  for (const page of pages) await checkHtmlFile(page.file);
+  await checkOgImages(pages);
 
   console.log(`\n=== PASS: ${results.pass.length} ===`);
   console.log(`=== FAIL: ${results.fail.length} ===`);

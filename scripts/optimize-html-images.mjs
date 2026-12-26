@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
-import { SKIP_HTML, walkHtml } from "./seo-page-helpers.mjs";
+import { SKIP_HTML, buildPageRecord, decodeHtml, escapeHtml, walkHtml } from "./seo-page-helpers.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -33,7 +33,7 @@ async function dimensions(file) {
 
 function upsert(tag, name, value) {
   const re = new RegExp(`\\s${name}="[^"]*"`, "i");
-  if (re.test(tag)) return tag.replace(re, ` ${name}="${value}"`);
+  if (re.test(tag)) return tag.replace(re, () => ` ${name}="${value}"`);
   return tag.replace(/\s*\/>$|>$/, (end) => ` ${name}="${value}"${end}`);
 }
 
@@ -41,13 +41,10 @@ function remove(tag, name) {
   return tag.replace(new RegExp(`\\s${name}="[^"]*"`, "i"), "");
 }
 
-function escapeAttribute(value) {
-  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-}
-
 async function optimizeFile(rel) {
   const file = path.join(ROOT, rel);
   const html = await fs.readFile(file, "utf8");
+  if (buildPageRecord(rel, html).noindex) return false;
   let imageIndex = 0;
   let changed = false;
   const matches = [...html.matchAll(/<img\b[^>]*>/gi)];
@@ -68,7 +65,7 @@ async function optimizeFile(rel) {
     }
     if (!/\sdecoding=/i.test(tag)) tag = upsert(tag, "decoding", "async");
     const alt = tag.match(/\salt="([^"]*)"/i)?.[1]?.trim() || "";
-    if (alt && !/\stitle=/i.test(tag)) tag = upsert(tag, "title", escapeAttribute(alt.slice(0, 140)));
+    if (alt && !/\stitle=/i.test(tag)) tag = upsert(tag, "title", escapeHtml(decodeHtml(alt).slice(0, 140)));
     if (aboveFold) {
       tag = remove(tag, "loading");
       if (isHero && !/\sfetchpriority=/i.test(tag)) tag = upsert(tag, "fetchpriority", "high");
@@ -83,7 +80,7 @@ async function optimizeFile(rel) {
     imageIndex++;
   }
 
-  if (changed) await fs.writeFile(file, output, "utf8");
+  if (changed) await fs.writeFile(file, output.replace(/[ \t]+(?=\r?$)/gm, ""), "utf8");
   return changed;
 }
 

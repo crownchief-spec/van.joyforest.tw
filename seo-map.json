@@ -7,7 +7,7 @@
     "defaultLang": "zh-Hant"
   },
   "ogImageStrategy": {
-    "rule": "one dedicated 1200x630 asset per indexable page, generated from heroImage",
+    "rule": "curated source override, page hero, main photo or video poster, then a page-title card",
     "preferredSize": "1200x630",
     "mustBeAbsoluteUrl": true,
     "uniquenessRequired": true
@@ -20,9 +20,10 @@
       "description": "你要找的頁面不存在，請返回揪好森 Joy Forest 露營車出租首頁繼續瀏覽。",
       "canonical": "https://van.joyforest.tw/404",
       "heroImage": "",
-      "schemaType": [
-        "WebPage"
-      ],
+      "ogImage": "",
+      "ogImageAlt": "",
+      "ogType": "website",
+      "schemaType": [],
       "noindex": true
     },
     {
@@ -30,16 +31,20 @@
       "route": "/blog/",
       "title": "露營車資訊分享｜揪好森 Joy Forest 露營車出租",
       "description": "揪好森露營車資訊分享：自走式大型露營車新手攻略、租露營車費用與台灣露營車出租價格觀念、露營車出租台北與租露營車桃園路線靈感、三天兩夜行程與親子海邊旅行建議等。",
-      "canonical": "https://van.joyforest.tw/blog/",
+      "canonical": "https://van.joyforest.tw/pages/resources/",
       "heroImage": "https://van.joyforest.tw/assets/images/shared/hero-blog.jpg",
-      "ogImage": "https://van.joyforest.tw/assets/images/og/blog.jpg",
+      "ogImage": "",
+      "ogImageOverride": true,
+      "ogImageAlt": "露營車資訊分享頁主視覺",
+      "ogType": "website",
       "schemaType": [
         "WebPage",
         "Blog",
-        "BreadcrumbList"
+        "Organization",
+        "BreadcrumbList",
+        "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": true
     },
     {
       "file": "booking.html",
@@ -49,11 +54,17 @@
       "canonical": "https://van.joyforest.tw/booking",
       "heroImage": "https://van.joyforest.tw/assets/images/home/joyforest-campervan-at-white-villa-staycation-hero.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/booking.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/home/joyforest-campervan-at-white-villa-staycation-hero.jpg",
+      "ogImageKey": "5722c804689568b8906c3ab434bc57f5a3906ca34debec4f4585b17ecfd92f0a",
+      "ogImageGenerated": true,
+      "ogImageAlt": "立即預約露營車｜揪好森 Joy Forest 露營車出租・到府交車洽詢",
+      "ogType": "website",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "booking/index.html",
@@ -62,6 +73,9 @@
       "description": "",
       "canonical": "https://van.joyforest.tw/booking",
       "heroImage": "",
+      "ogImage": "",
+      "ogImageAlt": "",
+      "ogType": "website",
       "schemaType": [],
       "noindex": true
     },
@@ -72,6 +86,9 @@
       "description": "This page could not be found. Return to Joy Forest Campervan Rental in Taipei, Taiwan.",
       "canonical": "https://van.joyforest.tw/en/404",
       "heroImage": "",
+      "ogImage": "",
+      "ogImageAlt": "",
+      "ogType": "website",
       "schemaType": [],
       "noindex": true
     },
@@ -80,9 +97,12 @@
       "route": "/en/blog/",
       "title": "Taiwan Campervan Tips & Travel Notes｜Joy Forest Campervan Rental",
       "description": "Campervan travel tips, Taiwan road-trip notes, and rental how-tos from Joy Forest Campervan Rental—based in Taipei with delivery across northern Taiwan.",
-      "canonical": "https://van.joyforest.tw/en/blog/",
+      "canonical": "https://van.joyforest.tw/en/pages/resources/",
       "heroImage": "https://van.joyforest.tw/assets/images/shared/hero-blog.jpg",
-      "ogImage": "https://van.joyforest.tw/assets/images/og/en--blog.jpg",
+      "ogImage": "",
+      "ogImageOverride": true,
+      "ogImageAlt": "Campervan tips and travel notes hero image",
+      "ogType": "website",
       "schemaType": [
         "WebPage",
         "Blog",
@@ -90,8 +110,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": true
     },
     {
       "file": "en/booking.html",
@@ -101,11 +120,18 @@
       "canonical": "https://van.joyforest.tw/en/booking",
       "heroImage": "",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--booking.jpg",
+      "ogImageSourceOverride": "https://van.joyforest.tw/assets/images/home/joyforest-campervan-at-white-villa-staycation-hero/joyforest-campervan-at-white-villa-staycation-hero-1200.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/home/joyforest-campervan-at-white-villa-staycation-hero/joyforest-campervan-at-white-villa-staycation-hero-1200.jpg",
+      "ogImageKey": "f8434412998d637cc0620d7f102b283109ae8fd6b848695ae2e16ea0a7f45e8c",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Book a Campervan in Taiwan｜Taipei Delivery｜Joy Forest Campervan Rental",
+      "ogType": "website",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/booking/index.html",
@@ -114,6 +140,9 @@
       "description": "",
       "canonical": "https://van.joyforest.tw/en/booking",
       "heroImage": "",
+      "ogImage": "",
+      "ogImageAlt": "",
+      "ogType": "website",
       "schemaType": [],
       "noindex": true
     },
@@ -125,14 +154,19 @@
       "canonical": "https://van.joyforest.tw/en/",
       "heroImage": "https://van.joyforest.tw/assets/images/home/joyforest-campervan-at-white-villa-staycation-hero.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--home.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/home/joyforest-campervan-at-white-villa-staycation-hero.jpg",
+      "ogImageKey": "3cbdef085557b55a41ee0a21e971966a1be62ac15c226ba343c31d11bda643fc",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Taiwan Campervan Rental Taipei｜Delivered to Your Door・Wake by the Sea｜Joy Forest Campervan Rental",
+      "ogType": "website",
       "schemaType": [
         "Organization",
         "WebSite",
         "LocalBusiness",
-        "WebPage"
+        "WebPage",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/availability.html",
@@ -141,6 +175,11 @@
       "description": "Check Joy Forest Campervan Rental availability by month. Green dates are available, yellow dates have an enquiry but remain open, and grey dates are already booked.",
       "canonical": "https://van.joyforest.tw/en/pages/availability",
       "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--availability.jpg",
+      "ogImageKey": "22a6a2b2ca26fdd7e004a1f0f7a3f4d01fecef1b2fa18b5b24b7afbd4e6558c3",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Campervan Availability Calendar｜Joy Forest Campervan Rental Taiwan",
+      "ogType": "website",
       "schemaType": [
         "WebPage",
         "WebSite"
@@ -150,27 +189,150 @@
     {
       "file": "en/pages/booking-guide.html",
       "route": "/en/pages/booking-guide",
-      "title": "How to Use a Campervan in Taiwan｜Handover Guide｜Joy Forest Campervan Rental Taipei",
-      "description": "First-time campervan rental in Taiwan: Joy Forest Campervan Rental handover walkthrough, driving height, power, water, beds, bathroom, outdoor gear, and return checklist—Taipei delivery.",
+      "title": "How to Use the Campervan | 7-Minute Video & Illustrated Guide｜Joyforest",
+      "description": "A 7-minute 17-second campervan walkthrough with Chinese and English subtitles. Watch the equipment in use, then revisit the illustrated steps for keys, driving, water, charging, bathroom and bed conversion.",
       "canonical": "https://van.joyforest.tw/en/pages/booking-guide",
       "heroImage": "https://van.joyforest.tw/assets/images/guide/taipei-campervan-rental-scenic-coast-guide-hero.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--booking-guide.jpg",
+      "ogImageSourceOverride": "https://van.joyforest.tw/assets/video/campervan-bilingual-operation-guide-poster.webp",
+      "ogImageSource": "https://van.joyforest.tw/assets/video/campervan-bilingual-operation-guide-poster.webp",
+      "ogImageKey": "2e1a41ec39e2713337214864a7cf48a213e7d4975f4c320d0fae2a06a23d704e",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Campervan operation walkthrough | 7 min 17 sec | Chinese and English subtitles",
+      "ogType": "website",
       "schemaType": [
         "WebPage",
-        "BreadcrumbList",
-        "ListItem"
+        "VideoObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
+    },
+    {
+      "file": "en/pages/booking-guide/beds.html",
+      "route": "/en/pages/booking-guide/beds",
+      "title": "Dinette conversion & beds｜Joyforest",
+      "description": "See how to release the table pedestal, lower the tabletop and arrange the cushions to make the dinette bed, with reminders for securing the table before driving.",
+      "canonical": "https://van.joyforest.tw/en/pages/booking-guide/beds",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--booking-guide--beds.jpg",
+      "ogImageSourceOverride": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-table-pedestal-release.webp",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-table-pedestal-release.webp",
+      "ogImageKey": "3167c948d3eefef94e212a70c4fcc6c3faac9a9f7f326d8eec740bf616d6fe3a",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Release the pedestal and guide the table down",
+      "ogType": "website",
+      "schemaType": [
+        "WebPage"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "en/pages/booking-guide/driving-safety.html",
+      "route": "/en/pages/booking-guide/driving-safety",
+      "title": "Campervan Driving Safety | Height, Parking & Downhill Braking",
+      "description": "Joy Forest campervan safety: approximately 3 m high and 5 m long, mountain descents, 30-minute stops with at least 10 minutes of rest, soft brake pedal warnings, safe turns and travel seats, insurance and damage responsibility.",
+      "canonical": "https://van.joyforest.tw/en/pages/booking-guide/driving-safety",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--booking-guide--driving-safety.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/booking-guide/campervan-downhill-brake-overheating-warning.webp",
+      "ogImageKey": "f806ee82079e76e89e36ff6330ed934c866decf46ba4783b29d5428ae6426a76",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Front brake overheating close-up on a downhill campervan, with an exclamation mark and a 30-minute break reminder",
+      "ogType": "website",
+      "schemaType": [
+        "WebPage",
+        "WebSite"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "en/pages/booking-guide/outdoor-entertainment.html",
+      "route": "/en/pages/booking-guide/outdoor-entertainment",
+      "title": "Outdoor equipment, storage & entertainment｜Joyforest",
+      "description": "See how to set up the awning, side table and entry step, find the camping gear, and connect the outdoor projector, screen and speaker.",
+      "canonical": "https://van.joyforest.tw/en/pages/booking-guide/outdoor-entertainment",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--booking-guide--outdoor-entertainment.jpg",
+      "ogImageSourceOverride": "https://van.joyforest.tw/assets/images/booking-guide/outdoor-entertainment/campervan-outdoor-cinema-connection-guide.webp",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/booking-guide/outdoor-entertainment/campervan-outdoor-cinema-connection-guide.webp",
+      "ogImageKey": "b216c73700e122bcfe8ec757e53492bbff7438857229afdd165c8b7e4fa9fef6",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Diagram showing the projector, tripod, speaker, USB-C to HDMI cable, AUX input and source button",
+      "ogType": "website",
+      "schemaType": [
+        "WebPage"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "en/pages/booking-guide/power-air-conditioning.html",
+      "route": "/en/pages/booking-guide/power-air-conditioning",
+      "title": "Charging, generator & power troubleshooting｜Joyforest",
+      "description": "Identify the shore-power connector, learn where the generator and battery controls are, and find the power reset and return checklist.",
+      "canonical": "https://van.joyforest.tw/en/pages/booking-guide/power-air-conditioning",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--booking-guide--power-air-conditioning.jpg",
+      "ogImageSourceOverride": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-water-battery-switch-panel.webp",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-water-battery-switch-panel.webp",
+      "ogImageKey": "00983cd856ad48c66f661bf558a5140f2d3b34f4f13b47abf078ef005601f5ae",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Water gauge, battery monitor and switches",
+      "ogType": "website",
+      "schemaType": [
+        "WebPage"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "en/pages/booking-guide/vehicle-and-driving.html",
+      "route": "/en/pages/booking-guide/vehicle-and-driving",
+      "title": "Driving & outdoor equipment｜Joyforest",
+      "description": "Identify the three keys and rear-view camera angles, review driving essentials, and find the steps for setting up the side table and awning after parking.",
+      "canonical": "https://van.joyforest.tw/en/pages/booking-guide/vehicle-and-driving",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--booking-guide--vehicle-and-driving.jpg",
+      "ogImageSourceOverride": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-three-key-set.webp",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-three-key-set.webp",
+      "ogImageKey": "ecf4f74e7b098184ba05d95143b4072933e7f85ce15af63f9b75e3da6461a4f2",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Three keys: cab, camper door, water cap",
+      "ogType": "website",
+      "schemaType": [
+        "WebPage"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "en/pages/booking-guide/water-bathroom-toilet.html",
+      "route": "/en/pages/booking-guide/water-bathroom-toilet",
+      "title": "Water, bathroom & toilet｜Joyforest",
+      "description": "Identify the fresh-water, diesel and AdBlue fill points, then review how to use the shower, treat the toilet and empty the waste cassette.",
+      "canonical": "https://van.joyforest.tw/en/pages/booking-guide/water-bathroom-toilet",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--booking-guide--water-bathroom-toilet.jpg",
+      "ogImageSourceOverride": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-removable-waste-cassette.webp",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-removable-waste-cassette.webp",
+      "ogImageKey": "72ab055802fe72ff80353ab1d62a82c9733e50b601c4eb2eb9c7bae8febaf62d",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Remove the cassette for an approved disposal point",
+      "ogType": "website",
+      "schemaType": [
+        "WebPage"
+      ],
+      "noindex": false
     },
     {
       "file": "en/pages/campervan-insurance.html",
       "route": "/en/pages/campervan-insurance",
       "title": "Campervan Insurance & Renter Liability｜Joy Forest Campervan Rental Taiwan",
-      "description": "Joy Forest Campervan Rental campervan insurance explained: up to NT$20 million third-party and passenger excess liability per accident, passenger and vehicle cover, renter liability, NT$5,000 deposit, and camper cabin damage.",
+      "description": "Every rental includes basic motor insurance. All limits and fees are in New Taiwan Dollars (TWD). Optional collision-damage and loss-of-use waivers cost NT$2,800–5,800 combined per rental agreement.",
       "canonical": "https://van.joyforest.tw/en/pages/campervan-insurance",
       "heroImage": "https://van.joyforest.tw/assets/images/guide/taipei-campervan-rental-scenic-coast-guide-hero.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--campervan-insurance.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/guide/taipei-campervan-rental-scenic-coast-guide-hero.jpg",
+      "ogImageKey": "c4802ded68cf59f9143cdc92e5d29b52600fdf010496141c14084a4c7fdd9499",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Campervan Insurance & Renter Liability｜Joy Forest Campervan Rental Taiwan",
+      "ogType": "website",
       "schemaType": [
         "WebPage",
         "BreadcrumbList",
@@ -179,8 +341,7 @@
         "Question",
         "Answer"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/campervan-overnight-ideas.html",
@@ -188,35 +349,61 @@
       "title": "Campervan Overnight Ideas in Taiwan｜Four Ways to Travel｜Joy Forest",
       "description": "Explore four campervan overnight styles in Taiwan: campsites, seaside slow travel, hot spring stays, and family park routes. Choose one and open the guide for practical trip ideas.",
       "canonical": "https://van.joyforest.tw/en/pages/campervan-overnight-ideas",
-      "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/seaside-campervan-overnight/oceanfront-campervan-rocky-shore.webp",
+      "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/seaside-campervan-overnight/joyforest-campervan-coastal-roadside-parking-enhanced.webp",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--campervan-overnight-ideas.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/seaside-campervan-overnight/joyforest-campervan-coastal-roadside-parking-enhanced.webp",
+      "ogImageKey": "44ffd42c926170807e0bfb443d7278640e2d17499c138681ad01b2f5bc8a781c",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Joy Forest campervan parked on a level pull-off beside a quiet coastal road",
+      "ogType": "website",
       "schemaType": [
         "CollectionPage",
         "BreadcrumbList",
         "ListItem",
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/campervan.html",
       "route": "/en/pages/campervan",
       "title": "Taiwan Campervan Rental Prices & Van Details｜Taipei｜Joy Forest Campervan Rental",
-      "description": "Joy Forest Campervan Rental in Taiwan: 3-day/2-night rates, weekday and holiday pricing, NT$5,000 deposit, van specs, glamping bundles, and doorstep delivery in Taipei, Taoyuan, and Hsinchu.",
+      "description": "Joy Forest Campervan Rental in Taiwan: 3-day/2-night rates, weekday and holiday pricing, NT$5,000 refundable handover security deposit, van specs, glamping bundles, and doorstep delivery in Taipei, Taoyuan, and Hsinchu.",
       "canonical": "https://van.joyforest.tw/en/pages/campervan",
       "heroImage": "https://van.joyforest.tw/assets/images/campervan/taipei-campervan-rental-white-rv-coastal-ocean-view-hero.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--campervan.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/campervan/taipei-campervan-rental-white-rv-coastal-ocean-view-hero.jpg",
+      "ogImageKey": "d5052e0ace9001b448d0f11c45a3270588f408c2d43ad70b6137319dfb43c392",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Taiwan Campervan Rental Prices & Van Details｜Taipei｜Joy Forest Campervan Rental",
+      "ogType": "website",
       "schemaType": [
         "WebPage",
         "ImageObject",
         "Product",
         "Brand",
         "BreadcrumbList",
-        "ListItem"
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
+    },
+    {
+      "file": "en/pages/e-sign-contract.html",
+      "route": "/en/pages/e-sign-contract",
+      "title": "Campervan E-Sign Agreement | Joy Forest Campervan Rental",
+      "description": "",
+      "canonical": "https://van.joyforest.tw/en/c",
+      "heroImage": "",
+      "ogImage": "",
+      "ogImageAlt": "",
+      "ogType": "website",
+      "schemaType": [],
+      "noindex": true
     },
     {
       "file": "en/pages/policies.html",
@@ -225,6 +412,11 @@
       "description": "Read Joy Forest Campervan Rental's booking enquiry, deposit, date-change, cancellation and privacy information. A booking is held only after the formal quote and agreed deposit.",
       "canonical": "https://van.joyforest.tw/en/pages/policies",
       "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--policies.jpg",
+      "ogImageKey": "f4e18ca9c8a053d1cd15eacd63245360c9b1e08ea1100c6f722d299d4a69dac4",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Booking, Deposit, Cancellation & Privacy｜Joy Forest Campervan Rental",
+      "ogType": "website",
       "schemaType": [
         "WebPage"
       ],
@@ -238,11 +430,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/campervan-3days-2nights-trip-ideas",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/taiwan-north-coast-campervan-night-beach-stars-shore.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--campervan-3days-2nights-trip-ideas.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/taiwan-north-coast-campervan-night-beach-stars-shore.jpg",
+      "ogImageKey": "4ea5137df537c3efe8388bde63d7cd27c97ac9b10279ccaabedc1933ff73b469",
+      "ogImageGenerated": true,
+      "ogImageAlt": "3-Day 2-Night Campervan Trip Ideas for Beginners ｜Taiwan｜Joy Forest Campervan Rental",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/campervan-beginner-how-to-use.html",
@@ -252,11 +450,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/campervan-beginner-how-to-use",
       "heroImage": "https://van.joyforest.tw/assets/images/guide/hero-guide.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--campervan-beginner-how-to-use.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/guide/hero-guide.jpg",
+      "ogImageKey": "d805cb96e39fbf857b922297fb9baf6d93e34b9e3dfc4f0a14b1f5136ea6d4de",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Campervan How-To Cheat Sheet: Water, Drainage & Power ｜Taiwan｜Joy Forest Campervan Rental",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/campervan-newbie-articles-learning-path.html",
@@ -266,11 +470,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/campervan-newbie-articles-learning-path",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/beginner-tent-camping.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--campervan-newbie-articles-learning-path.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/beginner-tent-camping.jpg",
+      "ogImageKey": "6d61b7935fea3ea0f0f752caa2091f7879be1942cd869c95d942139135a0979e",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Tent on grass (Wikimedia Commons illustration)",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/campervan-price-comparison.html",
@@ -280,11 +490,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/campervan-price-comparison",
       "heroImage": "https://van.joyforest.tw/assets/images/home/exterior-01.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--campervan-price-comparison.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/home/exterior-01.jpg",
+      "ogImageKey": "5d8026f3f65f27f40a6c79c14833820869c455111d5cdda630e0ca5629850296",
+      "ogImageGenerated": true,
+      "ogImageAlt": "How to Read Campervan Rental Pricing: Packages, Extensions & Features ｜Taiwan｜Joy Forest Campervan Rental",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/campervan-rental-reviews-guide.html",
@@ -294,11 +510,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/campervan-rental-reviews-guide",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/rental-reviews-stars.png",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--campervan-rental-reviews-guide.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/rental-reviews-stars.png",
+      "ogImageKey": "1862952fd44c2501068e38b57c66d1980e3500aba371071bb1744050771fc0df",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Star rating icon (Wikimedia Commons, symbolizing user reviews and feedback)",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/campervan-resources-youtube-guide.html",
@@ -308,11 +530,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/campervan-resources-youtube-guide",
       "heroImage": "https://van.joyforest.tw/assets/images/home/entertainment-01.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--campervan-resources-youtube-guide.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/home/entertainment-01.jpg",
+      "ogImageKey": "8f7adf60a23918d84c7f536260fe03dc125d4e66d005bfabeb2572f5f8ba64e9",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Campervan Travel Resources: Videos, Tutorials & Guides ｜Taiwan｜Joy Forest Campervan Rental",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/campervan-suitable-parking-stops-taiwan.html",
@@ -322,11 +550,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/campervan-suitable-parking-stops-taiwan",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/campsite-parking-area.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--campervan-suitable-parking-stops-taiwan.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/campsite-parking-area.jpg",
+      "ogImageKey": "b14bd300c12ee92655110194768c4e76caedaa99eeea07ba79b6f06a6b65279a",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Aerial view of campsite parking and grass (Wikimedia Commons illustration)",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/campervan-vs-campsite.html",
@@ -336,11 +570,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/campervan-vs-campsite",
       "heroImage": "https://van.joyforest.tw/assets/images/home/camping-scene.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--campervan-vs-campsite.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/home/camping-scene.jpg",
+      "ogImageKey": "b9e20cc397197a7a34f675a52d89738a9f083261df2c0d1ddf8ba50e99f6a563",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Campervan Rental vs. Campsite Stay: Which Suits Beginners? ｜Taiwan｜Joy Forest Campervan Rental",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/campervan-water-electricity-checklist.html",
@@ -350,11 +590,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/campervan-water-electricity-checklist",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/water-tap-outdoor.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--campervan-water-electricity-checklist.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/water-tap-outdoor.jpg",
+      "ogImageKey": "e068529a57041f8b8f33fcbdcefb26d7dfce32b08d8ae8b23cfcad8dbd6623a6",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Outdoor water tap (Wikimedia Commons illustration)",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/customer-travel-photos-campervan-records.html",
@@ -364,11 +610,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/customer-travel-photos-campervan-records",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/rv-customer-travel-records.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--customer-travel-photos-campervan-records.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/rv-customer-travel-records.jpg",
+      "ogImageKey": "b2f67989bed2cc79149d8b50accf05f15c28890bf6b58a660b5d3550dcee23cf",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Motorhome parked illustration (Wikimedia Commons theme sample, not a specific rental unit)",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/family-attractions-campervan-taiwan.html",
@@ -378,11 +630,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/family-attractions-campervan-taiwan",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/family-taipei-zoo-entrance.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--family-attractions-campervan-taiwan.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/family-taipei-zoo-entrance.jpg",
+      "ogImageKey": "e932d9f10872f984249c17d6c25bf6c587655ee1e8dc66e7f1eb353003abda5b",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Taipei Zoo entrance (Wikimedia Commons)",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/family-campervan-travel.html",
@@ -392,11 +650,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/family-campervan-travel",
       "heroImage": "https://van.joyforest.tw/assets/images/home/friends-group-campervan-trip.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--family-campervan-travel.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/home/friends-group-campervan-trip.jpg",
+      "ogImageKey": "3415de4d6e4613f60a23ad3fb437135c75b05f764ec103503d05be92a62d65ab",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Is Family Campervan Travel a Good Fit? Beds, Bathroom & Beginner Tips ｜Taiwan｜Joy Forest Campervan Rental",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/family-friends-couple-event-campervan-cases.html",
@@ -406,11 +670,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/family-friends-couple-event-campervan-cases",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/family-friends-group-picnic.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--family-friends-couple-event-campervan-cases.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/family-friends-group-picnic.jpg",
+      "ogImageKey": "e6074385e1ad9f8742e9ca7c3c40235c17c030ffc475585bd0e9ac399525fdc6",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Outdoor picnic with adults and a child (Wikimedia Commons illustration)",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/index.html",
@@ -420,11 +690,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/",
       "heroImage": "https://van.joyforest.tw/assets/images/campervan/taipei-campervan-rental-white-rv-coastal-ocean-view-hero.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/campervan/taipei-campervan-rental-white-rv-coastal-ocean-view-hero.jpg",
+      "ogImageKey": "fee94b236c45af9f9526f11cc61d23e49b7271998537ac8ae00275fa430475a8",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Joy Forest Campervan Rental white campervan coastal hero | how to choose Taipei campervan rental",
+      "ogType": "website",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/northern-taiwan-campervan-routes.html",
@@ -434,11 +710,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/northern-taiwan-campervan-routes",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/north-taiwan-yehliu.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--northern-taiwan-campervan-routes.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/north-taiwan-yehliu.jpg",
+      "ogImageKey": "a80fe787b4a6d19b9112b7a156e83f7d5a359400dd2d8cebd8d3a38212c50f62",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Yehliu Geopark coastal rock formations, Taiwan (Wikimedia Commons)",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/taipei-campervan-rental-guide.html",
@@ -448,11 +730,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/taipei-campervan-rental-guide",
       "heroImage": "https://van.joyforest.tw/assets/images/campervan/taipei-campervan-rental-white-rv-coastal-ocean-view-hero.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--taipei-campervan-rental-guide.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/campervan/taipei-campervan-rental-white-rv-coastal-ocean-view-hero.jpg",
+      "ogImageKey": "535dedf241f476b4c8ea16f57a210297d958191612e41787c3752a0d55008862",
+      "ogImageGenerated": true,
+      "ogImageAlt": "How to Choose Taipei Campervan Rental? A Beginner’s Guide | Joy Forest Campervan Rental",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/taipei-taoyuan-hsinchu-campervan.html",
@@ -462,11 +750,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/taipei-taoyuan-hsinchu-campervan",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/taipei-101-campervan-rental-departure-twilight-parking.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--taipei-taoyuan-hsinchu-campervan.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/taipei-101-campervan-rental-departure-twilight-parking.jpg",
+      "ogImageKey": "6d11e655b509c44d3855351d9443c74e3552a72f7a3c31afcf9f20ba06638b76",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Taipei, Taoyuan & Hsinchu Campervan Rental: Regional Service Guide | Joy Forest Campervan Rental",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/taiwan-campsite-map-regions-guide.html",
@@ -476,11 +770,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/taiwan-campsite-map-regions-guide",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/taiwan-map-cia.png",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--taiwan-campsite-map-regions-guide.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/taiwan-map-cia.png",
+      "ogImageKey": "cacef776fcd427d3cb5b8cad4cd5b3edd280cc6c865a2beb74aeb48c22b7b5d3",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Map of Taiwan (CIA World Factbook style, Wikimedia Commons)",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/taiwan-coastal-routes-campervan-five-itineraries.html",
@@ -490,11 +790,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/taiwan-coastal-routes-campervan-five-itineraries",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/coastal-kenting-beach.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--taiwan-coastal-routes-campervan-five-itineraries.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/coastal-kenting-beach.jpg",
+      "ogImageKey": "0be206eb4659fca2987ca0d019a17c179e721de6e74e8b199d81ede17b81c496",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Kenting beach, Hengchun Township, Taiwan (Wikimedia Commons)",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/resources/taoyuan-hsinchu-miaoli-campsites-campervan.html",
@@ -504,11 +810,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/resources/taoyuan-hsinchu-miaoli-campsites-campervan",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/taoyuan-daxi-landscape.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--resources--taoyuan-hsinchu-miaoli-campsites-campervan.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/taoyuan-daxi-landscape.jpg",
+      "ogImageKey": "5ad7f9f6f5f8870345dd1429bcaa5e37ccc72f64dd157b957de89e61a47a633f",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Daxi Zhongzheng Park scenery, Taoyuan (Wikimedia Commons)",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/pages/trip-ideas.html",
@@ -518,13 +830,17 @@
       "canonical": "https://van.joyforest.tw/en/pages/trip-ideas",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/customer-experience-hero-two-women-campervan-interior.png",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--pages--trip-ideas.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/customer-experience-hero-two-women-campervan-interior.png",
+      "ogImageKey": "36c7191b314337608ded9c203fb446f4aa46f747e041c9215632edb93a4394c3",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Taiwan Campervan Customer Stories｜Real Trips from Taipei｜Joy Forest Campervan Rental",
+      "ogType": "website",
       "schemaType": [
         "WebPage",
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/baishawan-surf-campervan-relax/index.html",
@@ -534,6 +850,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/baishawan-surf-campervan-relax/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/baishawan-surf-campervan-skylight-relax.png",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--baishawan-surf-campervan-relax.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/baishawan-surf-campervan-skylight-relax.png",
+      "ogImageKey": "4b7ff7ee3fa8acd33f0186689104ebd06581867e8b5f86dcca8c19676f499643",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Traveler on campervan bed looking up through skylight at blue sky—relaxed post-swim AC break",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -541,17 +862,21 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/british-australian-guests-taiwan-campervan-road-trip/index.html",
       "route": "/en/trip-stories/british-australian-guests-taiwan-campervan-road-trip/",
       "title": "A British Traveler from Australia Discovers Taiwan by Campervan",
-      "description": "A British traveler based in Australia stopped merely transiting through Taiwan and explored it for the first time—from Taipei&#39;s airport gateway to the coast, mountains, Sun Moon Lake and a final half-day in Taipei.",
+      "description": "A British traveler based in Australia stopped merely transiting through Taiwan and explored it for the first time—from Taipei's airport gateway to the coast, mountains, Sun Moon Lake and a final half-day in Taipei.",
       "canonical": "https://van.joyforest.tw/en/trip-stories/british-australian-guests-taiwan-campervan-road-trip/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/british-australian-guests-taiwan-campervan-road-trip/hualien-mountain-campsite-sunset.webp",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--british-australian-guests-taiwan-campervan-road-trip.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/british-australian-guests-taiwan-campervan-road-trip/hualien-mountain-campsite-sunset.webp",
+      "ogImageKey": "17f60cc476ea2317c4299d60cbf36861914e84fb6c696e26a270b05dd6a607fb",
+      "ogImageGenerated": true,
+      "ogImageAlt": "A British traveler based in Australia camping with a Taiwan campervan at sunset in the Hualien mountains",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -559,8 +884,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/bunker-campsite-glamping-romantic-dinner-starry-night/index.html",
@@ -570,6 +894,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/bunker-campsite-glamping-romantic-dinner-starry-night/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/joyforest-bunker-campsite-glamping-van-string-lights-twilight-dinner.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--bunker-campsite-glamping-romantic-dinner-starry-night.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/joyforest-bunker-campsite-glamping-van-string-lights-twilight-dinner.jpg",
+      "ogImageKey": "cc74751b7a02a839a48139d892c7edd0d41cea1c2e6efa5c3914a9ee6b0bcd17",
+      "ogImageGenerated": true,
+      "ogImageAlt": "White campervan on Bunker Campsite grass at blue hour, string lights, folding wood table and small teepee—romantic van-side dinner setup",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -577,8 +906,29 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
+    },
+    {
+      "file": "en/trip-stories/campervan-driving-safety-low-clearance-scratches/index.html",
+      "route": "/en/trip-stories/campervan-driving-safety-low-clearance-scratches/",
+      "title": "Campervan Driving Safety｜Avoiding Narrow Alleys, Low Signs, Awnings and Scrapes｜Taiwan",
+      "description": "Real examples show how to judge clearance near narrow alleys, utility poles, low signs and awnings in Taiwan, what to do after contact, and how repair costs and insurance differ.",
+      "canonical": "https://van.joyforest.tw/en/trip-stories/campervan-driving-safety-low-clearance-scratches/",
+      "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/campervan-driving-safety-low-clearance/taipei-old-street-low-signs-awning-clearance-risk.webp",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--campervan-driving-safety-low-clearance-scratches.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/campervan-driving-safety-low-clearance/taipei-old-street-low-signs-awning-clearance-risk.webp",
+      "ogImageKey": "547c3f11e1f2deb741e6755038433563c1f9d3202b38d43f5ecf71b564b41405",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Older Taipei commercial street with many low projecting signs and awnings, illustrating side and overhead clearance risks for a three-metre-high campervan",
+      "ogType": "article",
+      "schemaType": [
+        "Article",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "noindex": false
     },
     {
       "file": "en/trip-stories/campervan-meetup-gathering/index.html",
@@ -588,6 +938,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/campervan-meetup-gathering/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/customer-campervan-christmas-family-gathering-camping-club-collage.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--campervan-meetup-gathering.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/customer-campervan-christmas-family-gathering-camping-club-collage.jpg",
+      "ogImageKey": "480de2a5aa2b6af51e79024a8ce8a469b18064df559d7e84d64fb94e6eb610bd",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Family camping meetup Christmas theme nine-panel collage",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -595,8 +950,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/couple-friends-photo-trip/index.html",
@@ -606,6 +960,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/couple-friends-photo-trip/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/couple-friends-photo-trip.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--couple-friends-photo-trip.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/couple-friends-photo-trip.jpg",
+      "ogImageKey": "1fef510546762ff1a8d6a9f72393eb4d07334bf54ddf0a3540ed4d4e8b61f44d",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Friends and couples on a campervan trip with outdoor string lights",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -613,8 +972,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/customer-trip-moments/index.html",
@@ -624,6 +982,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/customer-trip-moments/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/customer-group-five-grass-campervan-kenting-travel.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--customer-trip-moments.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/customer-group-five-grass-campervan-kenting-travel.jpg",
+      "ogImageKey": "acb3ccb77fdbe199417d5a7ba801b36f0f249bd22d801a85ef7c55aec4b89e56",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Five travelers happy group photo on Kenting grass with campervan",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -631,8 +994,29 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
+    },
+    {
+      "file": "en/trip-stories/east-coast-alishan-sun-moon-lake-campervan-story/index.html",
+      "route": "/en/trip-stories/east-coast-alishan-sun-moon-lake-campervan-story/",
+      "title": "Nine Days by Campervan in Taiwan | East Coast, Zhiben, Alishan & Sun Moon Lake",
+      "description": "Two international travelers share their nine-day Taiwan campervan trip, six photos, and favorite stops on the east coast, in Zhiben, at Alishan, and at Sun Moon Lake.",
+      "canonical": "https://van.joyforest.tw/en/trip-stories/east-coast-alishan-sun-moon-lake-campervan-story/",
+      "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/east-coast-alishan-sun-moon-lake-campervan-story/misty-mountain-campervan-cover.webp",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--east-coast-alishan-sun-moon-lake-campervan-story.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/east-coast-alishan-sun-moon-lake-campervan-story/misty-mountain-campervan-cover.webp",
+      "ogImageKey": "c24e3a5431f7b996154bd017cf93b96c9db129a8973d6eb404dac72ee449981a",
+      "ogImageGenerated": true,
+      "ogImageAlt": "A blue and white campervan and two camp chairs on gravel beneath misty mountains",
+      "ogType": "article",
+      "schemaType": [
+        "Article",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "noindex": false
     },
     {
       "file": "en/trip-stories/event-support-van/index.html",
@@ -642,6 +1026,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/event-support-van/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/event-support-van.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--event-support-van.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/event-support-van.jpg",
+      "ogImageKey": "a0a8ee4786d83479eb2cea333205eed6fcd8e0a6253050c5e11f4932e3e4f1f0",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Campervan as outdoor event lounge and support vehicle",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -649,17 +1038,21 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/family-beginner-3-days/index.html",
       "route": "/en/trip-stories/family-beginner-3-days/",
       "title": "Three Days, Two Nights in a Campervan: A Slow Trip for First-Timers｜Taiwan",
-      "description": "First time renting a campervan? Don&#39;t pack the schedule too tight. This guide covers a relaxed three-day, two-night slow tri… Campervan rental in Taipei, Taiwan.",
+      "description": "First time renting a campervan? Don't pack the schedule too tight. This guide covers a relaxed three-day, two-night slow tri… Campervan rental in Taipei, Taiwan.",
       "canonical": "https://van.joyforest.tw/en/trip-stories/family-beginner-3-days/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/family-beginner-3-days.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--family-beginner-3-days.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/family-beginner-3-days.jpg",
+      "ogImageKey": "15bad986100bbf78bf6b4ce8c8c2018d91fc064821f539ee7b8df49a2664ec9c",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Campervan parked beside an outdoor campsite, ideal for a family three-day two-night trip",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -667,8 +1060,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/hola-campervan-brand-case/index.html",
@@ -678,6 +1070,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/hola-campervan-brand-case/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/hola-snow-touch-outdoor-popup-tent.png",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--hola-campervan-brand-case.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/hola-snow-touch-outdoor-popup-tent.png",
+      "ogImageKey": "35a6ef2b400ba1ef304fbc37af2238780b6d1d79be7d2330d32a3661861349e5",
+      "ogImageGenerated": true,
+      "ogImageAlt": "HOLA SNOW TOUCH heat-relief pop-up: white-and-blue striped campervan under white tent with brand setup",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -685,8 +1082,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/hot-spring-campervan-overnight-taiwan/index.html",
@@ -696,6 +1092,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/hot-spring-campervan-overnight-taiwan/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/hot-spring-campervan-overnight/guanziling-sen-spa-infinity-pool-twilight.webp",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--hot-spring-campervan-overnight-taiwan.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/hot-spring-campervan-overnight/guanziling-sen-spa-infinity-pool-twilight.webp",
+      "ogImageKey": "9f96550c6db83226ded066c4a279043a5c5732631d009280f7facd018abddb67",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Guanziling Sen Spa mountain view and hot-spring pool at twilight, a real Taiwan Campervan + Hot Spring example",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -703,8 +1104,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/hsinchu-bride-lounge-campervan-story/index.html",
@@ -714,6 +1114,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/hsinchu-bride-lounge-campervan-story/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/hsinchu-generals-village-campervan-bride-dressing-lounge-wedding.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--hsinchu-bride-lounge-campervan-story.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/hsinchu-generals-village-campervan-bride-dressing-lounge-wedding.jpg",
+      "ogImageKey": "54e5fac6ac6de2ed895cd96d5d94dc47dbedf02615d0a4b7a4f586980961afa3",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Campervan parked beside red-brick Hsinchu village building as wedding bridal lounge",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -721,8 +1126,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/international-guests-israel-surf-loop/index.html",
@@ -732,6 +1136,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/international-guests-israel-surf-loop/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/israeli-guests-taipei-regent-handover-campervan-island-surf-trip.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--international-guests-israel-surf-loop.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/israeli-guests-taipei-regent-handover-campervan-island-surf-trip.jpg",
+      "ogImageKey": "a82a4ff3fc810ea742a9bfd7848623095fffea23cd91b1d608d75c0076f11441",
+      "ogImageGenerated": true,
+      "ogImageAlt": "International travelers group photo with campervan at Taipei street handover",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -739,17 +1148,21 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/israeli-women-taiwan-campervan-road-trip/index.html",
       "route": "/en/trip-stories/israeli-women-taiwan-campervan-road-trip/",
       "title": "Two Israeli Women’s 9-Day Taiwan Campervan Road Trip | East Coast, Green Island, Kenting & Sun Moon Lake",
-      "description": "A detailed nine-day Taiwan campervan route by two Israeli women: Dong&#39;ao, Ocean Chill in Hualien, Green Island&#39;s ocean hot spring, Dawang in Zhiben, Kenting and two lake-view nights at Sun Moon Lake.",
+      "description": "A detailed nine-day Taiwan campervan route by two Israeli women: Dong'ao, Ocean Chill in Hualien, Green Island's ocean hot spring, Dawang in Zhiben, Kenting and two lake-view nights at Sun Moon Lake.",
       "canonical": "https://van.joyforest.tw/en/trip-stories/israeli-women-taiwan-campervan-road-trip/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/israeli-women-taiwan-campervan-road-trip/israeli-friends-taiwan-road-trip-cover.webp",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--israeli-women-taiwan-campervan-road-trip.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/israeli-women-taiwan-campervan-road-trip/israeli-friends-taiwan-road-trip-cover.webp",
+      "ogImageKey": "fd2babe128826e09f1946fb870ca545b051e0a568355635cb1f2c3b767cda6c2",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Two Israeli women singing happily during a nine-day Taiwan campervan road trip along the east coast, Green Island, Kenting and Sun Moon Lake",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -758,8 +1171,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/joyforest-campervan-born-container-factory-assembly/index.html",
@@ -769,6 +1181,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/joyforest-campervan-born-container-factory-assembly/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/joyforest-campervan-manufacturing-assembly-process.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--joyforest-campervan-born-container-factory-assembly.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/joyforest-campervan-manufacturing-assembly-process.jpg",
+      "ogImageKey": "03e604bae70e1c23a24c9750a9a459bfa9e39fc484e2d3139bb8031c3e2a7d24",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Joy Forest Campervan Rental campervan factory assembly: white-and-blue body on build stand, side door open—dream taking shape on site",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -776,8 +1193,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/kenting-voucher/index.html",
@@ -787,6 +1203,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/kenting-voucher/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/kenting-campervan-aerial-palm-coast-beach.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--kenting-voucher.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/kenting-campervan-aerial-palm-coast-beach.jpg",
+      "ogImageKey": "11da22885d5e5205c01357cbc9f5e7c965e8dd064cf471d45d064cc5ff1c359a",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Kenting palm coast aerial with white campervan",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -794,8 +1215,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/kenting-yilan-starry-night-campervan-timelapse/index.html",
@@ -805,6 +1225,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/kenting-yilan-starry-night-campervan-timelapse/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/kenting-campervan-night-timelapse-milky-way-stars-poster.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--kenting-yilan-starry-night-campervan-timelapse.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/kenting-campervan-night-timelapse-milky-way-stars-poster.jpg",
+      "ogImageKey": "1942a8bf45085eda437d505f38ddb6ed6b766b77f6a02cf134af3851704653dc",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Kenting campervan night timelapse still: Milky Way and stars over camp",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -812,17 +1237,21 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/miaoli-cape-paradise-car-camping-story/index.html",
       "route": "/en/trip-stories/miaoli-cape-paradise-car-camping-story/",
       "title": "Miaoli Cape Paradise｜Wind turbines at dusk & coastal van-camping inspiration｜Taiwan",
-      "description": "Miaoli&#39;s open coast with wind turbines at blue hour—how seaside van-camping feels and what to plan for; parking and overnigh… Campervan rental in Taipei, Taiwan.",
+      "description": "Miaoli's open coast with wind turbines at blue hour—how seaside van-camping feels and what to plan for; parking and overnigh… Campervan rental in Taipei, Taiwan.",
       "canonical": "https://van.joyforest.tw/en/trip-stories/miaoli-cape-paradise-car-camping-story/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/miaoli-cape-paradise-campervan-wind-turbine-coastal-car-camping-twilight.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--miaoli-cape-paradise-car-camping-story.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/miaoli-cape-paradise-campervan-wind-turbine-coastal-car-camping-twilight.jpg",
+      "ogImageKey": "03898cd8266f18e240930ef6e719fb76992654a51e7b982054620aaf897e0240",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Campervan and wind turbine at Miaoli coast in twilight van-camping mood",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -830,8 +1259,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/mountain-camping-van/index.html",
@@ -841,6 +1269,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/mountain-camping-van/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/wuling-farm-mountain-road-rime-ice-campervan-winter.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--mountain-camping-van.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/wuling-farm-mountain-road-rime-ice-campervan-winter.jpg",
+      "ogImageKey": "a315e5045ebe55bb5faf92ae0deb491d4b082f0e4d4e954a44a76ac8566c7239",
+      "ogImageGenerated": true,
+      "ogImageAlt": "White-and-blue campervan beside rime-ice forest on the Wuling mountain highway—Central Cross-Island and highland overnight trip",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -848,8 +1281,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/north-coast-weekend-campervan-itinerary/index.html",
@@ -859,6 +1291,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/north-coast-weekend-campervan-itinerary/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/north-coast-campervan-seaside-overnight-view.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--north-coast-weekend-campervan-itinerary.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/north-coast-campervan-seaside-overnight-view.jpg",
+      "ogImageKey": "5de650c7fa52eae42ed2df14bc267a96f23c9e8223ab03636b2a60e0e5170a15",
+      "ogImageGenerated": true,
+      "ogImageAlt": "North Coast campervan seaside overnight—wake to ocean view",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -866,8 +1303,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/philips-campervan-brand-case/index.html",
@@ -877,6 +1313,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/philips-campervan-brand-case/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/philips-campervan-portable-power-ad-mountain-road-golden-hour.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--philips-campervan-brand-case.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/philips-campervan-portable-power-ad-mountain-road-golden-hour.jpg",
+      "ogImageKey": "79c072a4eda4b2837560eb89f4bd4a6567afeb7a9effa4913a6bded29ad89d3a",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Philips ad still: campervan on forest highway at golden-hour aerial",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -885,8 +1326,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/rakuten-girls-taoyuan-campervan-birthday-glamping/index.html",
@@ -896,6 +1336,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/rakuten-girls-taoyuan-campervan-birthday-glamping/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/rakuten-girls-taoyuan-campervan-group-selfie-campsite.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--rakuten-girls-taoyuan-campervan-birthday-glamping.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/rakuten-girls-taoyuan-campervan-group-selfie-campsite.jpg",
+      "ogImageKey": "b7394f44cfff5a724e3921ed0517fbff09f3ff4da9985125b8a817cffcb2ce92",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Sunny Taoyuan camp, travelers happy group photo before blue-white campervan—Rakuten Girls aesthetic camping birthday trip",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -904,17 +1349,21 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
-      "file": "en/trip-stories/seaside-van-trip/index.html",
-      "route": "/en/trip-stories/seaside-van-trip/",
-      "title": "Honeymoon Bay Van Camping｜Taiwan",
-      "description": "Honeymoon Bay in Yilan&#39;s Toucheng sits right by the coast—a short walk to the sand, perfect for slowing down in a campervan.… Campervan rental in Taipei, Taiwan.",
-      "canonical": "https://van.joyforest.tw/en/trip-stories/seaside-van-trip/",
-      "heroImage": "https://van.joyforest.tw/images/trip-stories/seaside-van-trip.jpg",
-      "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--seaside-van-trip.jpg",
+      "file": "en/trip-stories/seaside-campervan-overnight-taiwan/index.html",
+      "route": "/en/trip-stories/seaside-campervan-overnight-taiwan/",
+      "title": "Independent Coastal Campervan Stays｜How to Find and Check a Seaside Spot｜Taiwan",
+      "description": "A practical guide to finding a possible coastal campervan overnight spot with Google Maps, satellite view and Street View—plus on-site, safety and low-impact checks for Taiwan.",
+      "canonical": "https://van.joyforest.tw/en/trip-stories/seaside-campervan-overnight-taiwan/",
+      "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/seaside-campervan-overnight/joyforest-campervan-coastal-roadside-parking-enhanced.webp",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--seaside-campervan-overnight-taiwan.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/seaside-campervan-overnight/joyforest-campervan-coastal-roadside-parking-enhanced.webp",
+      "ogImageKey": "d1f0369c6c8ff7aa4b7084971eb00a5371dc3fb55214b93e321264259f62c412",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Joy Forest campervan parked on a level pull-off beside a quiet coastal road with an open sea view",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -922,8 +1371,29 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
+    },
+    {
+      "file": "en/trip-stories/seaside-van-trip/index.html",
+      "route": "/en/trip-stories/seaside-van-trip/",
+      "title": "Honeymoon Bay Van Camping｜Taiwan",
+      "description": "Honeymoon Bay in Yilan's Toucheng sits right by the coast—a short walk to the sand, perfect for slowing down in a campervan.… Campervan rental in Taipei, Taiwan.",
+      "canonical": "https://van.joyforest.tw/en/trip-stories/seaside-van-trip/",
+      "heroImage": "https://van.joyforest.tw/images/trip-stories/seaside-van-trip.jpg",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--seaside-van-trip.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/seaside-van-trip.jpg",
+      "ogImageKey": "12b553fde1dc7d80d1ea68097a7a83afdfbbd5c4a3eb356cc8b32e25f05bf120",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Honeymoon Bay coast and campervan van-camping scene",
+      "ogType": "article",
+      "schemaType": [
+        "Article",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "noindex": false
     },
     {
       "file": "en/trip-stories/stargazing-sunroof/index.html",
@@ -933,6 +1403,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/stargazing-sunroof/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/stargazing-sunroof-night.png",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--stargazing-sunroof.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/stargazing-sunroof-night.png",
+      "ogImageKey": "03c6f27366e85b30653fdec98587220cccadb261557453fc2ae3fd62e11430c1",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Child on the cab-over bed looking up through the skylight at night trees, blue mood lighting and wood interior",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -940,8 +1415,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/taipei-north-coast-story/index.html",
@@ -951,6 +1425,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/taipei-north-coast-story/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/taipei-101-campervan-rental-departure-twilight-parking.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--taipei-north-coast-story.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/taipei-101-campervan-rental-departure-twilight-parking.jpg",
+      "ogImageKey": "040c9bab3df674fa3b75e4f7aa07751d8213be70667e1f2fcddda41d2c8ae3a5",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Campervan pickup at Taipei 101 at dusk, heading to North Coast overnight",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -958,8 +1437,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/taiwan-campervan-overnight-database/index.html",
@@ -969,6 +1447,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/taiwan-campervan-overnight-database/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/taiwan-counterclockwise-campervan-loop-13-days/joyforest-campervan-taiwan-coastal-sunset.webp",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--taiwan-campervan-overnight-database.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/taiwan-counterclockwise-campervan-loop-13-days/joyforest-campervan-taiwan-coastal-sunset.webp",
+      "ogImageKey": "62df84de9ad2b34cd365e9c7ff9c59a2fc484b93b53308de84259c68445b8f7a",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Blue-and-white Joy Forest Campervan Rental vehicle beside the Taiwan coast at sunset",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -976,8 +1459,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/taiwan-counterclockwise-campervan-loop-13-days/index.html",
@@ -987,6 +1469,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/taiwan-counterclockwise-campervan-loop-13-days/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/taiwan-counterclockwise-campervan-loop-13-days/joyforest-campervan-taiwan-coastal-sunset.webp",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--taiwan-counterclockwise-campervan-loop-13-days.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/taiwan-counterclockwise-campervan-loop-13-days/joyforest-campervan-taiwan-coastal-sunset.webp",
+      "ogImageKey": "7c7b34811a801f00da12d027dbc0b89f9f6a73cf8a638ea1701169abdc756b7c",
+      "ogImageGenerated": true,
+      "ogImageAlt": "A blue and white Joy Forest campervan beside the Taiwan coast at sunset, representing a 13-day counterclockwise road trip",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -994,8 +1481,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/vanlife-easy-women-couple/index.html",
@@ -1005,6 +1491,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/vanlife-easy-women-couple/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/woman-campervan-outdoor-cooking-vanlife-picnic.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--vanlife-easy-women-couple.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/woman-campervan-outdoor-cooking-vanlife-picnic.jpg",
+      "ogImageKey": "285583709065419d9503bf119fe39933d49da37194d8e257946f53ea21bf9d68",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Woman outdoor cooking in front of campervan",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1012,8 +1503,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/vietnam-friends-coastal-campervan-overnight/index.html",
@@ -1023,6 +1513,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/vietnam-friends-coastal-campervan-overnight/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/vietnam-friends-coastal-campervan-overnight.png",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--vietnam-friends-coastal-campervan-overnight.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/vietnam-friends-coastal-campervan-overnight.png",
+      "ogImageKey": "ea9e39ed6fa3564db0648d813a3c0f1fbd8bb19da7e0b371ed0fb8ced46817e4",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Seven young travelers in white summer clothes happy group photo at coastal stone wall and blue-white campervan—friends coastal overnight campervan trip",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1030,17 +1525,21 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/water-electric-campsite/index.html",
       "route": "/en/trip-stories/water-electric-campsite/",
       "title": "First campervan rental: why start at a campsite with hookups?｜Taiwan",
-      "description": "For a first campervan trip, choose a managed campsite with water, electric, and bathrooms. You&#39;ll learn power, charging, wat… Campervan rental in Taipei, Taiwan.",
+      "description": "For a first campervan trip, choose a managed campsite with water, electric, and bathrooms. You'll learn power, charging, wat… Campervan rental in Taipei, Taiwan.",
       "canonical": "https://van.joyforest.tw/en/trip-stories/water-electric-campsite/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/water-electric-campsite.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--water-electric-campsite.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/water-electric-campsite.jpg",
+      "ogImageKey": "b571cb43283e22a0536315f8c2a998ba556edbeb3a4265799cf96b18328e397a",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Beginner campervan at a campsite with water and electric hookups",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1048,8 +1547,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "en/trip-stories/wuling-farm-campervan-story/index.html",
@@ -1059,6 +1557,11 @@
       "canonical": "https://van.joyforest.tw/en/trip-stories/wuling-farm-campervan-story/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/wuling-farm-mountain-road-rime-ice-campervan-winter.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/en--trip-stories--wuling-farm-campervan-story.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/wuling-farm-mountain-road-rime-ice-campervan-winter.jpg",
+      "ogImageKey": "4356fe2e321593e95c3f39c26306faf04243eb2dbfa3652d515c711768278de1",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Campervan beside rime-covered forest on Wuling mountain highway",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1066,8 +1569,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "index.html",
@@ -1077,14 +1579,46 @@
       "canonical": "https://van.joyforest.tw/",
       "heroImage": "https://van.joyforest.tw/assets/images/home/joyforest-campervan-at-white-villa-staycation-hero/joyforest-campervan-at-white-villa-staycation-hero-1200.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/zh--home.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/home/joyforest-campervan-at-white-villa-staycation-hero/joyforest-campervan-at-white-villa-staycation-hero-1200.jpg",
+      "ogImageKey": "70d27ede361b4aee90b57175d0aa38f29bc17b46c97cb4d2b1a59d06f61f6e8e",
+      "ogImageGenerated": true,
+      "ogImageAlt": "淺藍與白色露營車停於紅瓦白別墅前碎石車道與草坪｜揪好森台北露營車到府交車主視覺",
+      "ogType": "website",
       "schemaType": [
         "Organization",
         "WebSite",
         "LocalBusiness",
-        "WebPage"
+        "City",
+        "WebPage",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
+    },
+    {
+      "file": "pages/admin-contracts.html",
+      "route": "/pages/admin-contracts",
+      "title": "訂車行事曆與合約｜揪好森 Joy Forest 露營車管理",
+      "description": "",
+      "canonical": "",
+      "heroImage": "",
+      "ogImage": "",
+      "ogImageAlt": "",
+      "ogType": "website",
+      "schemaType": [],
+      "noindex": true
+    },
+    {
+      "file": "pages/admin.html",
+      "route": "/pages/admin",
+      "title": "露營車管理後台｜揪好森 Joy Forest",
+      "description": "",
+      "canonical": "",
+      "heroImage": "",
+      "ogImage": "",
+      "ogImageAlt": "",
+      "ogType": "website",
+      "schemaType": [],
+      "noindex": true
     },
     {
       "file": "pages/availability.html",
@@ -1093,6 +1627,11 @@
       "description": "查詢揪好森露營車檔期：清楚標示可預約、可候補、已預訂與不可預訂日期。問號詢問顯示可候補，完成訂金者優先。",
       "canonical": "https://van.joyforest.tw/pages/availability",
       "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/pages--availability.jpg",
+      "ogImageKey": "dbcfcf10e4e707c261b4d436c7a8235438e821e55f45822f4f70ad7e0b1b2e28",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車檔期查詢｜可預約、可候補與已預訂日期｜揪好森",
+      "ogType": "website",
       "schemaType": [
         "WebPage",
         "WebSite"
@@ -1102,112 +1641,172 @@
     {
       "file": "pages/booking-guide.html",
       "route": "/pages/booking-guide",
-      "title": "露營車使用教學｜水電、衛浴、床鋪與駕駛主題導覽",
-      "description": "揪好森露營車使用教學主頁：交車與車內外、駕駛安全與保險、電、補水熱水、戶外影音、床鋪與室內使用六個主題，手機快速點選閱讀。",
+      "title": "露營車使用教學｜7 分鐘影片＋中英圖文操作手冊｜Joyforest",
+      "description": "7 分 17 秒實車教學影片，附中英文字幕。看影片能更清楚了解操作，再搭配鑰匙、行車、補水、接電、衛浴與變床的圖文步驟查閱。",
       "canonical": "https://van.joyforest.tw/pages/booking-guide",
       "heroImage": "https://van.joyforest.tw/assets/images/guide/taipei-campervan-rental-scenic-coast-guide-hero.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--booking-guide.jpg",
+      "ogImageSourceOverride": "https://van.joyforest.tw/assets/video/campervan-bilingual-operation-guide-poster.webp",
+      "ogImageSource": "https://van.joyforest.tw/assets/video/campervan-bilingual-operation-guide-poster.webp",
+      "ogImageKey": "e49e55f6ae458db91da5b92587a3ce210b4a2ad466fc09fef78e2fffdba27c37",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車實車操作教學｜7 分 17 秒｜中英文字幕",
+      "ogType": "website",
       "schemaType": [
-        "CollectionPage",
-        "BreadcrumbList",
-        "WebPage"
+        "WebPage",
+        "VideoObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/booking-guide/beds.html",
       "route": "/pages/booking-guide/beds",
-      "title": "露營車床鋪變形與室內使用教學｜揪好森",
-      "description": "觀看餐桌區變成雙人床的影片，認識固定額頭床與客廳變形床的位置及建議睡眠人數。",
+      "title": "餐桌變床與床鋪｜Joyforest",
+      "description": "跟著揪好森實車照片，操作桌腳開關、降下桌面並拼好坐墊，將餐桌區轉成下舖。附固定上舖與出發前復原提醒。",
       "canonical": "https://van.joyforest.tw/pages/booking-guide/beds",
       "heroImage": "https://van.joyforest.tw/assets/images/booking-guide/living-area-table-to-double-bed-tutorial-poster.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--booking-guide--beds.jpg",
+      "ogImageSourceOverride": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-converted-dinette-bed.webp",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-converted-dinette-bed.webp",
+      "ogImageKey": "86845a62feb51b32ed8426f7b1a0fb422ec1ac6180cfd2d0e8b4ca6d4b3b2577",
+      "ogImageGenerated": true,
+      "ogImageAlt": "座墊、細長墊與靠背拼成下舖",
+      "ogType": "website",
       "schemaType": [
         "WebPage"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/booking-guide/driving-safety.html",
       "route": "/pages/booking-guide/driving-safety",
-      "title": "露營車駕駛安全與保險｜車高、押金與車損責任",
-      "description": "露營車其實不難開：掌握約 3 公尺車高、轉彎與停車，再了解保險保障、NT$5,000 押金、一般刮痕與重大車損責任。",
+      "title": "露營車駕駛安全與保險｜車高、停車與下坡煞車",
+      "description": "露營車安全教學：車高約 3 公尺、車長約 5 公尺，高山下坡每半小時休息至少 10 分鐘，煞車變軟立即安全停車，並了解轉彎、乘坐、保險、押金與車損責任。",
       "canonical": "https://van.joyforest.tw/pages/booking-guide/driving-safety",
       "heroImage": "https://van.joyforest.tw/assets/images/guide/taipei-campervan-rental-driving-safety-height-parking.png",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--booking-guide--driving-safety.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/guide/taipei-campervan-rental-driving-safety-height-parking.png",
+      "ogImageKey": "976ffd1ce5800a6dcd8b09d1e139cd64790eb09bbc3c32faa286005e94f38781",
+      "ogImageGenerated": true,
+      "ogImageAlt": "台北露營車出租駕駛安全教學圖：標示車高三公尺與車長需注意雨遮招牌路樹、地下停車場不可進入，以及停車格後懸溢出與右後角碰撞提醒。",
+      "ogType": "website",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
+    },
+    {
+      "file": "pages/booking-guide/equipment-quick-guide.html",
+      "route": "/pages/booking-guide/equipment-quick-guide",
+      "title": "露營車設備小卡使用說明｜揪好森",
+      "description": "看懂發電機專用汽油桶、露營車駕駛與柴油加油，以及露營桌椅使用方式。",
+      "canonical": "https://van.joyforest.tw/pages/booking-guide/equipment-quick-guide",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/pages--booking-guide--equipment-quick-guide.jpg",
+      "ogImageSourceOverride": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-white-charging-plug.webp",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-white-charging-plug.webp",
+      "ogImageKey": "790824177a12ffea9d2596476bed7b958d285e41e147e7f3d45029ecc32d9008",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車車廂外接 110V 充電使用的白色插頭",
+      "ogImageSourceAlt": "露營車車廂外接 110V 充電使用的白色插頭",
+      "ogType": "website",
+      "schemaType": [
+        "WebPage",
+        "WebSite",
+        "ImageObject"
+      ],
+      "noindex": false
     },
     {
       "file": "pages/booking-guide/outdoor-entertainment.html",
       "route": "/pages/booking-guide/outdoor-entertainment",
-      "title": "露營車戶外電影設備使用教學｜手機投影・HDMI・AUX｜揪好森",
-      "description": "揪好森露營車戶外電影設備教學：用 Type-C 轉 HDMI 連接手機與投影機，再以 3.5 mm 音源線接上藍牙喇叭 AUX，附圖解與無聲排查。",
+      "title": "車外設備、收納與影音｜Joyforest",
+      "description": "查閱車邊帳、側桌、入口踏凳與收納位置，並看圖學會架設戶外投影機、布幕及連接喇叭。",
       "canonical": "https://van.joyforest.tw/pages/booking-guide/outdoor-entertainment",
       "heroImage": "https://van.joyforest.tw/assets/images/booking-guide/outdoor-entertainment/campervan-outdoor-cinema-connection-guide.webp",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--booking-guide--outdoor-entertainment.jpg",
+      "ogImageSourceOverride": "https://van.joyforest.tw/assets/images/booking-guide/outdoor-entertainment/campervan-outdoor-cinema-projector-speaker-setup.webp",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/booking-guide/outdoor-entertainment/campervan-outdoor-cinema-projector-speaker-setup.webp",
+      "ogImageKey": "1910fb703353e36c13ea5ee9bed7c3180979c09b4b9cea870fef3f9dd3b723f8",
+      "ogImageGenerated": true,
+      "ogImageAlt": "左側投影機架在三腳架上，右側桌面上是木質外觀的藍牙喇叭",
+      "ogType": "website",
       "schemaType": [
-        "HowTo",
         "WebPage"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/booking-guide/power-air-conditioning.html",
       "route": "/pages/booking-guide/power-air-conditioning",
-      "title": "露營車電、充電與冷氣使用教學｜揪好森",
-      "description": "看懂庫侖計的百分比、Ah、伏特數、安培數與瓦數，安排冷氣用電、露營區接電與內建發電機充電。",
+      "title": "接電、發電機與用電排查｜Joyforest",
+      "description": "看圖辨認營區接電與發電機共用的白色插頭，查閱電量面板、充電調整、跳電排查與還車前檢查。",
       "canonical": "https://van.joyforest.tw/pages/booking-guide/power-air-conditioning",
       "heroImage": "https://van.joyforest.tw/assets/images/guide/taipei-campervan-power-monitor-panel-voltage-current-watt-guide.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--booking-guide--power-air-conditioning.jpg",
+      "ogImageSourceOverride": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-generator-controls.webp",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-generator-controls.webp",
+      "ogImageKey": "fa7ad46ee2badc4ace10061e0cc4c172d47fcd77717f7890014e7221330a6ece",
+      "ogImageGenerated": true,
+      "ogImageAlt": "依面板數字 1、2、3、4 操作",
+      "ogType": "website",
       "schemaType": [
         "WebPage"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/booking-guide/vehicle-and-driving.html",
       "route": "/pages/booking-guide/vehicle-and-driving",
-      "title": "露營車交車與車內外整體介紹｜使用教學",
-      "description": "先看完整導覽影片，再認識交車流程、鑰匙用途、車外設備位置與車內配置。",
+      "title": "行車與車外設備｜Joyforest",
+      "description": "從三把鑰匙到三路監視器，了解交車後的行車準備、倒車視角，以及停好車後使用側桌與車邊帳的步驟。",
       "canonical": "https://van.joyforest.tw/pages/booking-guide/vehicle-and-driving",
       "heroImage": "https://van.joyforest.tw/assets/images/guide/taipei-campervan-rental-exterior-equipment-labeled-coast.png",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--booking-guide--vehicle-and-driving.jpg",
+      "ogImageSourceOverride": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-three-camera-monitor.webp",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-three-camera-monitor.webp",
+      "ogImageKey": "3d8f949ee5a05b423ed3d147d42f63480358bb54de4ac854d0d6f6e9c7ff303e",
+      "ogImageGenerated": true,
+      "ogImageAlt": "三個畫面：正後方、俯視、右後角",
+      "ogType": "website",
       "schemaType": [
         "WebPage"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/booking-guide/water-bathroom-toilet.html",
       "route": "/pages/booking-guide/water-bathroom-toilet",
-      "title": "露營車補水、熱水與沖洗教學｜揪好森",
-      "description": "如何補充 110 公升清水、使用熱水與車外沖腳蓮蓬頭，並認識馬桶分解劑與瓦斯位置。",
+      "title": "補水、衛浴與馬桶｜Joyforest",
+      "description": "辨認清水口、柴油口與尿素蓋，查閱車內淋浴與馬桶操作、分解液用法，以及污物箱的取出與清理。",
       "canonical": "https://van.joyforest.tw/pages/booking-guide/water-bathroom-toilet",
       "heroImage": "https://van.joyforest.tw/assets/images/guide/taipei-campervan-outdoor-shower-head-left-rear-rinse-guide.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--booking-guide--water-bathroom-toilet.jpg",
+      "ogImageSourceOverride": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-water-fill-lock.webp",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/booking-guide/walkthrough/campervan-water-fill-lock.webp",
+      "ogImageKey": "37c69fa13c5f3c62050c7a53d1fa576bf2ac1afc37dd12960b34cd6ebab37008",
+      "ogImageGenerated": true,
+      "ogImageAlt": "右側 WATER 清水口",
+      "ogType": "website",
       "schemaType": [
         "WebPage"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/campervan-insurance.html",
       "route": "/pages/campervan-insurance",
       "title": "露營車保險與車損責任｜保障額度、押金與理賠說明｜揪好森",
-      "description": "揪好森露營車保險完整說明：第三人及乘客超額責任每事故最高 NT$2,000 萬、乘客與車體保障、一般事故責任上限、NT$5,000 押金用途，以及露營車廂與設備損傷處理。",
+      "description": "每次租車已含基本汽車保險，保障及費用皆以新臺幣TWD標示。可自選加購自撞車損與營業損失責任減免，兩項合併每筆NT$2,800～5,800。",
       "canonical": "https://van.joyforest.tw/pages/campervan-insurance",
       "heroImage": "https://van.joyforest.tw/assets/images/guide/taipei-campervan-rental-scenic-coast-guide-hero.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--campervan-insurance.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/guide/taipei-campervan-rental-scenic-coast-guide-hero.jpg",
+      "ogImageKey": "f4dd9e5fa03318d31adfead7abd9decf37db64e0a4d23df416f2107179568a4b",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車保險與車損責任｜保障額度、押金與理賠說明｜揪好森",
+      "ogType": "website",
       "schemaType": [
         "WebPage",
         "BreadcrumbList",
@@ -1216,8 +1815,7 @@
         "Question",
         "Answer"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/campervan-overnight-ideas.html",
@@ -1225,16 +1823,22 @@
       "title": "露營車過夜方式｜四種台灣露營車旅行靈感｜揪好森",
       "description": "快速認識四種露營車過夜方式：正規露營區、海邊慢旅、溫泉車宿與親子路線。點進各篇看實拍、找點原則與出發前注意事項。",
       "canonical": "https://van.joyforest.tw/pages/campervan-overnight-ideas",
-      "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/seaside-campervan-overnight/oceanfront-campervan-rocky-shore.webp",
+      "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/seaside-campervan-overnight/joyforest-campervan-coastal-roadside-parking-enhanced.webp",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--campervan-overnight-ideas.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/seaside-campervan-overnight/joyforest-campervan-coastal-roadside-parking-enhanced.webp",
+      "ogImageKey": "a3e14a705ea2456e5c63cc7f460572e51b3b69e2b14987b78283f2016c5d55c7",
+      "ogImageGenerated": true,
+      "ogImageAlt": "揪好森露營車停在海岸小路旁的平整空地，前方是開闊海景",
+      "ogType": "website",
       "schemaType": [
         "CollectionPage",
         "BreadcrumbList",
         "ListItem",
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/campervan.html",
@@ -1244,14 +1848,63 @@
       "canonical": "https://van.joyforest.tw/pages/campervan",
       "heroImage": "https://van.joyforest.tw/assets/images/campervan/taipei-campervan-rental-white-rv-coastal-ocean-view-hero.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--campervan.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/campervan/taipei-campervan-rental-white-rv-coastal-ocean-view-hero.jpg",
+      "ogImageKey": "0cbf1a558eb0f632b9249fbdda32d4edd7d07523c9cdee4510bfad4e45c92f80",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車出租價格與車款｜3天2夜 NT$11,800 起｜揪好森",
+      "ogType": "website",
       "schemaType": [
         "WebPage",
+        "ImageObject",
         "Service",
         "OfferCatalog",
-        "BreadcrumbList"
+        "Offer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
+    },
+    {
+      "file": "pages/e-sign-contract-2026-10-02.html",
+      "route": "/pages/e-sign-contract-2026-10-02",
+      "title": "2026年10月2日露營車電子合約｜揪好森 Joy Forest 露營車出租",
+      "description": "",
+      "canonical": "https://van.joyforest.tw/pages/e-sign-contract-2026-10-02",
+      "heroImage": "",
+      "ogImage": "",
+      "ogImageAlt": "",
+      "ogType": "website",
+      "schemaType": [],
+      "noindex": true
+    },
+    {
+      "file": "pages/e-sign-contract-2026-10-07.html",
+      "route": "/pages/e-sign-contract-2026-10-07",
+      "title": "2026年10月7日露營車電子合約｜揪好森 Joy Forest 露營車出租",
+      "description": "",
+      "canonical": "https://van.joyforest.tw/pages/e-sign-contract-2026-10-07",
+      "heroImage": "",
+      "ogImage": "",
+      "ogImageAlt": "",
+      "ogType": "website",
+      "schemaType": [],
+      "noindex": true
+    },
+    {
+      "file": "pages/e-sign-contract-today.html",
+      "route": "/pages/e-sign-contract-today",
+      "title": "最近客人露營車電子合約｜揪好森 Joy Forest 露營車出租",
+      "description": "",
+      "canonical": "https://van.joyforest.tw/pages/e-sign-contract-today",
+      "heroImage": "",
+      "ogImage": "",
+      "ogImageAlt": "",
+      "ogType": "website",
+      "schemaType": [],
+      "noindex": true
     },
     {
       "file": "pages/e-sign-contract.html",
@@ -1260,6 +1913,9 @@
       "description": "",
       "canonical": "https://van.joyforest.tw/pages/e-sign-contract",
       "heroImage": "",
+      "ogImage": "",
+      "ogImageAlt": "",
+      "ogType": "website",
       "schemaType": [],
       "noindex": true
     },
@@ -1270,6 +1926,9 @@
       "description": "已整合進 /pages/booking-guide#quick-notes，本頁僅做前端 redirect。",
       "canonical": "https://van.joyforest.tw/pages/booking-guide",
       "heroImage": "",
+      "ogImage": "",
+      "ogImageAlt": "",
+      "ogType": "website",
       "schemaType": [],
       "noindex": true
     },
@@ -1280,6 +1939,9 @@
       "description": "已整合進 /pages/booking-guide.html，本頁僅做前端 redirect。",
       "canonical": "https://van.joyforest.tw/pages/booking-guide",
       "heroImage": "",
+      "ogImage": "",
+      "ogImageAlt": "",
+      "ogType": "website",
       "schemaType": [],
       "noindex": true
     },
@@ -1290,6 +1952,11 @@
       "description": "揪好森 Joy Forest 露營車出租的預約流程、訂金保留、行程變更與取消、個人資料使用方式。送出詢問不等於完成預約，實際條件以正式報價與合約為準。",
       "canonical": "https://van.joyforest.tw/pages/policies",
       "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/pages--policies.jpg",
+      "ogImageKey": "520375833ab8ac4fb58301ce4ac3a9bcbe2d6a14593b2a6dac86ce03420d6257",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車預約、訂金、取消與隱私說明｜揪好森",
+      "ogType": "website",
       "schemaType": [
         "WebPage"
       ],
@@ -1303,11 +1970,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/campervan-3days-2nights-trip-ideas",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/taiwan-north-coast-campervan-night-beach-stars-shore.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--campervan-3days-2nights-trip-ideas.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/taiwan-north-coast-campervan-night-beach-stars-shore.jpg",
+      "ogImageKey": "a531d516ae681678d2d2fc831b79508dd13b19913a2c458af364d402d55b0bfb",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車三天兩夜怎麼玩？新手也適合的慢遊行程建議｜揪好森",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/campervan-beginner-how-to-use.html",
@@ -1317,11 +1990,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/campervan-beginner-how-to-use",
       "heroImage": "https://van.joyforest.tw/assets/images/guide/hero-guide.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--campervan-beginner-how-to-use.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/guide/hero-guide.jpg",
+      "ogImageKey": "2d8a8a1a502914b95eb022be3c2cd1304cf9974992bd882a7328532c27bdc5b2",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車使用教學懶人包｜補水、排水、用電一次看懂｜揪好森",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/campervan-newbie-articles-learning-path.html",
@@ -1331,12 +2010,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/campervan-newbie-articles-learning-path",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/beginner-tent-camping.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--campervan-newbie-articles-learning-path.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/beginner-tent-camping.jpg",
+      "ogImageKey": "bb180177a77aa38b9ca2cbe500fdc85c2cbb795523007809c905af45d36f99af",
+      "ogImageGenerated": true,
+      "ogImageAlt": "草地上的露營帳篷（維基共享資源示意）",
+      "ogType": "article",
       "schemaType": [
         "WebPage",
-        "BreadcrumbList"
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/campervan-price-comparison.html",
@@ -1346,26 +2030,39 @@
       "canonical": "https://van.joyforest.tw/pages/resources/campervan-price-comparison",
       "heroImage": "https://van.joyforest.tw/assets/images/home/exterior-01.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--campervan-price-comparison.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/home/exterior-01.jpg",
+      "ogImageKey": "da533baf518ca5ef9148a20a134e9ff51f1ea11bc5c3ae253a35fb7665202a7b",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車租金怎麼算？平假日、加天與押金比較｜揪好森",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/campervan-rental-reviews-guide.html",
       "route": "/pages/resources/campervan-rental-reviews-guide",
-      "title": "租車心得與評價怎麼讀？露營車租賃前必看整理｜揪好森",
-      "description": "整理租露營車時評價與心得常見的觀察點：價格透明度、教學完整度、設備與客服，並附政府旅遊與公路參考連結。",
+      "title": "露營車出租真實評價｜Google 五星評論與客人原始截圖｜揪好森",
+      "description": "揪好森 Joy Forest 露營車出租真實客戶評價，逐則保留 Google 評論者頭像、帳號、五星、留言、旅程照片與原始推薦分享截圖。",
       "canonical": "https://van.joyforest.tw/pages/resources/campervan-rental-reviews-guide",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/rental-reviews-stars.png",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--campervan-rental-reviews-guide.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/rental-reviews-stars.png",
+      "ogImageKey": "4556cf3717f18854cef4516fead32186c39c64563d44cbe8ec8802aed426e05e",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車出租真實評價｜Google 五星評論與客人原始截圖｜揪好森",
+      "ogType": "article",
       "schemaType": [
         "WebPage",
-        "BreadcrumbList"
+        "WebSite",
+        "ImageObject",
+        "ItemList",
+        "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/campervan-resources-youtube-guide.html",
@@ -1375,11 +2072,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/campervan-resources-youtube-guide",
       "heroImage": "https://van.joyforest.tw/assets/images/home/entertainment-01.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--campervan-resources-youtube-guide.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/home/entertainment-01.jpg",
+      "ogImageKey": "868ced048624dcf9a557f858793d61bce1b2e436ffca27dba5271df52dcdca86",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車旅遊與使用資源整理｜影片、教學、攻略一次收藏｜揪好森",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/campervan-suitable-parking-stops-taiwan.html",
@@ -1389,12 +2092,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/campervan-suitable-parking-stops-taiwan",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/campsite-parking-area.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--campervan-suitable-parking-stops-taiwan.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/campsite-parking-area.jpg",
+      "ogImageKey": "008870d30ada8c6bf668d74a231c852010d435b9748056f3d17b7029ebc08de7",
+      "ogImageGenerated": true,
+      "ogImageAlt": "營區停車場與草地的俯瞰（維基共享資源示意）",
+      "ogType": "article",
       "schemaType": [
         "WebPage",
-        "BreadcrumbList"
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/campervan-vs-campsite.html",
@@ -1404,11 +2112,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/campervan-vs-campsite",
       "heroImage": "https://van.joyforest.tw/assets/images/home/camping-scene.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--campervan-vs-campsite.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/home/camping-scene.jpg",
+      "ogImageKey": "0daed511d99afb708286ecec6bdd669c7f041e08e9cc8390e324ea28da99f64b",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車出租和露營區住宿差在哪裡？新手怎麼選比較適合｜揪好森",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/campervan-water-electricity-checklist.html",
@@ -1418,12 +2132,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/campervan-water-electricity-checklist",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/water-tap-outdoor.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--campervan-water-electricity-checklist.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/water-tap-outdoor.jpg",
+      "ogImageKey": "144421ed0fde32cfe733395eaadc83b931df3baaac40f432d4746dadc75e9bde",
+      "ogImageGenerated": true,
+      "ogImageAlt": "戶外水龍頭與取水（維基共享資源示意）",
+      "ogType": "article",
       "schemaType": [
         "WebPage",
-        "BreadcrumbList"
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/customer-travel-photos-campervan-records.html",
@@ -1433,12 +2152,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/customer-travel-photos-campervan-records",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/rv-customer-travel-records.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--customer-travel-photos-campervan-records.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/rv-customer-travel-records.jpg",
+      "ogImageKey": "645fa22366a0e4187690ff058c2849354e51922af5211f701e81f92b4a811995",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車／自行式露營車停駐示意（維基共享資源，主題示意非特定租賃車款）",
+      "ogType": "article",
       "schemaType": [
         "WebPage",
-        "BreadcrumbList"
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/family-attractions-campervan-taiwan.html",
@@ -1448,12 +2172,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/family-attractions-campervan-taiwan",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/family-taipei-zoo-entrance.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--family-attractions-campervan-taiwan.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/family-taipei-zoo-entrance.jpg",
+      "ogImageKey": "9cde343b56b198cef12060b87df895655e22d41711dadaa16d7d83a8c381244f",
+      "ogImageGenerated": true,
+      "ogImageAlt": "臺北市立動物園入口（維基共享資源）",
+      "ogType": "article",
       "schemaType": [
         "WebPage",
-        "BreadcrumbList"
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/family-campervan-travel.html",
@@ -1463,11 +2192,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/family-campervan-travel",
       "heroImage": "https://van.joyforest.tw/assets/images/home/friends-group-campervan-trip.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--family-campervan-travel.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/home/friends-group-campervan-trip.jpg",
+      "ogImageKey": "41befa37f7aba7ae6701df24f6e85a278ca19d239306c9b9d77c66b7c921a6cf",
+      "ogImageGenerated": true,
+      "ogImageAlt": "親子露營車旅行適合嗎？有床位、有衛浴的新手玩法整理｜揪好森",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/family-friends-couple-event-campervan-cases.html",
@@ -1477,12 +2212,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/family-friends-couple-event-campervan-cases",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/family-friends-group-picnic.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--family-friends-couple-event-campervan-cases.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/family-friends-group-picnic.jpg",
+      "ogImageKey": "9cb9bda3e46df35b2f4810cea5a96039f4059b44695439d5c169c3042944d71d",
+      "ogImageGenerated": true,
+      "ogImageAlt": "戶外野餐聚會，多人與孩童同框（維基共享資源示意）",
+      "ogType": "article",
       "schemaType": [
         "WebPage",
-        "BreadcrumbList"
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/index.html",
@@ -1492,12 +2232,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/",
       "heroImage": "https://van.joyforest.tw/assets/images/campervan/taipei-campervan-rental-white-rv-coastal-ocean-view-hero.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/campervan/taipei-campervan-rental-white-rv-coastal-ocean-view-hero.jpg",
+      "ogImageKey": "cb00792b319b5719b426d8d9f00f376681f54fc812ae35bb51216ecb83de5f58",
+      "ogImageGenerated": true,
+      "ogImageAlt": "揪好森白色露營車海線公路主視覺｜台北露營車出租怎麼選文章封面",
+      "ogType": "website",
       "schemaType": [
         "WebPage",
-        "BreadcrumbList"
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/northern-taiwan-campervan-routes.html",
@@ -1507,12 +2252,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/northern-taiwan-campervan-routes",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/north-taiwan-yehliu.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--northern-taiwan-campervan-routes.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/north-taiwan-yehliu.jpg",
+      "ogImageKey": "b6e78ac41b47785bf7b5e7ddb878f8c68c62886e6134f9268c9fb266d0c3a902",
+      "ogImageGenerated": true,
+      "ogImageAlt": "野柳地質公園海蝕景觀（臺灣，維基共享資源）",
+      "ogType": "article",
       "schemaType": [
         "WebPage",
-        "BreadcrumbList"
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/taipei-campervan-rental-guide.html",
@@ -1522,11 +2272,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/taipei-campervan-rental-guide",
       "heroImage": "https://van.joyforest.tw/assets/images/campervan/taipei-campervan-rental-white-rv-coastal-ocean-view-hero.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--taipei-campervan-rental-guide.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/campervan/taipei-campervan-rental-white-rv-coastal-ocean-view-hero.jpg",
+      "ogImageKey": "f70abf3cd92f61c0f523dd3b2191f58fe7669aad1924650eca8937791f032c07",
+      "ogImageGenerated": true,
+      "ogImageAlt": "台北露營車出租怎麼選？新手租借前先看這篇｜揪好森",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/taipei-taoyuan-hsinchu-campervan.html",
@@ -1536,11 +2292,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/taipei-taoyuan-hsinchu-campervan",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/taipei-101-campervan-rental-departure-twilight-parking.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--taipei-taoyuan-hsinchu-campervan.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/taipei-101-campervan-rental-departure-twilight-parking.jpg",
+      "ogImageKey": "4f92718939830ace4bf431b3347922fa0fc842966f9f014ceaa7a83e33120322",
+      "ogImageGenerated": true,
+      "ogImageAlt": "桃園／新竹露營車出租｜指定地點送車範圍與費用｜揪好森",
+      "ogType": "article",
       "schemaType": [
-        "WebPage"
+        "WebPage",
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/taiwan-campsite-map-regions-guide.html",
@@ -1550,12 +2312,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/taiwan-campsite-map-regions-guide",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/taiwan-map-cia.png",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--taiwan-campsite-map-regions-guide.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/taiwan-map-cia.png",
+      "ogImageKey": "9d0163c555ad2e3deb63f77f49fb8301c0d9ebe5cebed278fe7ce454c0d5665e",
+      "ogImageGenerated": true,
+      "ogImageAlt": "臺灣地圖（CIA World Factbook 風格，維基共享資源）",
+      "ogType": "article",
       "schemaType": [
         "WebPage",
-        "BreadcrumbList"
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/taiwan-coastal-routes-campervan-five-itineraries.html",
@@ -1565,12 +2332,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/taiwan-coastal-routes-campervan-five-itineraries",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/coastal-kenting-beach.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--taiwan-coastal-routes-campervan-five-itineraries.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/coastal-kenting-beach.jpg",
+      "ogImageKey": "240be8683207e60573c759e868e0486a3177b44f64de270945469f5b0a8c8441",
+      "ogImageGenerated": true,
+      "ogImageAlt": "墾丁恆春鎮海灘一景（臺灣，維基共享資源）",
+      "ogType": "article",
       "schemaType": [
         "WebPage",
-        "BreadcrumbList"
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/resources/taoyuan-hsinchu-miaoli-campsites-campervan.html",
@@ -1580,12 +2352,17 @@
       "canonical": "https://van.joyforest.tw/pages/resources/taoyuan-hsinchu-miaoli-campsites-campervan",
       "heroImage": "https://van.joyforest.tw/assets/images/resources-wikimedia/taoyuan-daxi-landscape.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--resources--taoyuan-hsinchu-miaoli-campsites-campervan.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/resources-wikimedia/taoyuan-daxi-landscape.jpg",
+      "ogImageKey": "7854b9b5924ff7abea0fb86ef59508349190ab83a39507883811776b57b17b06",
+      "ogImageGenerated": true,
+      "ogImageAlt": "桃園大溪中正公園一景（維基共享資源）",
+      "ogType": "article",
       "schemaType": [
         "WebPage",
-        "BreadcrumbList"
+        "WebSite",
+        "ImageObject"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "pages/trip-ideas.html",
@@ -1595,12 +2372,89 @@
       "canonical": "https://van.joyforest.tw/pages/trip-ideas",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/customer-experience-hero-two-women-campervan-interior.png",
       "ogImage": "https://van.joyforest.tw/assets/images/og/pages--trip-ideas.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/customer-experience-hero-two-women-campervan-interior.png",
+      "ogImageKey": "747dd61d3fdb9a532a4dc20260523ab045ca7c82942b8cede6d838d60d0af01f",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車客戶體驗評價｜親子旅行、好友出遊、活動支援與露營車使用案例",
+      "ogType": "website",
       "schemaType": [
         "WebPage",
-        "BreadcrumbList"
+        "BreadcrumbList",
+        "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
+    },
+    {
+      "file": "stories/index.html",
+      "route": "/stories/",
+      "title": "露營車故事｜小巴露營車出租",
+      "description": "小巴露營車出租的露營車故事，收錄 58 篇圖文、作品相簿與影片，分享拍攝工作、旅程與相聚。",
+      "canonical": "https://van.joyforest.tw/stories/",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/stories.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/campervan-driving-safety-low-clearance/taipei-old-street-low-signs-awning-clearance-risk.webp",
+      "ogImageKey": "3e02b46b9bd1bec02a5ecff34a1ed1d564fa2e8575c83251f29b6653bc2a3796",
+      "ogImageGenerated": true,
+      "ogImageAlt": "台北老市區街道兩側有許多低矮招牌與雨遮，提醒約三公尺高的露營車保留側邊與上方距離",
+      "ogType": "website",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "CollectionPage",
+        "Article",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "stories/page/2/index.html",
+      "route": "/stories/page/2/",
+      "title": "露營車故事｜第 2 頁｜小巴露營車出租",
+      "description": "小巴露營車出租的露營車故事，收錄 58 篇圖文、作品相簿與影片，分享拍攝工作、旅程與相聚。第 2 頁。",
+      "canonical": "https://van.joyforest.tw/stories/page/2/",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/stories--page--2.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/miaoli-cape-paradise-campervan-wind-turbine-coastal-car-camping-twilight.jpg",
+      "ogImageKey": "fce492b8b8f791556e7c7fb957f313791d65d0aeb49295292ea87922da0e3a3d",
+      "ogImageGenerated": true,
+      "ogImageAlt": "苗栗海線暮色中露營車與風力發電機同框的車宿氛圍",
+      "ogType": "website",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "CollectionPage",
+        "Article",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "stories/page/3/index.html",
+      "route": "/stories/page/3/",
+      "title": "露營車故事｜第 3 頁｜小巴露營車出租",
+      "description": "小巴露營車出租的露營車故事，收錄 58 篇圖文、作品相簿與影片，分享拍攝工作、旅程與相聚。第 3 頁。",
+      "canonical": "https://van.joyforest.tw/stories/page/3/",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/stories--page--3.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-9bc6c88cfb87e085.webp",
+      "ogImageKey": "0e4729d4933c2dae5770a9b59269db4d1589b0d97eeccfe2db91093b317d4a5a",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車故事｜第 3 頁｜小巴露營車出租",
+      "ogType": "website",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "CollectionPage",
+        "Article",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
     },
     {
       "file": "trip-stories/baishawan-surf-campervan-relax/index.html",
@@ -1610,6 +2464,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/baishawan-surf-campervan-relax/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/baishawan-surf-campervan-skylight-relax.png",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--baishawan-surf-campervan-relax.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/baishawan-surf-campervan-skylight-relax.png",
+      "ogImageKey": "b47fc7c09bda800bacd82b0f574e9564be50f3d718699e5321e41ba26c953118",
+      "ogImageGenerated": true,
+      "ogImageAlt": "旅人在露營車內臥區透過天窗仰望藍天白雲，玩水後吹冷氣休息的愜意氛圍",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1617,8 +2476,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/british-australian-guests-taiwan-campervan-road-trip/index.html",
@@ -1628,6 +2486,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/british-australian-guests-taiwan-campervan-road-trip/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/british-australian-guests-taiwan-campervan-road-trip/hualien-mountain-campsite-sunset.webp",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--british-australian-guests-taiwan-campervan-road-trip.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/british-australian-guests-taiwan-campervan-road-trip/hualien-mountain-campsite-sunset.webp",
+      "ogImageKey": "2524924b0f089e61fa4c2edcdd52b06d90f3a3fb5440f1bbc87f12d0e5a1a4f6",
+      "ogImageGenerated": true,
+      "ogImageAlt": "住在澳洲的英國旅人開著台灣露營車，在花蓮山景營地迎接夕陽",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1635,8 +2498,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/bunker-campsite-glamping-romantic-dinner-starry-night/index.html",
@@ -1646,6 +2508,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/bunker-campsite-glamping-romantic-dinner-starry-night/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/joyforest-bunker-campsite-glamping-van-string-lights-twilight-dinner.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--bunker-campsite-glamping-romantic-dinner-starry-night.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/joyforest-bunker-campsite-glamping-van-string-lights-twilight-dinner.jpg",
+      "ogImageKey": "5c3ecda0d7895f9ba0b4ef9f0e375a1c2fdd4be132f1e2cc49ec04709db8e0c7",
+      "ogImageGenerated": true,
+      "ogImageAlt": "白色露營車停於碉堡露營區草地藍調夜幕，車邊燈串、折疊木桌與小印第安帳，車宿浪漫晚餐布置",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1653,8 +2520,29 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/campervan-driving-safety-low-clearance-scratches/index.html",
+      "route": "/trip-stories/campervan-driving-safety-low-clearance-scratches/",
+      "title": "露營車行車安全｜小巷、電線桿、低矮招牌與雨遮擦撞怎麼避免",
+      "description": "用真實擦撞案例說明露營車在小巷、電線桿、老市區招牌與低矮雨遮旁怎麼判斷安全距離，並整理事故處理、修補費用範例與保險責任。",
+      "canonical": "https://van.joyforest.tw/trip-stories/campervan-driving-safety-low-clearance-scratches/",
+      "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/campervan-driving-safety-low-clearance/taipei-old-street-low-signs-awning-clearance-risk.webp",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--campervan-driving-safety-low-clearance-scratches.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/campervan-driving-safety-low-clearance/taipei-old-street-low-signs-awning-clearance-risk.webp",
+      "ogImageKey": "fb89d507e0376b25946aeb1405d86ca5de3d5363dac4280e0093e868ab615365",
+      "ogImageGenerated": true,
+      "ogImageAlt": "台北老市區街道兩側有許多低矮招牌與雨遮，提醒約三公尺高的露營車保留側邊與上方距離",
+      "ogType": "article",
+      "schemaType": [
+        "Article",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "noindex": false
     },
     {
       "file": "trip-stories/campervan-meetup-gathering/index.html",
@@ -1664,6 +2552,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/campervan-meetup-gathering/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/customer-campervan-christmas-family-gathering-camping-club-collage.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--campervan-meetup-gathering.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/customer-campervan-christmas-family-gathering-camping-club-collage.jpg",
+      "ogImageKey": "b8fcf751bbb15f28e9a0685ef01e9688b5f7bd7f7f2051ca99e709dda5b3cb59",
+      "ogImageGenerated": true,
+      "ogImageAlt": "親子露營聚會聖誕主題九宮格拼貼紀錄",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1671,8 +2564,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/campsite-campervan-overnight-taiwan/index.html",
@@ -1682,6 +2574,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/campsite-campervan-overnight-taiwan/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/joyforest-bunker-campsite-glamping-van-string-lights-twilight-dinner.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--campsite-campervan-overnight-taiwan.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/joyforest-bunker-campsite-glamping-van-string-lights-twilight-dinner.jpg",
+      "ogImageKey": "9d89d4bfb0e3fc6629552cb56493e8e1331354cb825918d0273dbf75f694adae",
+      "ogImageGenerated": true,
+      "ogImageAlt": "傍晚露營區草地上的白藍露營車、燈串與戶外晚餐布置",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1689,8 +2586,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/couple-friends-photo-trip/index.html",
@@ -1700,6 +2596,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/couple-friends-photo-trip/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/couple-friends-photo-trip.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--couple-friends-photo-trip.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/couple-friends-photo-trip.jpg",
+      "ogImageKey": "5e01b2af471560f01880b45d88087acafaabcd52ae8e4812c2cfbc763debc6ef",
+      "ogImageGenerated": true,
+      "ogImageAlt": "好友情侶露營車旅行與戶外燈串佈置",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1707,8 +2608,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/customer-trip-moments/index.html",
@@ -1718,6 +2618,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/customer-trip-moments/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/customer-group-five-grass-campervan-kenting-travel.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--customer-trip-moments.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/customer-group-five-grass-campervan-kenting-travel.jpg",
+      "ogImageKey": "cd113a0a1e71876f0dce755fbe6cddb0f291d35eea63eb940dad4f797502b4ca",
+      "ogImageGenerated": true,
+      "ogImageAlt": "五位旅人於墾丁草地與露營車開心合影",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1725,8 +2630,29 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/east-coast-alishan-sun-moon-lake-campervan-story/index.html",
+      "route": "/trip-stories/east-coast-alishan-sun-moon-lake-campervan-story/",
+      "title": "台灣 9 天 8 夜露營車旅行｜旅人分享東海岸、知本、阿里山與日月潭",
+      "description": "兩位國際旅人用露營車走台灣 9 天 8 夜，分享東海岸、台東知本大王山居、阿里山與日月潭的旅遊心得和六張旅行照片。",
+      "canonical": "https://van.joyforest.tw/trip-stories/east-coast-alishan-sun-moon-lake-campervan-story/",
+      "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/east-coast-alishan-sun-moon-lake-campervan-story/misty-mountain-campervan-cover.webp",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--east-coast-alishan-sun-moon-lake-campervan-story.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/east-coast-alishan-sun-moon-lake-campervan-story/misty-mountain-campervan-cover.webp",
+      "ogImageKey": "b6390fda18f2d625c8ff650e7ca67111fb9c31042ebef6c12ea01b736a97b482",
+      "ogImageGenerated": true,
+      "ogImageAlt": "藍白露營車和兩張露營椅停在碎石地上，遠處山腰有低雲",
+      "ogType": "article",
+      "schemaType": [
+        "Article",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "noindex": false
     },
     {
       "file": "trip-stories/event-support-van/index.html",
@@ -1736,6 +2662,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/event-support-van/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/event-support-van.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--event-support-van.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/event-support-van.jpg",
+      "ogImageKey": "5ce6300b74349996564e24ef54483ba396e405995c9bc587e032741f08a039e3",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車作為戶外活動休息室與支援車",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1743,8 +2674,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/family-beginner-3-days/index.html",
@@ -1754,6 +2684,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/family-beginner-3-days/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/family-beginner-3-days.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--family-beginner-3-days.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/family-beginner-3-days.jpg",
+      "ogImageKey": "0bd4cac15daeb1659d19cb0d29d2d6f316488c558c8025fe185d2e6fcc186d8f",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車停在戶外營位旁，適合親子三天兩夜旅行",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1761,8 +2696,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/family-park-campervan-overnight-taiwan/index.html",
@@ -1772,6 +2706,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/family-park-campervan-overnight-taiwan/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/customer-children-campervan-window-smile.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--family-park-campervan-overnight-taiwan.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/customer-children-campervan-window-smile.jpg",
+      "ogImageKey": "0083236ed2b475a4b4070d7f9418db824820083b09ac6ecd5b4d9bb26a32736c",
+      "ogImageGenerated": true,
+      "ogImageAlt": "孩子在露營車窗邊微笑，呈現親子旅行的輕鬆氛圍",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1779,8 +2718,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/hola-campervan-brand-case/index.html",
@@ -1790,6 +2728,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/hola-campervan-brand-case/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/hola-snow-touch-outdoor-popup-tent.png",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--hola-campervan-brand-case.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/hola-snow-touch-outdoor-popup-tent.png",
+      "ogImageKey": "0eaa60e977d93b6359e4b71f7f3e6e7b70d0b66e8d33730f665362fceae6b39c",
+      "ogImageGenerated": true,
+      "ogImageAlt": "HOLA SNOW TOUCH 情緒中暑急救站戶外快閃：白色棚帳下白藍條紋露營車與品牌布置",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1797,8 +2740,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/hot-spring-campervan-overnight-taiwan/index.html",
@@ -1808,6 +2750,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/hot-spring-campervan-overnight-taiwan/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/hot-spring-campervan-overnight/guanziling-sen-spa-infinity-pool-twilight.webp",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--hot-spring-campervan-overnight-taiwan.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/hot-spring-campervan-overnight/guanziling-sen-spa-infinity-pool-twilight.webp",
+      "ogImageKey": "2a87087f45addf6551c0c6388bcee63bcf1882bece339d2e92c341de4477bced",
+      "ogImageGenerated": true,
+      "ogImageAlt": "台南關子嶺森之湯傍晚山景與溫泉池，作為台灣 Campervan + Hot Spring 旅行實例",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1815,8 +2762,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/hsinchu-bride-lounge-campervan-story/index.html",
@@ -1826,6 +2772,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/hsinchu-bride-lounge-campervan-story/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/hsinchu-generals-village-campervan-bride-dressing-lounge-wedding.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--hsinchu-bride-lounge-campervan-story.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/hsinchu-generals-village-campervan-bride-dressing-lounge-wedding.jpg",
+      "ogImageKey": "96a6c60d5bcb10f56a345ae38b7b70107c90a0a985ae460b4240eca06c262573",
+      "ogImageGenerated": true,
+      "ogImageAlt": "新竹眷村紅磚建築旁停放露營車作婚禮新娘休息室",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1833,8 +2784,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/international-guests-israel-surf-loop/index.html",
@@ -1844,6 +2794,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/international-guests-israel-surf-loop/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/israeli-guests-taipei-regent-handover-campervan-island-surf-trip.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--international-guests-israel-surf-loop.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/israeli-guests-taipei-regent-handover-campervan-island-surf-trip.jpg",
+      "ogImageKey": "200ff35582487876fa732b7119e2b70c02e5668b67f9522f71886c4728f15474",
+      "ogImageGenerated": true,
+      "ogImageAlt": "國際旅人在台北街區與露營車交車合影",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1851,8 +2806,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/israeli-women-taiwan-campervan-road-trip/index.html",
@@ -1862,6 +2816,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/israeli-women-taiwan-campervan-road-trip/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/israeli-women-taiwan-campervan-road-trip/israeli-friends-taiwan-road-trip-cover.webp",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--israeli-women-taiwan-campervan-road-trip.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/israeli-women-taiwan-campervan-road-trip/israeli-friends-taiwan-road-trip-cover.webp",
+      "ogImageKey": "87a59cabc55cb4419ecd46865ed4ae10baf8c15f90c64dca63377a5eed19c10e",
+      "ogImageGenerated": true,
+      "ogImageAlt": "兩位以色列女生在台灣露營車公路旅行途中開心唱歌，展開九天八夜東海岸、綠島、墾丁與日月潭旅程",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1870,8 +2829,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/joyforest-campervan-born-container-factory-assembly/index.html",
@@ -1881,6 +2839,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/joyforest-campervan-born-container-factory-assembly/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/joyforest-campervan-manufacturing-assembly-process.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--joyforest-campervan-born-container-factory-assembly.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/joyforest-campervan-manufacturing-assembly-process.jpg",
+      "ogImageKey": "0bd153f3ecce03157a47df8e3e0ff82c28320e515dc8c63c04a276083b9c473a",
+      "ogImageGenerated": true,
+      "ogImageAlt": "揪好森露營車在工廠組裝：白藍雙色車體置於施工托架，側門開啟，呈現夢想成形的施工現場",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1888,8 +2851,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/kenting-voucher/index.html",
@@ -1899,6 +2861,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/kenting-voucher/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/kenting-campervan-aerial-palm-coast-beach.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--kenting-voucher.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/kenting-campervan-aerial-palm-coast-beach.jpg",
+      "ogImageKey": "1c3f9811c5158108eb243aace0eb069959c49909d54ac6e6adc3372462a91ae8",
+      "ogImageGenerated": true,
+      "ogImageAlt": "墾丁椰林海濱空拍與白色露營車",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1906,8 +2873,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/kenting-yilan-starry-night-campervan-timelapse/index.html",
@@ -1917,6 +2883,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/kenting-yilan-starry-night-campervan-timelapse/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/kenting-campervan-night-timelapse-milky-way-stars-poster.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--kenting-yilan-starry-night-campervan-timelapse.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/kenting-campervan-night-timelapse-milky-way-stars-poster.jpg",
+      "ogImageKey": "19e0e787e1acf3b0135500acd9436e9e113ae048a4ebe2bb3763d3f3043de709",
+      "ogImageGenerated": true,
+      "ogImageAlt": "墾丁露營車夜間縮時劇照：星空銀河與營地夜色下的車宿氛圍",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1924,8 +2895,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/miaoli-cape-paradise-car-camping-story/index.html",
@@ -1935,6 +2905,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/miaoli-cape-paradise-car-camping-story/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/miaoli-cape-paradise-campervan-wind-turbine-coastal-car-camping-twilight.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--miaoli-cape-paradise-car-camping-story.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/miaoli-cape-paradise-campervan-wind-turbine-coastal-car-camping-twilight.jpg",
+      "ogImageKey": "28b35d9b41fc4b78d1d8229695c3d219a75bfeff2fa9b608cbdf8ddcab76ea52",
+      "ogImageGenerated": true,
+      "ogImageAlt": "苗栗海線暮色中露營車與風力發電機同框的車宿氛圍",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1942,8 +2917,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/mountain-camping-van/index.html",
@@ -1953,6 +2927,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/mountain-camping-van/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/wuling-farm-mountain-road-rime-ice-campervan-winter.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--mountain-camping-van.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/wuling-farm-mountain-road-rime-ice-campervan-winter.jpg",
+      "ogImageKey": "1011b832acb4a8e965604078467a32b5cf240c3984c0223877f3533c104b1862",
+      "ogImageGenerated": true,
+      "ogImageAlt": "武陵高山公路旁白藍露營車與霧淞林相，象徵中橫山線與高山過夜行程",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1960,8 +2939,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/north-coast-weekend-campervan-itinerary/index.html",
@@ -1971,6 +2949,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/north-coast-weekend-campervan-itinerary/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/north-coast-campervan-seaside-overnight-view.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--north-coast-weekend-campervan-itinerary.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/north-coast-campervan-seaside-overnight-view.jpg",
+      "ogImageKey": "c836f934fbf369ba0f196d03106ba9bcabe11d4d1b13ed37e44e5aa3787b6091",
+      "ogImageGenerated": true,
+      "ogImageAlt": "北海岸露營車海邊車宿，清晨醒來可看見海景",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1978,8 +2961,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/philips-campervan-brand-case/index.html",
@@ -1989,6 +2971,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/philips-campervan-brand-case/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/philips-campervan-portable-power-ad-mountain-road-golden-hour.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--philips-campervan-brand-case.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/philips-campervan-portable-power-ad-mountain-road-golden-hour.jpg",
+      "ogImageKey": "d96a3e125b0eb3cef30d4995192ea861289927666b279c9a916636e3d69ee62c",
+      "ogImageGenerated": true,
+      "ogImageAlt": "飛利浦廣告劇照：露營車行駛於山林公路金色夕陽空拍",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -1997,8 +2984,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/rakuten-girls-taoyuan-campervan-birthday-glamping/index.html",
@@ -2008,6 +2994,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/rakuten-girls-taoyuan-campervan-birthday-glamping/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/rakuten-girls-taoyuan-campervan-group-selfie-campsite.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--rakuten-girls-taoyuan-campervan-birthday-glamping.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/rakuten-girls-taoyuan-campervan-group-selfie-campsite.jpg",
+      "ogImageKey": "b7e6a677d21825e928afd730e8b71ce3c8738b943348f87808c70b0e1a3c2aaa",
+      "ogImageGenerated": true,
+      "ogImageAlt": "桃園營地艷陽下，旅人與藍白露營車前開心合影，樂天女孩與好友網美露營慶生之旅",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -2016,17 +3007,21 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/seaside-campervan-overnight-taiwan/index.html",
       "route": "/trip-stories/seaside-campervan-overnight-taiwan/",
-      "title": "台灣海邊車宿｜海線露營車慢旅的找點與過夜提醒｜揪好森",
-      "description": "想用露營車停在看得到海、走得到沙灘的位置？以揪好森海邊停泊實拍，整理蜜月灣、苗栗海角樂園、野柳翡翠灣、白沙灣等候選與全台找點原則。",
+      "title": "自由車泊怎麼找｜用 Google 地圖判斷海邊車宿地點｜揪好森",
+      "description": "想開露營車到海邊自由車泊？從一般地圖、衛星圖到街景，完整示範怎麼找海邊小路、判斷空地與現場條件，並整理低調停留、安全與合法使用原則。",
       "canonical": "https://van.joyforest.tw/trip-stories/seaside-campervan-overnight-taiwan/",
-      "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/seaside-campervan-overnight/oceanfront-campervan-rocky-shore.webp",
+      "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/seaside-campervan-overnight/joyforest-campervan-coastal-roadside-parking-enhanced.webp",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--seaside-campervan-overnight-taiwan.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/seaside-campervan-overnight/joyforest-campervan-coastal-roadside-parking-enhanced.webp",
+      "ogImageKey": "10865940ac1c67a1b8a39e911ad4c847fcebef30d42ab8f4c7e4cb61b9e6f3a7",
+      "ogImageGenerated": true,
+      "ogImageAlt": "揪好森露營車停在海岸小路旁的平整空地，前方是開闊海景",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -2034,8 +3029,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/seaside-van-trip/index.html",
@@ -2045,6 +3039,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/seaside-van-trip/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/seaside-van-trip.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--seaside-van-trip.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/seaside-van-trip.jpg",
+      "ogImageKey": "193283b041dbf971c1da2d7b15dced9277f82bcd7a9e17f3f4eb96e6ac472780",
+      "ogImageGenerated": true,
+      "ogImageAlt": "蜜月灣海岸與露營車車宿情境",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -2052,8 +3051,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/stargazing-sunroof/index.html",
@@ -2063,6 +3061,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/stargazing-sunroof/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/stargazing-sunroof-night.png",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--stargazing-sunroof.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/stargazing-sunroof-night.png",
+      "ogImageKey": "52688364c6f13c46039258926a15877793c20324bb9169cacbe62e36b8d14557",
+      "ogImageGenerated": true,
+      "ogImageAlt": "小女孩在露營車額頭床抬頭望向天窗外的夜色與樹影，車內藍色氣氛燈與木質內裝",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -2070,8 +3073,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/taipei-north-coast-story/index.html",
@@ -2081,6 +3083,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/taipei-north-coast-story/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/taipei-101-campervan-rental-departure-twilight-parking.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--taipei-north-coast-story.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/taipei-101-campervan-rental-departure-twilight-parking.jpg",
+      "ogImageKey": "08a3a0b8089a481649fc6ab57b9ad5be072cc67d184dfce8dad4a93ce6f52c30",
+      "ogImageGenerated": true,
+      "ogImageAlt": "暮光中露營車於台北 101 前取車出發，前往北海岸過夜",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -2088,8 +3095,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/taiwan-campervan-overnight-database/index.html",
@@ -2099,6 +3105,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/taiwan-campervan-overnight-database/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/taiwan-counterclockwise-campervan-loop-13-days/joyforest-campervan-taiwan-coastal-sunset.webp",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--taiwan-campervan-overnight-database.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/taiwan-counterclockwise-campervan-loop-13-days/joyforest-campervan-taiwan-coastal-sunset.webp",
+      "ogImageKey": "04f4a13fcb05efcd05ee43ef6557ae97a43dd0db15f99eb342ba3e1aa1c06d9d",
+      "ogImageGenerated": true,
+      "ogImageAlt": "Joy Forest Campervan Rental 藍白露營車停在臺灣海岸夕陽旁",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -2106,8 +3117,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/taiwan-counterclockwise-campervan-loop-13-days/index.html",
@@ -2117,6 +3127,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/taiwan-counterclockwise-campervan-loop-13-days/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/taiwan-counterclockwise-campervan-loop-13-days/joyforest-campervan-taiwan-coastal-sunset.webp",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--taiwan-counterclockwise-campervan-loop-13-days.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/taiwan-counterclockwise-campervan-loop-13-days/joyforest-campervan-taiwan-coastal-sunset.webp",
+      "ogImageKey": "e3ea2cdad7605190c7ac4c1527765308b0d67748cbcab0fde6554c5f2ab5684d",
+      "ogImageGenerated": true,
+      "ogImageAlt": "揪好森藍白露營車停在臺灣海邊夕陽下，代表十三天十二夜逆時針環島行程",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -2124,8 +3139,584 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20230324-10240b623e/index.html",
+      "route": "/trip-stories/van-campervan-travel-20230324-10240b623e/",
+      "title": "網美露營套組 優惠加購｜小巴露營車出租",
+      "description": "網美露營套組 優惠加購 露營車出租｜旅遊自駕 ｜ 台北新北送到府 IG: 8campcar 露營車送到府，出門就開露營車出遊。最方便的露營車自駕旅遊。 自走露營車，屬於你最特別的露營車玩法。洗個熱水澡和冷暖氣，輕鬆自在夏天玩水、登山露營。露營車出遊就是這麼輕鬆。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20230324-10240b623e/",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20230324-10240b623e.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-4a21dc7a84b046df.webp",
+      "ogImageKey": "4f0102fe783d8f502aff63e480442bd3b73bd9e5ceaa090966c96305eda40460",
+      "ogImageGenerated": true,
+      "ogImageAlt": "網美露營套組 優惠加購｜照片 1",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20230324-91b183cc90/index.html",
+      "route": "/trip-stories/van-campervan-travel-20230324-91b183cc90/",
+      "title": "相片｜小巴露營車出租",
+      "description": "相片。35 張照片。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20230324-91b183cc90/",
+      "heroImage": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-8993a36340d23588.webp",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20230324-91b183cc90.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-8993a36340d23588.webp",
+      "ogImageKey": "4cd0c2c50a04714ea984f40db119270b86e0ce61b2a6050a3a06a9eeaa4e39f5",
+      "ogImageGenerated": true,
+      "ogImageAlt": "相片｜照片 1",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20230324-dea688b20d/index.html",
+      "route": "/trip-stories/van-campervan-travel-20230324-dea688b20d/",
+      "title": "女孩的露營車之旅｜小巴露營車出租",
+      "description": "女孩的露營車之旅 露營車出租｜旅遊自駕 ｜ 台北新北送到府 IG: 8campcar 露營車送到府，出門就開露營車出遊。最方便的露營車自駕旅遊。 自走露營車，屬於你最特別的露營車玩法。洗個熱水澡和冷暖氣，輕鬆自在夏天玩水、登山露營。露營車出遊就是這麼輕鬆。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20230324-dea688b20d/",
+      "heroImage": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-53a08250c440fccf.webp",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20230324-dea688b20d.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-53a08250c440fccf.webp",
+      "ogImageKey": "f177dc3934eec6f7b3a6e6c813f982c0941f1317be1bc83d20f186c18d238881",
+      "ogImageGenerated": true,
+      "ogImageAlt": "女孩的露營車之旅｜照片 1",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20230324-e4488ee21b/index.html",
+      "route": "/trip-stories/van-campervan-travel-20230324-e4488ee21b/",
+      "title": "女孩來玩露營車了｜小巴露營車出租",
+      "description": "很開心接到這次活動邀約，和一群女孩一起玩露營車。露營車不只是移動的交通工具，也能成為朋友出遊、放鬆與相聚的空間。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20230324-e4488ee21b/",
+      "heroImage": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-a2f9dd46bf31a60d.webp",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20230324-e4488ee21b.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-a2f9dd46bf31a60d.webp",
+      "ogImageKey": "e3b2cf5b4c7c4dacd142fa325815ef9ec89d5c373321c6e83c06ff748c061bb5",
+      "ogImageGenerated": true,
+      "ogImageAlt": "女孩來玩露營車了｜照片 1",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20230519-501c7c8b73/index.html",
+      "route": "/trip-stories/van-campervan-travel-20230519-501c7c8b73/",
+      "title": "感謝🙏客戶使用分享｜小巴露營車出租",
+      "description": "感謝🙏客戶使用分享。希望能讓更多人享受露營的美好",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20230519-501c7c8b73/",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20230519-501c7c8b73.jpg",
+      "ogImageKey": "8098d9d31277ad5da40f2a4c6ae0c92b7ab42025ea7dc15e0cf1db3c9a956ed9",
+      "ogImageGenerated": true,
+      "ogImageAlt": "感謝🙏客戶使用分享｜小巴露營車出租",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20230622-8669c4bf72/index.html",
+      "route": "/trip-stories/van-campervan-travel-20230622-8669c4bf72/",
+      "title": "行動上傳｜小巴露營車出租",
+      "description": "行動上傳。13 張照片。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20230622-8669c4bf72/",
+      "heroImage": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-de32df132abbc63c.webp",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20230622-8669c4bf72.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-de32df132abbc63c.webp",
+      "ogImageKey": "ae32392c6a5d4d0cc24be056d6b188d596e64912cd6d2374422e4c72afd7301d",
+      "ogImageGenerated": true,
+      "ogImageAlt": "行動上傳｜照片 1",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20231005-3a8de5b202/index.html",
+      "route": "/trip-stories/van-campervan-travel-20231005-3a8de5b202/",
+      "title": "小巴露營車出租 旅遊自駕分享自 Instagram｜小巴露營車出租",
+      "description": "小巴露營車出租 旅遊自駕分享自 Instagram。2 張照片。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20231005-3a8de5b202/",
+      "heroImage": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-9bc6c88cfb87e085.webp",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20231005-3a8de5b202.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-9bc6c88cfb87e085.webp",
+      "ogImageKey": "a9354a7343e5d14ccb116dfe97d7ef2a715861f1006cc1cf2b00b1fc0b2b2420",
+      "ogImageGenerated": true,
+      "ogImageAlt": "小巴露營車出租 旅遊自駕分享自 Instagram｜照片 1",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20240824-cc1e61adbd/index.html",
+      "route": "/trip-stories/van-campervan-travel-20240824-cc1e61adbd/",
+      "title": "新竹將軍村博物館 露營車做婚宴休息室 ❤️｜小巴露營車出租",
+      "description": "新竹將軍村博物館 露營車做婚宴休息室 ❤️",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20240824-cc1e61adbd/",
+      "heroImage": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-9b1fa966a54d795a.webp",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20240824-cc1e61adbd.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-9b1fa966a54d795a.webp",
+      "ogImageKey": "318433d4b31d64eef17088b2e8c25ab0d0c68ad07f4707799218e9531b873295",
+      "ogImageGenerated": true,
+      "ogImageAlt": "新竹將軍村博物館 露營車做婚宴休息室 ❤️｜照片 1",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20260226-4348857f3a/index.html",
+      "route": "/trip-stories/van-campervan-travel-20260226-4348857f3a/",
+      "title": "《揪好森露營車出租｜露營直接到你家》｜2026-02-26（7）｜小巴露營車出租",
+      "description": "《揪好森露營車出租｜露營直接到你家》｜2026-02-26（7）。2026-02-26的露營車故事，分享這次作品與拍攝紀錄。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20260226-4348857f3a/",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20260226-4348857f3a.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-9013305104fa6a4c.webp",
+      "ogImageKey": "4f132fc2f54bfa1da8e1c8f8875d8701060a1f3582873a13610e408c79e87669",
+      "ogImageGenerated": true,
+      "ogImageAlt": "《揪好森露營車出租｜露營直接到你家》\n\n《一台車，就是兩間雙人房的行動住宿體驗》\n不用搭帳、不用搬裝備，\n《露營車直接送到你指定地點》，在你熟悉的地方，過一晚真正舒服的露營生活。\n\n⸻\n\n《🛏 兩張雙人床｜大空間・多人入住更划算》\n一台露營車內配置《2 張雙人床》，\n最多可睡《4 大 2 小／5 ",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20260226-4d9c62ef1c/index.html",
+      "route": "/trip-stories/van-campervan-travel-20260226-4d9c62ef1c/",
+      "title": "《揪好森露營車出租｜露營直接到你家》｜2026-02-26｜小巴露營車出租",
+      "description": "《揪好森露營車出租｜露營直接到你家》｜2026-02-26。2026-02-26的露營車故事，分享這次作品與拍攝紀錄。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20260226-4d9c62ef1c/",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20260226-4d9c62ef1c.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-417a53d56f6fc26f.webp",
+      "ogImageKey": "0908b326289ec74ee2f9d7ff92aed782e4f2bf9482ea1f14550d7d5786457c06",
+      "ogImageGenerated": true,
+      "ogImageAlt": "《揪好森露營車出租｜露營直接到你家》\n\n《一台車，就是兩間雙人房的行動住宿體驗》\n不用搭帳、不用搬裝備，\n《露營車直接送到你指定地點》，在你熟悉的地方，過一晚真正舒服的露營生活。\n\n⸻\n\n《🛏 兩張雙人床｜大空間・多人入住更划算》\n一台露營車內配置《2 張雙人床》，\n最多可睡《4 大 2 小／5 ",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20260226-a3c7b6802a/index.html",
+      "route": "/trip-stories/van-campervan-travel-20260226-a3c7b6802a/",
+      "title": "《揪好森露營車出租｜露營直接到你家》｜2026-02-26（6）｜小巴露營車出租",
+      "description": "《揪好森露營車出租｜露營直接到你家》｜2026-02-26（6）。2026-02-26的露營車故事，分享這次作品與拍攝紀錄。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20260226-a3c7b6802a/",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20260226-a3c7b6802a.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-75105e4bb2d9928b.webp",
+      "ogImageKey": "438d95961283b46c453d06c68ca903d592969cd37626b1a44cf8129e2d736e7c",
+      "ogImageGenerated": true,
+      "ogImageAlt": "《揪好森露營車出租｜露營直接到你家》\n\n《一台車，就是兩間雙人房的行動住宿體驗》\n不用搭帳、不用搬裝備，\n《露營車直接送到你指定地點》，在你熟悉的地方，過一晚真正舒服的露營生活。\n\n⸻\n\n《🛏 兩張雙人床｜大空間・多人入住更划算》\n一台露營車內配置《2 張雙人床》，\n最多可睡《4 大 2 小／5 ",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20260226-ad52895bb8/index.html",
+      "route": "/trip-stories/van-campervan-travel-20260226-ad52895bb8/",
+      "title": "《揪好森露營車出租｜露營直接到你家》｜2026-02-26（4）｜小巴露營車出租",
+      "description": "《揪好森露營車出租｜露營直接到你家》｜2026-02-26（4）。2026-02-26的露營車故事，分享這次作品與拍攝紀錄。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20260226-ad52895bb8/",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20260226-ad52895bb8.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-ea65b7f2a0573baa.webp",
+      "ogImageKey": "7c24685e4745e942ea31650677340c9ba66e99dd449982c21f54fe2b13a1d328",
+      "ogImageGenerated": true,
+      "ogImageAlt": "《揪好森露營車出租｜露營直接到你家》\n\n《一台車，就是兩間雙人房的行動住宿體驗》\n不用搭帳、不用搬裝備，\n《露營車直接送到你指定地點》，在你熟悉的地方，過一晚真正舒服的露營生活。\n\n⸻\n\n《🛏 兩張雙人床｜大空間・多人入住更划算》\n一台露營車內配置《2 張雙人床》，\n最多可睡《4 大 2 小／5 ",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20260226-c2b5a73461/index.html",
+      "route": "/trip-stories/van-campervan-travel-20260226-c2b5a73461/",
+      "title": "《揪好森露營車出租｜露營直接到你家》｜小巴露營車出租",
+      "description": "《揪好森露營車出租｜露營直接到你家》 《一台車，就是兩間雙人房的行動住宿體驗》 不用搭帳、不用搬裝備， 《露營車直接送到你指定地點》，在你熟悉的地方，過一晚真正舒服的露營生活。 ⸻ 《🛏 兩張雙人床｜大空間・多人入住更划算》 一台露營車內配置《2 張雙人床》， 最多可睡《4 大 2 小／5",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20260226-c2b5a73461/",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20260226-c2b5a73461.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-1b74506c5bb70e9c.webp",
+      "ogImageKey": "d419c353ae6b43926d85adc46fe677c63024e08e1861a93b62956ea0ae1c88af",
+      "ogImageGenerated": true,
+      "ogImageAlt": "《揪好森露營車出租｜露營直接到你家》\n\n《一台車，就是兩間雙人房的行動住宿體驗》\n不用搭帳、不用搬裝備，\n《露營車直接送到你指定地點》，在你熟悉的地方，過一晚真正舒服的露營生活。\n\n⸻\n\n《🛏 兩張雙人床｜大空間・多人入住更划算》\n一台露營車內配置《2 張雙人床》，\n最多可睡《4 大 2 小／5 ",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20260226-fa26beaa61/index.html",
+      "route": "/trip-stories/van-campervan-travel-20260226-fa26beaa61/",
+      "title": "《揪好森露營車出租｜露營直接到你家》｜2026-02-26（3）｜小巴露營車出租",
+      "description": "《揪好森露營車出租｜露營直接到你家》｜2026-02-26（3）。2026-02-26的露營車故事，分享這次作品與拍攝紀錄。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20260226-fa26beaa61/",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20260226-fa26beaa61.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-86b307747d438e20.webp",
+      "ogImageKey": "e3448e12b86ce37a5a3d9a32540aeb3d3910f19ed138f1f2694267d60926f4f1",
+      "ogImageGenerated": true,
+      "ogImageAlt": "《揪好森露營車出租｜露營直接到你家》\n\n《一台車，就是兩間雙人房的行動住宿體驗》\n不用搭帳、不用搬裝備，\n《露營車直接送到你指定地點》，在你熟悉的地方，過一晚真正舒服的露營生活。\n\n⸻\n\n《🛏 兩張雙人床｜大空間・多人入住更划算》\n一台露營車內配置《2 張雙人床》，\n最多可睡《4 大 2 小／5 ",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20260226-fa53a7bdd9/index.html",
+      "route": "/trip-stories/van-campervan-travel-20260226-fa53a7bdd9/",
+      "title": "《揪好森露營車出租｜露營直接到你家》｜2026-02-26（5）｜小巴露營車出租",
+      "description": "《揪好森露營車出租｜露營直接到你家》｜2026-02-26（5）。2026-02-26的露營車故事，分享這次作品與拍攝紀錄。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20260226-fa53a7bdd9/",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20260226-fa53a7bdd9.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-984790554f28a227.webp",
+      "ogImageKey": "272c01f3a5637e94bf166da112ef7e0004cf3a9b71101a8734ab28b9f4ca22e2",
+      "ogImageGenerated": true,
+      "ogImageAlt": "《揪好森露營車出租｜露營直接到你家》\n\n《一台車，就是兩間雙人房的行動住宿體驗》\n不用搭帳、不用搬裝備，\n《露營車直接送到你指定地點》，在你熟悉的地方，過一晚真正舒服的露營生活。\n\n⸻\n\n《🛏 兩張雙人床｜大空間・多人入住更划算》\n一台露營車內配置《2 張雙人床》，\n最多可睡《4 大 2 小／5 ",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20260304-b6f1f9de41/index.html",
+      "route": "/trip-stories/van-campervan-travel-20260304-b6f1f9de41/",
+      "title": "定點露營車過夜， $3800｜小巴露營車出租",
+      "description": "定點露營車過夜， $3800 配合露營區位置在桃園楊梅。 享受專屬的包場露營車旅遊。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20260304-b6f1f9de41/",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20260304-b6f1f9de41.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-8912c81cf8c0d12a.webp",
+      "ogImageKey": "e7583f8b6c30dd70d6564380d3b12a2e57d8d3a22e04a978a48275f50fe8caaf",
+      "ogImageGenerated": true,
+      "ogImageAlt": "定點露營車過夜， $3800\n配合露營區位置在桃園楊梅。\n享受專屬的包場露營車旅遊。",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20260321-6f2e4668ed/index.html",
+      "route": "/trip-stories/van-campervan-travel-20260321-6f2e4668ed/",
+      "title": "揪好森露營車體驗｜小巴露營車出租",
+      "description": "揪好森露營車體驗 一台露營車，兩種使用方式 可 到府出租、自由駕駛， 也可 定點過夜、森林生活艙體驗。 合法乘坐 6 人， 適合家庭、親子、好友聚會， 用最輕鬆的方式，享受露營車生活。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20260321-6f2e4668ed/",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20260321-6f2e4668ed.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/campervan-travel-32ee5d9c74ff6b33.webp",
+      "ogImageKey": "02d8d537aabebf5553aedc2d8c75004b66dad14acc0a031db4e8d921b7d2af58",
+      "ogImageGenerated": true,
+      "ogImageAlt": "揪好森露營車體驗\n\n一台露營車，兩種使用方式\n\n可 到府出租、自由駕駛，\n也可 定點過夜、森林生活艙體驗。\n\n合法乘坐 6 人，\n適合家庭、親子、好友聚會，\n用最輕鬆的方式，享受露營車生活。",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20261112-252e9e251b/index.html",
+      "route": "/trip-stories/van-campervan-travel-20261112-252e9e251b/",
+      "title": "露營車旁的夜間投影｜小巴露營車出租",
+      "description": "天黑後，投影畫面亮了起來，旁邊就是露營車。旅行中的晚上，也可以換一種方式待在車外，把露營的空間延伸出去。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20261112-252e9e251b/",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20261112-252e9e251b.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/camp-story-724f400467626f4f-poster.webp",
+      "ogImageKey": "67064541d3d338fa802c720705530ae58911afcfd989f4136af44afab2c1e73f",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車旁的夜間投影",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "VideoObject",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-campervan-travel-20261117-69042e0ca1/index.html",
+      "route": "/trip-stories/van-campervan-travel-20261117-69042e0ca1/",
+      "title": "今天早上送露營車到基隆｜小巴露營車出租",
+      "description": "今天早上送露營車到基隆。畫面裡有停在港邊的車、基隆的地標，也有清晨出發的天色。送車的工作日常，順便一起帶上路。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-campervan-travel-20261117-69042e0ca1/",
+      "heroImage": "",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-campervan-travel-20261117-69042e0ca1.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/camp-story-ff794d75b692ce2b-poster.webp",
+      "ogImageKey": "3f744eb8a7fdb7b59423445eac56d37f2b6ea83128108ad4472cefcbd247ed19",
+      "ogImageGenerated": true,
+      "ogImageAlt": "今天早上送露營車到基隆",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "VideoObject",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-snow-20250208-87d3703b3e/index.html",
+      "route": "/trip-stories/van-snow-20250208-87d3703b3e/",
+      "title": "露營車也去賞雪了｜小巴露營車出租",
+      "description": "露營車來到思源埡口賞雪了。現場其實是結霜，路面仍可以一般行走，車子旁邊的樹林覆上一層白色，和日常露營車旅行看到的景色很不一樣。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-snow-20250208-87d3703b3e/",
+      "heroImage": "https://van.joyforest.tw/assets/facebook-stories/snow-440ddcf78a870aa6.webp",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-snow-20250208-87d3703b3e.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/snow-440ddcf78a870aa6.webp",
+      "ogImageKey": "44fd161c5e23c422edfa72637e55fbe7e2dd9bbe5ed7bf578b9e3b1f8c34de81",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車也去賞雪了｜照片 1",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-taipei-20230327-9337cc20fd/index.html",
+      "route": "/trip-stories/van-taipei-20230327-9337cc20fd/",
+      "title": "女孩×網美露營車，露營車chill放鬆之旅｜小巴露營車出租",
+      "description": "女孩×網美露營車，露營車chill放鬆之旅。下了班在台北的露營區也可以跟朋友小聚開心享受網美露營，玩Switch、看露天電影院。 【露營車出租到府服務 台北/新北 八威露營車租賃】 露營車送到府，出門就開露營車出遊。最方便的露營車自駕旅遊。 自走露營車，屬於你最特別的露營車玩法。洗個熱水澡",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-taipei-20230327-9337cc20fd/",
+      "heroImage": "https://van.joyforest.tw/assets/facebook-stories/van-story-44e85597a909a853-poster.webp",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-taipei-20230327-9337cc20fd.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/van-story-44e85597a909a853-poster.webp",
+      "ogImageKey": "918c315172fb95e36be155509f2a5d326497eeb60a8d6b6454e5c05155b21afb",
+      "ogImageGenerated": true,
+      "ogImageAlt": "女孩×網美露營車，露營車chill放鬆之旅影片畫面",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "VideoObject",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-taipei-20230622-5e2d9340f1/index.html",
+      "route": "/trip-stories/van-taipei-20230622-5e2d9340f1/",
+      "title": "露營車出租到府服務 台北/桃園/新竹八威露營車租賃｜小巴露營車出租",
+      "description": "【露營車出租到府服務 台北/桃園/新竹八威露營車租賃】 露營車送到府，出門就開露營車出遊。最方便的露營車自駕旅遊。 自走露營車，屬於你最特別的露營車玩法。洗個熱水澡和冷暖氣，輕鬆自在夏天玩水、登山露營。露營車出遊就是這麼輕鬆。 ~小客車駕照 ~冷暖氣、浴廁、廚房一應俱全 ~6人合法乘坐 ~",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-taipei-20230622-5e2d9340f1/",
+      "heroImage": "https://van.joyforest.tw/assets/facebook-stories/taipei-e79ec0bdce36962e.webp",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-taipei-20230622-5e2d9340f1.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/taipei-e79ec0bdce36962e.webp",
+      "ogImageKey": "5dd25c7c270ec8a49ab8c6374ebb21453f9564f6c2045d855436eb9ff55bec3c",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車出租到府服務 台北/桃園/新竹八威露營車租賃｜照片 1",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
+    },
+    {
+      "file": "trip-stories/van-taipei-20231005-1809617bea/index.html",
+      "route": "/trip-stories/van-taipei-20231005-1809617bea/",
+      "title": "露營車出租｜旅遊自駕 ｜ 台北新北送到府｜小巴露營車出租",
+      "description": "露營車出租｜旅遊自駕 ｜ 台北新北送到府 IG: 8campcar 露營車送到府，出門就開露營車出遊。最方便的露營車自駕旅遊。 自走露營車，屬於你最特別的露營車玩法。洗個熱水澡和冷暖氣，輕鬆自在夏天玩水、登山露營。露營車出遊就是這麼輕鬆。",
+      "canonical": "https://van.joyforest.tw/trip-stories/van-taipei-20231005-1809617bea/",
+      "heroImage": "https://van.joyforest.tw/assets/facebook-stories/taipei-d484cbda93fddf98.webp",
+      "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--van-taipei-20231005-1809617bea.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/facebook-stories/taipei-d484cbda93fddf98.webp",
+      "ogImageKey": "50c9fe0667ea26547a5036986f762c23bbc764a7beb32c154060f66074422e85",
+      "ogImageGenerated": true,
+      "ogImageAlt": "露營車出租｜旅遊自駕 ｜ 台北新北送到府｜照片 1",
+      "ogType": "article",
+      "schemaType": [
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "Person",
+        "Organization",
+        "WebPage",
+        "ImageObject"
+      ],
+      "noindex": false
     },
     {
       "file": "trip-stories/vanlife-easy-women-couple/index.html",
@@ -2135,6 +3726,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/vanlife-easy-women-couple/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/woman-campervan-outdoor-cooking-vanlife-picnic.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--vanlife-easy-women-couple.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/woman-campervan-outdoor-cooking-vanlife-picnic.jpg",
+      "ogImageKey": "745a26b4e8d35eccdec0c59958ece014ad3c4ca11aca0836ea43af1b40d010b4",
+      "ogImageGenerated": true,
+      "ogImageAlt": "女生在露營車前戶外野廚料理",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -2142,8 +3738,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/vietnam-friends-coastal-campervan-overnight/index.html",
@@ -2153,6 +3748,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/vietnam-friends-coastal-campervan-overnight/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/vietnam-friends-coastal-campervan-overnight.png",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--vietnam-friends-coastal-campervan-overnight.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/vietnam-friends-coastal-campervan-overnight.png",
+      "ogImageKey": "ffb2ef039b6d408543b0e889415f218494b3acdee5b66dff7bad912146036d68",
+      "ogImageGenerated": true,
+      "ogImageAlt": "七位年輕旅人穿白色夏裝，在海岸石牆與藍白露營車前開心合影，海邊過夜的露營車好友旅行",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -2160,8 +3760,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/water-electric-campsite/index.html",
@@ -2171,6 +3770,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/water-electric-campsite/",
       "heroImage": "https://van.joyforest.tw/images/trip-stories/water-electric-campsite.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--water-electric-campsite.jpg",
+      "ogImageSource": "https://van.joyforest.tw/images/trip-stories/water-electric-campsite.jpg",
+      "ogImageKey": "6c8e5ce629ae0c0fb92a54bba357b31a1624e4411cf84b74149ed0658ede43f8",
+      "ogImageGenerated": true,
+      "ogImageAlt": "新手露營車停靠有水電的露營區",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -2178,8 +3782,7 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     },
     {
       "file": "trip-stories/wuling-farm-campervan-story/index.html",
@@ -2189,6 +3792,11 @@
       "canonical": "https://van.joyforest.tw/trip-stories/wuling-farm-campervan-story/",
       "heroImage": "https://van.joyforest.tw/assets/images/trip-ideas/wuling-farm-mountain-road-rime-ice-campervan-winter.jpg",
       "ogImage": "https://van.joyforest.tw/assets/images/og/trip-stories--wuling-farm-campervan-story.jpg",
+      "ogImageSource": "https://van.joyforest.tw/assets/images/trip-ideas/wuling-farm-mountain-road-rime-ice-campervan-winter.jpg",
+      "ogImageKey": "b2f30b95bf3c26dcce868e50b881f4b9ccb99110334c6f9bac5b3407e37a91e8",
+      "ogImageGenerated": true,
+      "ogImageAlt": "武陵高山公路旁露營車與霧淞林木",
+      "ogType": "article",
       "schemaType": [
         "Article",
         "Organization",
@@ -2196,17 +3804,16 @@
         "BreadcrumbList",
         "ListItem"
       ],
-      "noindex": false,
-      "ogImageOverride": true
+      "noindex": false
     }
   ],
   "todo": [
-    "補上真正的 favicon.ico 二進位檔案",
     "若未來新增文章單頁，請為每篇文章指定專屬 heroImage 與 ogImage",
     "若有 staging/demo 頁面，請設定 noindex 並從 sitemap 排除",
-    "OG source missing: en/pages/availability.html: no hero/og image",
-    "OG source missing: en/pages/policies.html: no hero/og image",
-    "OG source missing: pages/availability.html: no hero/og image",
-    "OG source missing: pages/policies.html: no hero/og image"
+    "分享圖待補原始照片: en/pages/availability.html",
+    "分享圖待補原始照片: en/pages/policies.html",
+    "分享圖待補原始照片: pages/availability.html",
+    "分享圖待補原始照片: pages/policies.html",
+    "分享圖待補原始照片: trip-stories/van-campervan-travel-20230519-501c7c8b73/index.html"
   ]
 }

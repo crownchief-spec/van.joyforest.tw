@@ -1,42 +1,12 @@
 /** Shared SEO extraction / mutation helpers for static HTML pages */
 import fs from "node:fs/promises";
 import path from "node:path";
-import { SITE_ORIGIN, toCanonicalUrl, toCleanPath } from "./seo-url-helpers.mjs";
+import { SITE_ORIGIN, toCleanPath } from "./seo-url-helpers.mjs";
 
 export const BRAND = {
   zh: "揪好森露營車出租",
   en: "JoyForest CamperVan Rental",
   themeColor: "#1f6b52"
-};
-
-const BOOKING_OG =
-  "https://van.joyforest.tw/assets/images/home/joyforest-campervan-at-white-villa-staycation-hero/joyforest-campervan-at-white-villa-staycation-hero-1200.jpg";
-
-const NORTH_COAST_NIGHT =
-  "https://van.joyforest.tw/assets/images/trip-ideas/taiwan-north-coast-campervan-night-beach-stars-shore.jpg";
-
-/** Per-file og:image overrides when hero is shared but page needs unique share image */
-export const OG_IMAGE_OVERRIDES = {
-  "booking.html": BOOKING_OG,
-  "en/booking.html": BOOKING_OG,
-  "pages/resources/index.html":
-    "https://van.joyforest.tw/assets/images/home/bundle-glamping-camping-life.png",
-  "en/pages/resources/index.html":
-    "https://van.joyforest.tw/assets/images/home/bundle-glamping-camping-life.png",
-  "pages/resources/taipei-campervan-rental-guide.html":
-    "https://van.joyforest.tw/assets/images/guide/taipei-campervan-rental-exterior-equipment-labeled-coast.png",
-  "en/pages/resources/taipei-campervan-rental-guide.html":
-    "https://van.joyforest.tw/assets/images/guide/taipei-campervan-rental-exterior-equipment-labeled-coast.png",
-  "trip-stories/taipei-north-coast-story/index.html": NORTH_COAST_NIGHT,
-  "en/trip-stories/taipei-north-coast-story/index.html": NORTH_COAST_NIGHT,
-  "trip-stories/mountain-camping-van/index.html":
-    "https://van.joyforest.tw/images/trip-stories/mountain-camping-van.jpg",
-  "en/trip-stories/mountain-camping-van/index.html":
-    "https://van.joyforest.tw/images/trip-stories/mountain-camping-van.jpg",
-  "pages/resources/campervan-3days-2nights-trip-ideas.html":
-    "https://van.joyforest.tw/assets/images/trip-ideas/taiwan-north-coast-campervan-sunrise-bed-window-beach-morning.jpg",
-  "en/pages/resources/campervan-3days-2nights-trip-ideas.html":
-    "https://van.joyforest.tw/assets/images/trip-ideas/taiwan-north-coast-campervan-sunrise-bed-window-beach-morning.jpg"
 };
 
 export const SKIP_HTML = new Set([
@@ -45,14 +15,6 @@ export const SKIP_HTML = new Set([
   "components/header-en.html",
   "components/footer-en.html"
 ]);
-
-// Map records are plain text; HTML source is escaped only at the final render boundary.
-export const decodeHtmlText = (s) => String(s ?? "")
-  .replace(/&amp;/g, "&")
-  .replace(/&#39;|&apos;/g, "'")
-  .replace(/&quot;/g, '"')
-  .replace(/&lt;/g, "<")
-  .replace(/&gt;/g, ">");
 
 export const escapeHtml = (s) =>
   String(s ?? "")
@@ -104,17 +66,38 @@ export function resolveRelativeImage(src, pageFile) {
 }
 
 export function extractHeroImage(html, pageFile) {
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || "";
   const patterns = [
-    /class="hero[^"]*"[^>]*style="[^"]*background-image:\s*url\(['"]?([^'")]+)/i,
-    /class="trip-article-cover"[^>]+src="([^"]+)"/i,
-    /class="hero__media"[^>]*>[\s\S]*?<img[^>]+src="([^"]+)"/i,
-    /<link\s+rel="preload"\s+as="image"\s+href="([^"]+)"/i
+    [html, /class="hero[^"]*"[^>]*style="[^"]*background-image:\s*url\(['"]?([^'")]+)/i],
+    [html, /<img\b(?=[^>]*class="[^"]*trip-article-cover)[^>]*src="([^"]+)"/i],
+    [html, /class="hero__media"[^>]*>[\s\S]*?<img[^>]+src="([^"]+)"/i],
+    [html, /<link\s+rel="preload"\s+as="image"\s+href="([^"]+)"/i],
+    [main, /<figure class="fbs-hero"[^>]*>\s*<img[^>]+src="([^"]+)"/i]
   ];
-  for (const re of patterns) {
-    const m = html.match(re);
-    if (m?.[1]) return resolveRelativeImage(m[1], pageFile);
+  for (const [source, pattern] of patterns) {
+    const match = source.match(pattern);
+    if (match?.[1]) return resolveRelativeImage(match[1], pageFile);
   }
   return "";
+}
+
+export function extractMainMedia(html, pageFile) {
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+  if (!main) return "";
+  const media = [...main.matchAll(/<(?:img|video)\b[^>]*\s(?:src|poster)="([^"]+)"[^>]*>/gi)];
+  const first = media.find(([, src]) => !/(?:logo|icon|qr-code|thumbnail)/i.test(src)) || media[0];
+  return resolveRelativeImage(first?.[1], pageFile);
+}
+
+export function decodeHtml(value) {
+  const entities = { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: " " };
+  const text = String(value || "");
+  return text.replace(/&amp;(?=(?:amp|quot|apos|lt|gt|nbsp|#\d+|#x[0-9a-f]+);)/gi, "&").replace(/&(#x[0-9a-f]+|#\d+|amp|quot|apos|lt|gt|nbsp);/gi,
+    (entity, key) => {
+      if (!key.startsWith("#")) return entities[key.toLowerCase()];
+      const value = /^#x/i.test(key) ? parseInt(key.slice(2), 16) : Number(key.slice(1));
+      return value <= 0x10ffff ? String.fromCodePoint(value) : entity;
+    });
 }
 
 export function extractMeta(html, name) {
@@ -122,11 +105,11 @@ export function extractMeta(html, name) {
     `<meta\\s+(?:name|property)="${name}"\\s+content="([^"]*)"`,
     "i"
   );
-  return html.match(re)?.[1] ?? "";
+  return decodeHtml(html.match(re)?.[1]);
 }
 
 export function extractTitle(html) {
-  return html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? "";
+  return decodeHtml(html.match(/<title>([^<]*)<\/title>/i)?.[1]);
 }
 
 export function extractCanonical(html) {
@@ -152,18 +135,10 @@ export function extractSchemaTypes(html) {
   return [...types];
 }
 
-export function pickOgImage(pageFile, heroImage, currentOg, explicitOg) {
-  if (explicitOg) return explicitOg;
-  if (OG_IMAGE_OVERRIDES[pageFile]) return OG_IMAGE_OVERRIDES[pageFile];
-  if (heroImage) return heroImage;
-  if (currentOg && !currentOg.includes("shared/default")) return currentOg;
-  return "";
-}
-
 export function inferOgType(route, html) {
   if (route.includes("/trip-stories/")) return "article";
   if (route.includes("/pages/resources/") && !route.endsWith("/resources/")) return "article";
-  return "website";
+  return extractMeta(html, "og:type") || "website";
 }
 
 export function setMetaContent(html, attr, key, value) {
@@ -175,21 +150,7 @@ export function setMetaContent(html, attr, key, value) {
   if (re.test(html)) {
     return html.replace(re, (_match, prefix, _oldValue, suffix) => `${prefix}${val}${suffix}`);
   }
-  const insertAfter = attr === "property" ? "og:site_name" : "description";
-  const anchor = new RegExp(
-    `(<meta\\s+(?:name|property)="${insertAfter}"[^>]*\\/?>)`,
-    "i"
-  );
-  if (anchor.test(html)) {
-    return html.replace(
-      anchor,
-      `$1\n    <meta ${attr}="${key}" content="${val}" />`
-    );
-  }
-  return html.replace(
-    /<\/head>/i,
-    `    <meta ${attr}="${key}" content="${val}" />\n  </head>`
-  );
+  return html.replace(/<\/head>/i, () => `    <meta ${attr}="${key}" content="${val}" />\n  </head>`);
 }
 
 export function setLinkHref(html, rel, href) {
@@ -198,7 +159,7 @@ export function setLinkHref(html, rel, href) {
   if (re.test(html)) {
     return html.replace(re, (_match, prefix, _oldValue, suffix) => `${prefix}${val}${suffix}`);
   }
-  return html;
+  return html.replace(/<\/head>/i, () => `    <link rel="${rel}" href="${val}" />\n  </head>`);
 }
 
 export function setTitle(html, title) {
@@ -250,6 +211,10 @@ function ensureWebPageSchema(html, page, brandName) {
 }
 
 export function applyPageSeo(html, page, brandName) {
+  return html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i, (head) => applySeoHead(head, page, brandName));
+}
+
+function applySeoHead(html, page, brandName) {
   const {
     title,
     description,
@@ -266,18 +231,12 @@ export function applyPageSeo(html, page, brandName) {
   if (description) out = setMetaContent(out, "name", "description", description);
 
   const robots = noindex
-    ? "noindex,follow"
+    ? (extractRobotsNoindex(out) ? extractMeta(out, "robots") : "noindex,follow")
     : "index,follow,max-image-preview:large";
-  if (/<meta\s+name="robots"/i.test(out)) {
-    out = setMetaContent(out, "name", "robots", robots);
-  } else {
-    out = out.replace(
-      /<meta charset="utf-8"\s*\/>/i,
-      `<meta charset="utf-8" />\n    <meta name="robots" content="${robots}" />`
-    );
-  }
-
+  out = setMetaContent(out, "name", "robots", robots);
   if (canonical) out = setLinkHref(out, "canonical", canonical);
+
+  if (noindex) return out;
 
   const locale = route.startsWith("/en") ? "en_US" : "zh_TW";
   out = setMetaContent(out, "property", "og:type", ogType || "website");
@@ -291,6 +250,7 @@ export function applyPageSeo(html, page, brandName) {
     if (ogImageAlt) out = setMetaContent(out, "property", "og:image:alt", ogImageAlt);
     out = setMetaContent(out, "property", "og:image:width", "1200");
     out = setMetaContent(out, "property", "og:image:height", "630");
+    out = setMetaContent(out, "property", "og:image:type", "image/jpeg");
   }
 
   out = setMetaContent(out, "name", "twitter:card", "summary_large_image");
@@ -302,11 +262,8 @@ export function applyPageSeo(html, page, brandName) {
   }
 
   out = ensureFaviconBlock(out);
-  if (!out.includes('name="theme-color"')) {
-    out = out.replace(
-      /<meta charset="utf-8"\s*\/>/i,
-      `<meta charset="utf-8" />\n    <meta name="theme-color" content="${BRAND.themeColor}" />`
-    );
+  if (!extractMeta(out, "theme-color")) {
+    out = setMetaContent(out, "name", "theme-color", BRAND.themeColor);
   }
   if (!out.includes("Analytics placeholder:")) {
     out = out.replace(
@@ -318,32 +275,43 @@ export function applyPageSeo(html, page, brandName) {
   return out;
 }
 
-export function buildPageRecord(rel, html, mapEntry = {}) {
-  const route = mapEntry.route || fileToRoute(rel);
-  const heroImage = extractHeroImage(html, rel) || mapEntry.heroImage || "";
-  const currentOg = extractMeta(html, "og:image");
-  const explicitOg = mapEntry.ogImageOverride ? mapEntry.ogImage : undefined;
-  const ogImage = pickOgImage(rel, heroImage, currentOg, explicitOg);
-  const title = mapEntry.title || decodeHtmlText(extractTitle(html));
-  const description = mapEntry.description || extractMeta(html, "description");
-  const canonical = mapEntry.canonical || extractCanonical(html) || toCanonicalUrl(route);
-  const isRedirect =
-    /<meta\s+http-equiv="refresh"/i.test(html) || /location\.replace\s*\(/i.test(html);
-  const noindex =
-    isRedirect || (mapEntry.noindex ?? extractRobotsNoindex(html) ?? false);
-  const schemaType = [...(mapEntry.schemaType || extractSchemaTypes(html))];
+export function buildPageRecord(rel, html, mapEntry = {}, { fromHtml = false } = {}) {
+  const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0] || "";
+  const route = fileToRoute(rel);
+  const detectedHero = extractHeroImage(html, rel);
+  const heroImage = mapEntry.heroImageOverride
+    ? mapEntry.heroImage
+    : detectedHero || mapEntry.heroImage || "";
+  const redirectsToResources = route === "/blog/" || route === "/en/blog/";
+  const isRedirect = redirectsToResources || /<meta\s+http-equiv="refresh"/i.test(head);
+  const restricted = /^(?:en\/)?(?:404\.html|pages\/(?:admin|e-sign-contract)[^/]*\.html)$/.test(rel);
+  const currentNoindex = extractRobotsNoindex(head);
+  const noindex = Boolean(isRedirect || restricted || (fromHtml ? currentNoindex : mapEntry.noindex ?? currentNoindex));
+  const currentCanonical = extractCanonical(head);
+  const canonical = redirectsToResources
+    ? `${SITE_ORIGIN}${route.replace(/blog\/$/, "pages/resources/")}`
+    : (fromHtml ? currentCanonical : mapEntry.canonical || currentCanonical)
+      || (!noindex ? `${SITE_ORIGIN}${route}` : "");
+  const schemaType = extractSchemaTypes(head);
   if (!noindex && !schemaType.includes("WebPage")) schemaType.push("WebPage");
 
   return {
     file: rel,
     route,
-    title,
-    description,
-    canonical: canonical.replace(/#.*$/, ""),
+    title: (!fromHtml && mapEntry.title && decodeHtml(mapEntry.title)) || extractTitle(head),
+    description: (!fromHtml && mapEntry.description && decodeHtml(mapEntry.description)) || extractMeta(head, "description"),
+    canonical: canonical ? `${SITE_ORIGIN}${new URL(canonical, SITE_ORIGIN).pathname}` : "",
     heroImage,
-    ogImage: ogImage || heroImage,
-    ogImageAlt: mapEntry.ogImageAlt || extractOgImageAlt(html) || title,
-    ogType: mapEntry.ogType || inferOgType(route, html),
+    ...(mapEntry.heroImageOverride ? { heroImageOverride: true } : {}),
+    ogImage: noindex ? "" : mapEntry.ogImage || extractMeta(head, "og:image"),
+    ...(mapEntry.ogImageSourceOverride ? { ogImageSourceOverride: mapEntry.ogImageSourceOverride } : {}),
+    ...(mapEntry.ogImageSource ? { ogImageSource: mapEntry.ogImageSource } : {}),
+    ...(mapEntry.ogImageOverride ? { ogImageOverride: true } : {}),
+    ...(mapEntry.ogImageKey ? { ogImageKey: mapEntry.ogImageKey } : {}),
+    ...(mapEntry.ogImageGenerated ? { ogImageGenerated: true } : {}),
+    ogImageAlt: mapEntry.ogImageAlt || extractOgImageAlt(head),
+    ...(mapEntry.ogImageSourceAlt ? { ogImageSourceAlt: mapEntry.ogImageSourceAlt } : {}),
+    ogType: mapEntry.ogType || inferOgType(route, head),
     schemaType,
     noindex
   };

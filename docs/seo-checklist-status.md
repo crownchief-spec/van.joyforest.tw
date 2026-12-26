@@ -1,183 +1,115 @@
-# 網站上線後優化設定 — 100 項檢查表完成狀態
+# 網站上線後優化 100 項驗收
 
-產生時間：2026-08-09
-專案：van.joyforest.tw（靜態 HTML）
+更新日期：2026-12-26
 
-**圖例**：✅ 已完成　⚠️ 部分完成 / 待人工確認　📝 TODO
+已掃描 180 個獨立 HTML 頁面與 4 個共用導覽片段。第一輪掃描的 SEO 表有 136 筆，13 頁缺 OG 圖，10 個教學頁出現重複描述。此次上線以 GitHub 最新正式版本為基礎，將新增的設備小卡也納入。修正後，165 張獨立圖片與 165 個 sitemap 項目均完成本機驗證。
 
----
+| 編號 | 檢查項目 | 狀態 | 結果 |
+| --- | --- | --- | --- |
+| 1 | favicon.ico | 完成 | 已確認為有效的多尺寸 ICO。 |
+| 2 | SVG favicon | 完成 | 沿用站內 SVG 圖示。 |
+| 3 | favicon 引用 | 完成 | 可索引頁統一補上 ICO、SVG 與 PNG。 |
+| 4 | Apple touch icon | 完成 | 使用 180×180 品牌圖示。 |
+| 5 | Web App Manifest | 完成 | 沿用公開 manifest 和 180、192、512 圖示。 |
+| 6 | Manifest 引用 | 完成 | 各正式頁 head 已驗證。 |
+| 7 | Theme color | 完成 | 保留原有主色，缺少的頁面補預設品牌色。 |
+| 8 | Logo alt | 完成 | 雙語共用 header 的品牌標誌均有描述。 |
+| 9 | 品牌名稱一致 | 完成 | OG 品牌欄採雙語品牌設定。既有故事標題保留小巴露營車的編輯用名稱。 |
+| 10 | 集中品牌設定 | 完成 | 共用 SEO 工具的 BRAND 與站點維護表。 |
+| 11 | 獨立 title | 完成 | 165 個可索引頁各有唯一標題。 |
+| 12 | 獨立 description | 完成 | 修正 10 頁雙語教學重複描述。 |
+| 13 | 獨立 canonical | 完成 | 正式頁 canonical 逐頁查核。 |
+| 14 | 每頁 og:url | 完成 | 每頁與 canonical 相同。 |
+| 15 | 每頁 og:type | 完成 | 區分網站、資源文章與故事。 |
+| 16 | HTML lang | 完成 | 繁中 zh-Hant 或 zh-Hant-TW，英文 en。 |
+| 17 | H1 | 完成 | 165 個正式頁皆有一個。 |
+| 18 | H2／H3 結構 | 完成 | 正式頁標題無跳級。 |
+| 19 | 重複 title | 完成 | 0 組重複。 |
+| 20 | 重複 description | 完成 | 0 組重複。 |
+| 21 | og:title | 完成 | 靜態 head 逐頁驗證。 |
+| 22 | og:description | 完成 | 靜態 head 逐頁驗證。 |
+| 23 | og:image | 完成 | 165 張獨立的 1200×630 JPEG。 |
+| 24 | og:url | 完成 | 逐頁對應正式網址。 |
+| 25 | twitter:card | 完成 | 使用 summary_large_image。 |
+| 26 | twitter:title | 完成 | 各頁標題直接輸出至 HTML。 |
+| 27 | twitter:description | 完成 | 各頁描述直接輸出至 HTML。 |
+| 28 | twitter:image | 完成 | 與當頁 og:image 一致。 |
+| 29 | 移除共用 OG 圖 | 完成 | 原教學首頁的圖不再由 12 頁共用。 |
+| 30 | 不同頁有不同分享圖 | 完成 | 檢查絕對 URL 與 JPEG 完整檔案，均無重複。 |
+| 31 | Hero 優先 | 完成 | 先檢查頁內 hero、文章封面和預載圖。 |
+| 32 | 獨立指定 OG 圖 | 完成 | 支援 ogImageSourceOverride 及原始尺寸已符合的 JPEG。 |
+| 33 | 分享圖選圖 | 完成 | 有代表性主圖時使用照片，窄圖以保留比例的版面呈現。 |
+| 34 | OG 絕對網址 | 完成 | 統一正式站 HTTPS。 |
+| 35 | 公開可讀 | 待上線 | 已核實部署目錄有 165 張圖。正式站的新版本待部署後查核。 |
+| 36 | 圖片 404 | 待上線 | 所有成品本機可讀且可解碼。正式環境 HTTP 狀態待核。 |
+| 37 | 排除小縮圖 | 完成 | 優先使用內容原圖。只有縮圖可用時，保留原始大小並搭配頁名。 |
+| 38 | 多主圖優先規則 | 完成 | 優先順序見維護文件。 |
+| 39 | 首頁專用 OG | 完成 | 中英文首頁以原有藍白露營車主視覺搭配各語言標題。 |
+| 40 | ogImage 欄位 | 完成 | 資料表保存產出網址、來源與自訂圖設定。 |
+| 41 | 共用 SEO head | 完成 | 既有靜態同步工具統一寫入 HTML head。 |
+| 42 | 完整 SEO 欄位 | 完成 | 同步 title、description、canonical、OG、Twitter 和 robots，補 WebPage。 |
+| 43 | 每頁 SEO 資料 | 完成 | 180 個獨立頁面納入 seo-map.json。 |
+| 44 | 每頁 title 可編輯 | 完成 | 一般頁使用資料表，生成文章以原始內容為準。 |
+| 45 | 每頁 description 可編輯 | 完成 | 一般頁使用資料表，生成文章以原始內容為準。 |
+| 46 | hero／OG 可分別指定 | 完成 | 支援 heroImageOverride 與 ogImageSourceOverride。 |
+| 47 | canonical 可設定 | 完成 | 以正式網域、clean URL 及頁型對應路徑。 |
+| 48 | noindex 可設定 | 完成 | 維護表支援索引旗標，404、合約與後台保護持續生效。 |
+| 49 | Schema 類型維護 | 完成 | 原始 JSON-LD 可依頁型維護，seo-map 自動記錄類型。 |
+| 50 | 純 HTML 維護 | 完成 | 維護表、同步、生成與驗證流程已整合。 |
+| 51 | 正式頁 canonical | 完成 | 165 個正式路由逐頁核對。 |
+| 52 | 正式網域 | 完成 | 全部為 van.joyforest.tw。 |
+| 53 | www 統一 | 完成 | canonical 採無 www 的既有正式網域。 |
+| 54 | HTTPS | 完成 | canonical、og:url 與分享圖使用 HTTPS。 |
+| 55 | 尾斜線規則 | 完成 | 目錄索引保留尾斜線，單一靜態頁用無副檔名路徑。 |
+| 56 | 近似頁 canonical | 完成 | 舊 blog、guide、faq 和 booking 別名使用現有轉址策略。 |
+| 57 | 站內連結一致 | 完成 | 建置後正規化 HTML 連結，保留 query 與錨點。 |
+| 58 | 舊網址轉址 | 完成 | 保留既有舊網址規則，列於 llms.txt。 |
+| 59 | Sitemap 一致 | 完成 | 165 個可索引 canonical 完全對應 sitemap。 |
+| 60 | 排除 query canonical | 完成 | canonical 只保留正式路徑。 |
+| 61 | robots.txt | 完成 | 沿用站點現有索引規則。 |
+| 62 | Robots sitemap 指向 | 完成 | 指向正式網域的 sitemap.xml。 |
+| 63 | Sitemap 更新 | 完成 | 由最終 HTML canonical 和 robots 狀態產生。 |
+| 64 | 排除非正式頁 | 完成 | 原 sitemap 移除 9 個後台、電子合約及 blog 轉址網址。 |
+| 65 | 排除重複頁 | 完成 | sitemap URL 去重並逐一驗證。 |
+| 66 | Noindex 標記 | 完成 | 15 個錯誤、合約、管理與轉址頁列為排除。 |
+| 67 | 404 | 完成 | 中英文均有 404 頁。 |
+| 68 | 薄內容 | 待補 | 不索引管理及工具頁。一篇文字故事仍可補照片或影片海報。 |
+| 69 | 測試頁避索引 | 完成 | 未發現可索引測試頁。 |
+| 70 | 站內死連結 | 完成 | 本機資源掃描通過。修正兩個價格比較頁指向不存在的首頁錨點。 |
+| 71 | Organization | 完成 | 首頁保留既有組織節點。 |
+| 72 | LocalBusiness | 完成／待確認 | 首頁有既有服務型商家資料。地址及官方商家名稱待核。 |
+| 73 | WebSite | 完成 | 雙語首頁保留網站資料。 |
+| 74 | WebPage | 完成 | 所有正式頁具 WebPage。 |
+| 75 | Service | 完成 | 車款及租借服務頁沿用可見服務資料。 |
+| 76 | BreadcrumbList | 完成 | 有麵包屑的故事和資源頁保留標記。 |
+| 77 | FAQPage | 完成 | 依現有可見的五組問答補雙語費用 FAQ，保留保險 FAQ。 |
+| 78 | Article／BlogPosting | 完成 | 文章類頁涵蓋 Story Article。 |
+| 79 | ImageObject | 完成 | 主要圖片頁保留標記，工具可於 WebPage 補分享圖片物件。 |
+| 80 | Schema 與頁面一致 | 完成 | 結構化資料可解析，新增 FAQ 逐一對照可見問答。 |
+| 81 | 主要圖片 alt | 完成 | 正式頁 img 標記皆有 alt。 |
+| 82 | Hero alt | 完成 | 公開主圖與社群縮圖附描述；文字卡用頁名。 |
+| 83 | 舊相機檔名 | 完成 | 未被引用的 IMG_6197.jpeg 保留於原始位置。 |
+| 84 | 重要圖片命名 | 完成 | 新圖沿用頁面英文 slug 命名。 |
+| 85 | 尺寸合理 | 完成／待量測 | 分享圖固定 1200×630。首頁已有響應式主圖。行動網路實測待上線。 |
+| 86 | Hero 載入 | 完成 | 移除首圖的 lazy-load，已識別的 img hero 加上 high priority。 |
+| 87 | 圖片 width／height | 完成 | 正式頁 img 固有尺寸檢查通過。 |
+| 88 | 壞圖修正 | 完成 | 本機 HTML 資源有效，包含 165 張社群 JPEG。 |
+| 89 | WebP／AVIF | 完成 | 一般照片沿用現有 WebP 響應式資源，社群保留相容的 JPEG。 |
+| 90 | 圖片來源管理 | 完成 | 每頁記錄 hero、分享來源和成品路徑。 |
+| 91 | llms.txt | 完成 | 更新站根 llms.txt。 |
+| 92 | llms.txt 結構 | 完成 | 補正式檔期、保險、政策與故事連結。 |
+| 93 | 頁面摘要 | 完成 | 首頁、服務頁及故事保留文字摘要。 |
+| 94 | 關鍵資訊 HTML | 完成 | 主要說明、流程及 FAQ 保留文字內容。 |
+| 95 | 品牌及服務資訊 | 完成 | 首頁與 llms.txt 說明品牌、主要服務、聯絡和區域。 |
+| 96 | 重要頁互連 | 完成 | 保留站內路徑，修復比較頁連往正式價格段落。 |
+| 97 | 裝置 head 一致 | 完成 | 同一份靜態文件提供桌機與手機。 |
+| 98 | CWV 風險 | 完成／待量測 | 見下方風險，正式站數值待上線後量測。 |
+| 99 | 分析追蹤預留 | 完成 | HTML head 預留註解。待有量測 ID 與同意設定再串接。 |
+| 100 | 維護總表 | 完成 | 全站 SEO 總表、資料檔與本表。 |
 
-## 一、品牌與網站識別設定
+## 上線後驗收及待補項
 
-| # | 項目 | 狀態 | 備註 |
-|---|------|------|------|
-| 1 | favicon.ico | ✅ | `/favicon.ico` 存在，各頁 head 已引用 |
-| 2 | SVG favicon | ✅ | `/assets/images/shared/favicon.svg` 已由 SEO 產生器補入各頁 |
-| 3 | favicon link tags | ✅ | SVG + `favicon.ico` + 64px PNG |
-| 4 | apple-touch-icon | ✅ | `joyforest-campervan-rental-logo-icon-180.png` |
-| 5 | manifest 檔 | ✅ | `/manifest.webmanifest` |
-| 6 | manifest 引用 | ✅ | `seo-sync` 自動補齊 |
-| 7 | theme-color | ✅ | `#1f6b52`（`BRAND.themeColor`） |
-| 8 | logo alt | ✅ | header 使用品牌名稱 |
-| 9 | 品牌名稱一致 | ✅ | 繁中「揪好森露營車出租」/ 英文「JoyForest CamperVan Rental」 |
-| 10 | 品牌名稱集中管理 | ✅ | `scripts/seo-page-helpers.mjs` → `BRAND` + `seo-map.json` |
-
-## 二、每頁基礎 SEO
-
-| # | 項目 | 狀態 | 備註 |
-|---|------|------|------|
-| 11 | 每頁獨立 title | ✅ | 108 頁已掃描，無重複 |
-| 12 | 每頁獨立 meta description | ✅ | 無重複 |
-| 13 | 每頁獨立 canonical | ✅ | clean URL、`https://van.joyforest.tw` |
-| 14 | 每頁 og:url | ✅ | 與 canonical 一致 |
-| 15 | 每頁 og:type | ✅ | 首頁 `website`；文章 `article` |
-| 16 | HTML lang | ✅ | 繁中 `zh-Hant`；英文 `en` |
-| 17 | 每頁 H1 | ✅ | 各頁皆有主標題 |
-| 18 | H2/H3 結構 | ✅ | 驗證器檢查跳階；北海岸文章提醒標題已修正 |
-| 19 | title 重複 | ✅ | validate 通過 |
-| 20 | description 重複 | ✅ | validate 通過 |
-
-## 三、社群分享 Open Graph
-
-| # | 項目 | 狀態 | 備註 |
-|---|------|------|------|
-| 21 | 每頁 og:title | ✅ | 與 title 同步 |
-| 22 | 每頁 og:description | ✅ | 與 description 同步 |
-| 23 | 每頁 og:image | ✅ | 102 個可索引頁各有獨立 1200×630 分享圖 |
-| 24 | 每頁 og:url | ✅ | |
-| 25 | twitter:card | ✅ | `summary_large_image` |
-| 26 | twitter:title | ✅ | |
-| 27 | twitter:description | ✅ | |
-| 28 | twitter:image | ✅ | 與 og:image 一致 |
-| 29 | 移除寫死共用 og:image | ✅ | 已改為 hero 優先 + 覆寫表 |
-| 30 | 驗證不同頁面不同圖 | ✅ | 嚴格檢查任何兩頁不得共用相同 og:image URL；目前 0 重複 |
-
-## 四、OG 圖與 hero 圖策略
-
-| # | 項目 | 狀態 | 備註 |
-|---|------|------|------|
-| 31 | hero 優先做 og:image | ✅ | `generate-og-images.mjs` 由各頁 hero/cover 產生專用圖 |
-| 32 | 支援專用 og:image | ✅ | `seo-map.json` `ogImage` + `ogImageOverride` |
-| 33 | 選圖邏輯 | ✅ | hero → trip-article-cover → preload |
-| 34 | og:image 絕對網址 | ✅ | 全部 `https://van.joyforest.tw/...` |
-| 35 | og:image 可公開讀取 | ✅ | 站內 `/assets/images/og/` 靜態資源 |
-| 36 | 圖片 404 檢查 | ✅ | 本機逐頁驗證檔案存在、可解碼且為 1200×630；部署後仍需社群快取抽查 |
-| 37 | 不抓 lazy-load 小圖 | ✅ | 僅取 hero / cover |
-| 38 | 多主圖優先規則 | ✅ | `extractHeroImage()` 順序已定 |
-| 39 | 首頁專用 og:image | ✅ | white-villa staycation hero |
-| 40 | ogImage 欄位 | ✅ | `seo-map.json` + override 旗標 |
-
-## 五、靜態網站可維護 SEO 結構
-
-| # | 項目 | 狀態 | 備註 |
-|---|------|------|------|
-| 41 | 共用 SEO head 結構 | ✅ | `applyPageSeo()` |
-| 42 | 支援完整欄位 | ✅ | title/desc/canonical/og/twitter/robots |
-| 43 | per-page SEO 資料來源 | ✅ | `seo-map.json` |
-| 44–49 | 每頁可獨立設定各欄位 | ✅ | 含 noindex、schemaType |
-| 50 | 無模板系統也可維護 | ✅ | `npm run seo:sync` + 本文件 |
-
-## 六、Canonical 與網址正規化
-
-| # | 項目 | 狀態 | 備註 |
-|---|------|------|------|
-| 51 | 每頁 canonical | ✅ | |
-| 52 | 正式網域 | ✅ | `van.joyforest.tw` |
-| 53 | www/non-www | ✅ | 統一 non-www |
-| 54 | https | ✅ | |
-| 55 | 尾斜線一致 | ✅ | `toCleanPath()` |
-| 56 | 類似頁 canonical | ✅ | guide/faq → booking-guide |
-| 57 | 內部連結格式 | ✅ | `normalize-static-paths.mjs` 統一 clean URL 與根路徑資源 |
-| 58 | 舊頁 redirect | ✅ | `_redirects` 提供 guide、faq、booking 舊址 301 |
-| 59 | sitemap 與 canonical 一致 | ✅ | 102 URLs |
-| 60 | query 不作正式頁 | ✅ | |
-
-## 七、索引控制與搜尋引擎檔案
-
-| # | 項目 | 狀態 | 備註 |
-|---|------|------|------|
-| 61 | robots.txt | ✅ | 含 Sitemap |
-| 62 | robots.txt sitemap | ✅ | |
-| 63 | sitemap.xml | ✅ | 自動產生，排除 components |
-| 64 | 僅收錄正式頁 | ✅ | 排除 404、redirect stub |
-| 65 | 排除重複頁 | ✅ | |
-| 66 | noindex 支援 | ✅ | 404、guide、faq、booking/ redirect |
-| 67 | 404.html | ✅ | 中英文 |
-| 68 | 薄內容頁 | ⚠️ | blog 索引頁內容較薄，可持續補強 |
-| 69 | staging/demo 避索引 | ✅ | 無 staging 頁 |
-| 70 | 死連結掃描 | ✅ | `validate-site-assets.mjs` 驗證 108 頁、4,712 個站內引用 |
-
-## 八、Schema 結構化資料
-
-| # | 項目 | 狀態 | 備註 |
-|---|------|------|------|
-| 71 | 首頁 Organization | ✅ | |
-| 72 | LocalBusiness | ✅ | 首頁已輸出 |
-| 73 | WebSite | ✅ | |
-| 74 | WebPage | ✅ | 所有可索引頁至少有 WebPage；缺少時由 managed schema 補入 |
-| 75 | Service | ✅ | campervan 頁 |
-| 76 | BreadcrumbList | ✅ | 有層級的頁面 |
-| 77 | FAQPage | ✅ | booking-guide |
-| 78 | Article/BlogPosting | ✅ | trip-stories |
-| 79 | ImageObject | ✅ | 圖片主導頁已有；managed WebPage 以 `primaryImageOfPage` 描述分享主圖 |
-| 80 | Schema 與頁面一致 | ✅ | validate JSON-LD |
-
-## 九、圖片 SEO 與媒體最佳化
-
-| # | 項目 | 狀態 | 備註 |
-|---|------|------|------|
-| 81 | 主要圖片 alt | ✅ | 驗證器要求每個 `<img>` 皆有 alt |
-| 82 | hero 圖 alt | ✅ | og:image:alt 同步 |
-| 83 | 避免 IMG_1234 | ⚠️ | 舊圖可逐步重新命名 |
-| 84 | 重要圖片 SEO 命名 | ⚠️ | trip-stories cover 已改善 |
-| 85 | 圖片尺寸合理 | ⚠️ | 首頁 hero 有 responsive 變體 |
-| 86 | hero 不過度 lazy-load | ✅ | preload / 非 lazy |
-| 87 | width/height | ✅ | `optimize-html-images.mjs` 已為 108 頁圖片補齊固有尺寸 |
-| 88 | 壞圖修正 | ✅ | 修正 20 個英文資源頁錯誤相對路徑；4,712 個引用全數通過 |
-| 89 | WebP/AVIF | ⚠️ | 首頁 hero 有；可逐步擴充 |
-| 90 | 圖片資源整理 | ✅ | `seo-map.json` heroImage / ogImage |
-
-## 十、AI / LLM / 技術補強
-
-| # | 項目 | 狀態 | 備註 |
-|---|------|------|------|
-| 91 | llms.txt | ✅ | `/llms.txt` |
-| 92 | llms.txt 結構 | ✅ | 品牌、服務、重要頁面 |
-| 93 | 頁面摘要 | ✅ | 首頁與重要頁有文字摘要 |
-| 94 | 關鍵資訊 HTML 呈現 | ✅ | FAQ、流程、聯絡方式 |
-| 95 | AI 可理解品牌服務 | ✅ | |
-| 96 | 內部連結結構 | ✅ | header/footer + 資源 hub |
-| 97 | 手機/桌機 head 一致 | ✅ | 靜態 head，無 JS 注入 meta |
-| 98 | Core Web Vitals 風險 | ✅ | 見下方風險清單；已加圖片尺寸、載入提示與靜態快取規則 |
-| 99 | analytics 預留 | ✅ | 各頁 head 已有不含追蹤碼的 analytics placeholder 註解 |
-| 100 | 維護總表 | ✅ | `seo-map.json` + `docs/seo-audit-report.md` |
-
----
-
-## Core Web Vitals 風險盤點
-
-- 大型 hero 背景圖（多頁使用高解析 JPG/PNG）
-- YouTube iframe（booking-guide 教學影片）
-- `fade-in` 動畫區塊（已針對影片卡片修正）
-- 舊 JPG/PNG 圖片仍可逐步轉成 WebP/AVIF，避免一次大量改檔造成內容風險
-- YouTube iframe 建議維持點擊後載入或 facade 策略
-- GA4/GTM 尚缺正式 Measurement ID 與同意管理方式，因此目前只保留安全插入位置
-
----
-
-## 未來新增頁面維護流程
-
-1. 建立 HTML，設定 hero 主圖（`class="hero"` 或 `trip-article-cover`）
-2. 在 `seo-map.json` 新增條目（或執行 `npm run seo:sync` 自動掃描）
-3. 執行 `npm run seo:fix`；系統會由 hero 產生該頁獨立的 1200×630 og:image
-4. 確認 link、圖片、canonical、schema、OG 與 Twitter 驗證全部通過
-5. 部署後用 [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) 抽查 og:image
-
----
-
-## 待人工／外部資料
-
-- 部署後以 Facebook Sharing Debugger、LINE 實際貼連結，重新抓取首頁與主要轉換頁的分享快取
-- 若要啟用 GA4/GTM，補正式 Measurement ID、事件命名與 Cookie/同意政策
-- 舊照片中的中文檔名、`DM1`～`DM5` 與截圖檔名可在下一次素材整理時重新命名；目前均有正確 alt，不影響索引
-- Blog 索引頁可隨新文章持續增加原創摘要，避免長期成為內容較薄的列表頁
+- LINE 和 Facebook 可能沿用舊的頁面及圖片快取。上線後先確認新版 HTML 與 JPEG 可透過 HTTPS 直接取得，再檢查平台預覽。
+- 教學影片有約 16 MB WebM 與 17 MB MP4，保留 poster 和 metadata 預載策略。手機上的首圖、第三方嵌入、動態導覽及大張相簿仍可能影響 LCP、INP 和 CLS。
+- 五個暫用文字卡的頁面及無 hero 的來源記錄，見 seo-map.json 的 todo 與全站 SEO 總表。
+- 全站表列出完整 canonical、描述、hero、社群圖及 Schema。重複檢查以正式索引頁為準，轉址頁可以沿用目標頁的 canonical。
