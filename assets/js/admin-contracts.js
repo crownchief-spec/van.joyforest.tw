@@ -1,4 +1,4 @@
-import { buildContractBookingList, extractContractNotes } from "/assets/js/campervan-calendar-data.js?v=20261226-contract-note-1";
+import { buildContractBookingList, extractContractNotes } from "/assets/js/campervan-calendar-data.js?v=20261226-contract-note-2";
 
 const Gate = window.JoyForestVanAdminGate || window.JoyforestVanAdminGate;
 const CALENDAR_SOURCES = ["/api/campervan-contract-calendar"];
