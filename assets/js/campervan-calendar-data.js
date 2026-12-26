@@ -144,7 +144,25 @@ function summaryCustomerName(summary) {
     .trim();
 }
 
-function buildContractDraftFromEvent({ summary, description, dates }, now) {
+// Only explicit, guest-facing, single-line calendar annotations become agreement notes.
+export function extractContractNotes(rawDescription = "") {
+  const fields = [];
+  const notes = {};
+  for (const line of String(rawDescription).split(/\r?\n/)) {
+    const marker = line.match(/^\s*【合約備註(英文)?】\s*[：:]?\s*(.*)$/);
+    if (!marker) {
+      fields.push(line);
+      continue;
+    }
+    const key = marker[1] ? "customerSpecialNoteEn" : "customerSpecialNote";
+    const note = marker[2].trim();
+    if (note && !notes[key]) notes[key] = note;
+  }
+  return { description: fields.join("\n"), notes };
+}
+
+function buildContractDraftFromEvent({ summary, description: rawDescription, dates }, now) {
+  const { description, notes } = extractContractNotes(rawDescription);
   const rawName = firstCaptured(description, [
     /(?:^|\n)\s*預約人姓名\s*[：:/]?\s*([^\n]+?)(?=\s*(?:聯絡電話|電話|手機|身分證|證件|$))/i,
     /(?:^|\n)\s*預約人\s*[：:/]?\s*([^\n]+?)(?=\s*(?:聯絡電話|電話|手機|身分證|證件|$))/i,
@@ -202,6 +220,7 @@ function buildContractDraftFromEvent({ summary, description, dates }, now) {
     reservationDeposit,
     securityDeposit,
     rewardBundleSelected,
+    ...notes,
     calendarStatus: "booked",
     calendarSummary: summary,
     issuedAt: now.toISOString(),
@@ -229,7 +248,7 @@ export function buildTodayContractPayload(icsText, now = new Date()) {
     if (!dates.length || dates.at(-1) < today) continue;
     const summary = getTextProperty(lines, "SUMMARY");
     const description = getMultilineTextProperty(lines, "DESCRIPTION");
-    if (classifyEvent(summary, description, dates) !== "booked") continue;
+    if (classifyEvent(summary, extractContractNotes(description).description, dates) !== "booked") continue;
     candidates.push({ summary, description, dates, isActive: dates[0] <= today && dates.at(-1) >= today });
   }
 
@@ -263,10 +282,11 @@ export function buildContractBookingList(icsText, now = new Date(), options = {}
 
     const summary = getTextProperty(lines, "SUMMARY");
     const description = getMultilineTextProperty(lines, "DESCRIPTION");
-    const searchable = `${summary}\n${description}`;
+    const contractFields = extractContractNotes(description).description;
+    const searchable = `${summary}\n${contractFields}`;
     // 行事曆中的 rv 標籤也可能被旅行提醒共用；管理後台只留下真正的露營車租借案件。
     if (!/露營車|camper\s*van|campervan|租車|借車|取車|還車|交車/i.test(searchable)) continue;
-    if (classifyEvent(summary, description, dates) !== "booked") continue;
+    if (classifyEvent(summary, contractFields, dates) !== "booked") continue;
 
     const uid = getTextProperty(lines, "UID") || `${dates[0]}-${summary}`;
     bookings.push({

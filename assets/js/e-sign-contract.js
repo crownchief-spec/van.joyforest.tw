@@ -1247,7 +1247,7 @@
     try {
       const [sourceResponse, calendarModule] = await Promise.all([
         fetch(`/api/campervan-contract-calendar?contract_today=${Date.now()}`, { cache: "no-store" }),
-        import("/assets/js/campervan-calendar-data.js?v=20261007-4"),
+        import("/assets/js/campervan-calendar-data.js?v=20261226-contract-note-1"),
       ]);
       if (!sourceResponse.ok) throw new Error(t("目前無法讀取露營車行事曆，請稍後重新整理。", "The campervan calendar is temporarily unavailable. Please refresh later."));
       const payload = calendarModule.buildTodayContractPayload(await sourceResponse.text());
@@ -1312,7 +1312,7 @@
     try {
       const [sourceResponse, calendarModule] = await Promise.all([
         fetch(`/api/campervan-contract-calendar?short_contract=${Date.now()}`, { cache: "no-store" }),
-        import("/assets/js/campervan-calendar-data.js?v=20261019-1"),
+        import("/assets/js/campervan-calendar-data.js?v=20261226-contract-note-1"),
       ]);
       if (!sourceResponse.ok) throw new Error(t("目前無法讀取露營車行事曆，請稍後重新整理。", "The campervan calendar is temporarily unavailable. Please refresh later."));
       const bookings = calendarModule.buildContractBookingList(await sourceResponse.text(), new Date(), { includePast: true });

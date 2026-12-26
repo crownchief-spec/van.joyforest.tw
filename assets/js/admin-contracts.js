@@ -1,4 +1,4 @@
-import { buildContractBookingList } from "/assets/js/campervan-calendar-data.js?v=20261007-5";
+import { buildContractBookingList, extractContractNotes } from "/assets/js/campervan-calendar-data.js?v=20261226-contract-note-1";
 
 const Gate = window.JoyForestVanAdminGate || window.JoyforestVanAdminGate;
 const CALENDAR_SOURCES = ["/api/campervan-contract-calendar"];
@@ -127,8 +127,9 @@ function renderBooking(booking, index) {
   const card = document.createElement("article");
   card.className = "booking-card";
   card.dataset.bookingId = booking.id;
-  const defaultCabinStatus = saved.cabinProtectionStatus || (/車廂碰撞損害保障.*(?:包含|不另收費)/.test(booking.description) ? "included" : "none");
-  const defaultLossStatus = saved.businessLossWaiverStatus || (/營業損失責任減免.*(?:包含|不另收費)/.test(booking.description) ? "included" : "none");
+  const contractFields = extractContractNotes(booking.description).description;
+  const defaultCabinStatus = saved.cabinProtectionStatus || (/車廂碰撞損害保障.*(?:包含|不另收費)/.test(contractFields) ? "included" : "none");
+  const defaultLossStatus = saved.businessLossWaiverStatus || (/營業損失責任減免.*(?:包含|不另收費)/.test(contractFields) ? "included" : "none");
   card.innerHTML = `
     <div class="booking-card__head">
       <div><h2>${display(draft.customerName, display(booking.summary, `露營車案子 ${index + 1}`))}</h2><p class="booking-date">${escapeHtml(bookingLabel(booking))}</p></div>
@@ -147,6 +148,12 @@ function renderBooking(booking, index) {
       </section>
       <section class="booking-controls" aria-label="合約備註與產生連結">
         <div class="admin-form-grid">
+          <div class="admin-field full">
+            <span class="field-label">客戶合約備註（由行事曆自動帶入）</span>
+            <p>中文：${display(draft.customerSpecialNote, "未填寫")}</p>
+            <p>English: ${display(draft.customerSpecialNoteEn, "Not specified")}</p>
+            <span class="field-help">在本案件行事曆描述中各寫一行：<br>【合約備註】中文內容<br>【合約備註英文】英文內容<br>只會帶入明確標示的內容，請刷新本頁確認；短連結無須重新產生。</span>
+          </div>
           <label class="admin-field full"><span class="field-label">管理者備註（舊版功能）</span><textarea class="admin-textarea" name="customerSpecialNote" placeholder="真正短網址不再把長備註放進網址，請保持空白。">${escapeHtml(saved.customerSpecialNote || "")}</textarea><span class="field-help">為確保產生的網址都維持精簡，這裡必須保持空白；若已有舊備註，請先清除再產生連結。</span></label>
           <label class="admin-field"><span class="field-label">露營車廂碰撞損害保障方案</span><select class="admin-select" name="cabinProtectionStatus"><option value="none"${defaultCabinStatus === "none" ? " selected" : ""}>本次未包含</option><option value="included"${defaultCabinStatus === "included" ? " selected" : ""}>本次已包含，不另收費</option></select></label>
           <label class="admin-field"><span class="field-label">營業損失責任減免方案</span><select class="admin-select" name="businessLossWaiverStatus"><option value="none"${defaultLossStatus === "none" ? " selected" : ""}>本次未包含</option><option value="included"${defaultLossStatus === "included" ? " selected" : ""}>本次已包含，不另收費</option></select></label>
