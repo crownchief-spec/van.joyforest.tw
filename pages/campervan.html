@@ -59,30 +59,27 @@
             "provider": { "@id": "https://van.joyforest.tw/#localbusiness" },
             "areaServed": ["台北", "桃園", "新竹"],
             "serviceType": "露營車出租",
-            "offers": {
+            "hasOfferCatalog": {
               "@type": "OfferCatalog",
               "name": "露營車租借方案",
               "itemListElement": [
                 {
                   "@type": "Offer",
                   "name": "3天2夜（平日）",
-                  "price": "11800",
-                  "priceCurrency": "TWD",
-                  "description": "平日 3 天 2 夜基本方案，含車輛與標準設備"
+                  "priceSpecification": { "@type": "PriceSpecification", "minPrice": 11800, "priceCurrency": "TWD" },
+                  "description": "平日 3 天 2 夜／48 小時基本方案，含車輛與標準設備，NT$11,800 起；全程須在週一至週四，實際報價依預約確認。"
                 },
                 {
                   "@type": "Offer",
                   "name": "3天2夜（假日）",
-                  "price": "13800",
-                  "priceCurrency": "TWD",
-                  "description": "假日 3 天 2 夜基本方案，含車輛與標準設備"
+                  "priceSpecification": { "@type": "PriceSpecification", "minPrice": 13800, "priceCurrency": "TWD" },
+                  "description": "假日 3 天 2 夜／48 小時基本方案，含車輛與標準設備，NT$13,800 起；租期包含週五至週日，實際報價依預約確認。"
                 },
                 {
                   "@type": "Offer",
-                  "name": "押金",
-                  "price": "5000",
-                  "priceCurrency": "TWD",
-                  "description": "還車驗收後退還（依合約條款）"
+                  "name": "3天2夜（連假與特殊節日）",
+                  "priceSpecification": { "@type": "PriceSpecification", "minPrice": 17600, "priceCurrency": "TWD" },
+                  "description": "連假及特殊節日 3 天 2 夜／48 小時，NT$17,600 起（NT$8,800 × 2）；跨連假長租依日期分段計算，以預約確認的報價為準。"
                 }
               ]
             }

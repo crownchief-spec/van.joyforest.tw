@@ -75,10 +75,38 @@
             }
           },
           {
-            "@type": "Product",
+            "@type": "Service",
+            "@id": "https://van.joyforest.tw/en/pages/campervan#service",
             "name": "Joy Forest Campervan Rental campervan｜Automatic / 6 seats / two double beds",
             "brand": { "@type": "Brand", "name": "Joy Forest Campervan Rental" },
-            "description": "Self-drive campervan rental with a standard car license; large campervan with two double beds, A/C and heat, fridge, portable stove, private bathroom, 110L fresh water—fits 5 adults or 4 adults and 2 children."
+            "provider": { "@id": "https://van.joyforest.tw/#localbusiness" },
+            "areaServed": ["Taipei", "Taoyuan", "Hsinchu"],
+            "serviceType": "Self-drive campervan rental",
+            "description": "Self-drive campervan rental with a standard car license; large campervan with two double beds, A/C and heat, fridge, portable stove, private bathroom, 110L fresh water—fits 5 adults or 4 adults and 2 children.",
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Campervan rental packages",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "name": "3 days / 2 nights (weekday)",
+                  "priceSpecification": { "@type": "PriceSpecification", "minPrice": 11800, "priceCurrency": "TWD" },
+                  "description": "From NT$11,800 for 3 days / 2 nights / 48 hours entirely within Mon–Thu; final quote confirmed at booking."
+                },
+                {
+                  "@type": "Offer",
+                  "name": "3 days / 2 nights (weekend)",
+                  "priceSpecification": { "@type": "PriceSpecification", "minPrice": 13800, "priceCurrency": "TWD" },
+                  "description": "From NT$13,800 for 3 days / 2 nights / 48 hours including Fri–Sun; final quote confirmed at booking."
+                },
+                {
+                  "@type": "Offer",
+                  "name": "3 days / 2 nights (long holidays and special dates)",
+                  "priceSpecification": { "@type": "PriceSpecification", "minPrice": 17600, "priceCurrency": "TWD" },
+                  "description": "From NT$17,600 for 3 days / 2 nights / 48 hours (NT$8,800 × 2). Longer rentals spanning a holiday are itemised by date in the confirmed quote."
+                }
+              ]
+            }
           },
           {
             "@type": "BreadcrumbList",
